@@ -42,6 +42,27 @@ test('snapshot matches the original XML and reconciles to postings', () => {
     .toEqual([645107534, 289013093, 50151180, 73475532])
 })
 
+test('age boundaries and payment allocation preserve the receivables control total', () => {
+  const copy = structuredClone(c)
+  const ages = [30,31,60,61,90,91]
+  const open = copy.invoices.filter(i => i.outstandingPaise>0)
+  for (const [i,bill] of open.entries()) {
+    const age=ages[i]??0
+    bill.issuedOn=new Date(Date.parse(copy.period.end)-age*86400000).toISOString().slice(0,10)
+  }
+  const ar=finance.unpaidSummary(copy).value
+  expect(ar.bands.map(b=>b.count)).toEqual([open.length-5,2,2,1])
+  expect(ar.bands.reduce((sum,b)=>sum+b.outstandingPaise,0)).toBe(ar.ledgerPaise)
+})
+
+test('misleading or unsupported questions cannot manufacture record facts',()=>{
+  expect(()=>finance.invoiceEvidence(c,'UNKNOWN')).toThrow()
+  expect(()=>finance.salesChangeSummary(c,'2026-11','2026-12')).toThrow()
+  expect(finance.customerDetails(c).value.every(b=>b.overdueDays===null)).toBe(true)
+  expect(finance.salesChangeSummary(c,'2026-05','2026-06').limitations).toContain('causeUnknown')
+  expect(finance.operatingEstimates(c).value.netProfitPaise).toBeNull()
+})
+
 test('final settlement determines the paid interval, open dates do not imply overdue', () => {
   const id = 'SGP/2512/0001'
   expect(finance.billDetail(c,id).value).toMatchObject({ settlementDays: 39, outstandingPaise: 0 })

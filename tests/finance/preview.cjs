@@ -19,17 +19,22 @@ const result = buildSync({stdin:{contents:`
   import {createRoot} from 'react-dom/client'
   import Review from './components/review/Review'
   const session = JSON.parse(document.getElementById('case').textContent)
-  createRoot(document.getElementById('root')).render(<Review session={session}/>)
+  const root = createRoot(document.getElementById('root'))
+  function render(next){root.render(<Review session={next}/>)}
+  render(session)
+  ${process.argv.includes('--test-adapter') ? 'window.testRender = render' : ''}
 `,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,minify:true,
   define:{'process.env.NODE_ENV':'"production"'},nodePaths,outfile:'review.js',jsx:'automatic'})
 const asset = ext=>result.outputFiles.find(f=>f.path.endsWith(ext)).text
-for (const mode of ['full','summary','empty','errors','pending']) {
-  const session = mode==='pending'?null:{revision:'preview-'+mode,status:'reviewing',data:api.exports.fixture(c,mode)}
+for (const mode of ['full','customers','summary','empty','errors','pending']) {
+  const session = mode==='pending'?null:{localPrint:mode==='full',revision:'preview-'+mode,status:'reviewing',data:api.exports.fixture(c,mode)}
   const data = JSON.stringify(session).replaceAll('<','\\u003c')
   const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
   <title>Horizon · Local review</title><style>body{margin:0}${asset('.css')}</style>
   <div id="root"></div><script id="case" type="application/json">${data}</script>
   <script>${asset('.js').replace(/<\/script/gi,'<\\/script')}</script></html>`
-  fs.writeFileSync(out+'review-'+mode+'.html',html)
+  if(process.argv.includes('--test-adapter')){
+    if(mode==='empty')fs.writeFileSync(out+'adapter-test.html',html)
+  }else fs.writeFileSync(out+'review-'+mode+'.html',html)
 }

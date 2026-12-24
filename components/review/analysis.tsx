@@ -67,9 +67,9 @@ export function CustomerTable({data}:{data:ReviewData}){
         <label>{t.sort} <select value={sort} onChange={e=>setSort(e.target.value as typeof sort)}>
           <option value="netSalesPaise">{t.yearSales}</option><option value="outstandingPaise">{t.balance}</option>
           <option value="oldestDays">{t.oldest}</option></select></label>
-        <h3>{t.top} · {t.yearSales}</h3><div className="buyerBars">{[...rows].sort((a,b)=>b.netSalesPaise-a.netSalesPaise).slice(0,3).map(b=>
-          <div key={b.name}><span>{b.name}</span><b>{money(b.netSalesPaise)}</b>
-          <i style={{width:100*b.netSalesPaise/Math.max(1,...rows.map(r=>r.netSalesPaise))+'%'}}/></div>)}</div>
+        <h3>{t.top} · {data.sales.state==='shared'?t.annualShare:t.yearSales}</h3><div className="buyerBars">{[...rows].sort((a,b)=>b.netSalesPaise-a.netSalesPaise).slice(0,3).map(b=>
+          <div key={b.name}><span>{b.name}</span><b>{money(b.netSalesPaise)}{data.sales.state==='shared'&&data.sales.value.annualNetSalesPaise>0&&' · '+pct(100*b.netSalesPaise/data.sales.value.annualNetSalesPaise)}</b>
+          <i style={{width:100*b.netSalesPaise/Math.max(1,data.sales.state==='shared'?data.sales.value.annualNetSalesPaise:Math.max(...rows.map(r=>r.netSalesPaise)))+'%'}}/></div>)}</div>
         <Table heads={[t.buyer,t.yearSales,t.balance,t.over60,t.median,t.oldest]}
           rows={[...rows].sort((a,b)=>(b[sort]??-1)-(a[sort]??-1)).map(b=>[b.name,money(b.netSalesPaise),
             money(b.outstandingPaise),money(b.over60Paise),...[b.medianPaidDays,b.oldestDays].map(d=>d===null?'—':n(d)+' '+t.days)])}/>
@@ -150,7 +150,7 @@ export function Repayment({session,cashOnly=false}:{session:ReviewSession;cashOn
       <h3>{t.stress}</h3>
       {stress?<><p>{stress.receiptId} · {money(stress.delayedPaise)} · {date(stress.originalDate)} → {date(stress.newDate)}</p>
         <p>{f.delayOnly}</p><button aria-pressed={delay} onClick={()=>setDelay(!delay)}>{delay?t.reset:t.testDelay}</button>
-        <p aria-live="polite">{t.closing} · <b>{money(delay?stress.closingPaise:flow.closingPaise)}</b></p>
+        <p aria-live="polite">{delay?t.delayed:t.recorded} · {t.closing} · <b>{money(delay?stress.closingPaise:flow.closingPaise)}</b></p>
       </>:<p>{t.bills} · {data.bills.state==='shared'?t.missing:t[data.bills.state]}</p>}
     </section>
   </>

@@ -13,14 +13,17 @@ export function Evidence({data,request,pending}:{data:ReviewData;pending?:Review
         {request&&!pending?.includes(k)&&data[k].state==='hidden'&&<button onClick={()=>request(k)}>{t.request}</button>}</div>)}
       <h3>{t.verify}</h3>
       {externalQuestions.map(k=>
-        <div className="access" key={k}>{t[k]}{request&&<button onClick={()=>request(k)}>{t.request}</button>}</div>)}
+        <div className="access" key={k}>{t[k]}{request&&!pending?.includes(k)&&<button onClick={()=>request(k)}>{t.request}</button>}</div>)}
     </section>
     <section className="panel"><h2>{t.quality}</h2>
       <p>{t.source} · {date(data.period.start)} – {date(data.period.end)}</p>
-      <p>{t.due} · {t.missing}. {f.termsUnknown}</p>
-      {data.cash.state==='shared'&&<p>{f.scheduleUnknown} {f.bankUnknown}</p>}
-      {data.qualityFlags?.identity&&<p>{f.identity}</p>}
-      {data.qualityFlags?.openingGap&&<p>{f.openingGap}</p>}
+      {(data.unpaid.state==='shared'||data.buyers.state==='shared')&&<p>{t.due} · {t.missing}. {f.termsUnknown}</p>}
+      {data.cash.state==='shared'&&<>
+        <p>{f.scheduleUnknown}</p>
+        {data.cash.value.flow.negativeDays>0&&<p className="qualityWarning"><b>{t.negative} · {data.cash.value.flow.negativeDays}</b><br/>{f.bankUnknown}</p>}
+      </>}
+      {data.qualityFlags?.identity&&<p className="qualityWarning">{f.identity}</p>}
+      {data.qualityFlags?.openingGap&&<p className="qualityWarning">{f.openingGap}</p>}
       {data.buyers.state==='shared'&&data.bills.state==='shared'&&data.rounding!==undefined&&<p>{t.countWarning} · {data.rounding}. {f.rounding}</p>}
     </section>
     <section className="panel"><h2>{t.bills}</h2>
@@ -63,6 +66,7 @@ export function DraftDialog({change,draft,session,close,save,used}:{change:(lang
   const title=request?t.request:t.decision
   async function submit(e:React.FormEvent){
     e.preventDefault()
+    if(busy||session.status!=='reviewing')return
     if(!allowed.includes(form.choice)||!form.reason.trim()||(form.choice==='conditional'&&!form.conditions.trim())){
       setError('required');return
     }

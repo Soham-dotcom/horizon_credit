@@ -17,13 +17,15 @@ export function fixture(c:f.Snapshot, variant:string):ReviewData {
     concentration:shared(f.concentrationSummary(c).value.topThreePercent),
     unpaid:shared(f.unpaidSummary(c).value),cash:shared({flow:loan.cash.value,debt:loan.obligations.value})}
   if (variant === 'summary') return summary
+  const named = {...summary, buyers:shared(f.customerDetails(c).value),
+    contributions:f.salesDip(c,'buyer').june.value.contributions.map(
+      ({name,changePaise,contributionPercent})=>({name,changePaise,contributionPercent}))}
+  if (variant === 'customers') return named
   if (variant !== 'full') throw new Error('Unknown fixture')
   const { receiptId, originalDate, newDate, delayedPaise, closingPaise } =
     f.delayReceipt(c,'RC-0198','2026-12-10').value
   const issues = new Set(f.quality(c).value.issues.map(i=>i.code))
-  return {...summary, qualityFlags:{identity:issues.has('identity'),openingGap:issues.has('openingGap')}, buyers:shared(f.customerDetails(c).value),
-    contributions:f.salesDip(c,'buyer').june.value.contributions.map(
-      ({name,changePaise,contributionPercent})=>({name,changePaise,contributionPercent})),
+  return {...named, qualityFlags:{identity:issues.has('identity'),openingGap:issues.has('openingGap')},
     bills:shared(c.invoices.map(i => ({buyer:i.buyer,...f.invoiceEvidence(c,i.invoiceId).value}))),
     rounding:c.warnings.filter(w => w.code==='rounding').length,
     stress:{ receiptId, originalDate, newDate, delayedPaise, closingPaise }}

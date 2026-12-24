@@ -29,15 +29,17 @@ export type ReviewSession = {
   // Supplied only by a server-authorised adapter. Remount on case or permission revision.
   revision:string
   data:ReviewData
+  // Only generated offline fixtures can opt into local printing.
+  localPrint?:boolean
   language?:Locale
   onLanguage?:(locale:Locale)=>void
   status:'submitted'|'reviewing'|'requested'|'responded'|'approved'|'conditional'|'declined'
-  pending?:Category[]
+  pending?:(Category|typeof externalQuestions[number])[]
   submit?:(draft:Draft, revision:string)=>Promise<void>
   simulate?:(rateBps:number, months:number, revision:string)=>Promise<ReturnType<typeof F.replayLoan>['value']>
 }
 
 export const externalQuestions=['bank','schedule','machine','payments','identity'] as const
 export function requestOptions(session:ReviewSession){
-  return [...categories.filter(k=>session.data[k].state==='hidden'&&!session.pending?.includes(k)), ...externalQuestions]
+  return [...categories.filter(k=>session.data[k].state==='hidden'&&!session.pending?.includes(k)), ...externalQuestions.filter(k=>!session.pending?.includes(k))]
 }

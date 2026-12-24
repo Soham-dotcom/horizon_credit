@@ -66,6 +66,13 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(c["openingLedgerDifferencePaise"], 140000000)
         self.assertEqual(Counter(w["differencePaise"] for w in c["warnings"]), {1:14,-1:2})
 
+    def test_reject_unrecognised_upload_before_xml_parsing(self):
+        with TemporaryDirectory() as temp:
+            bad = Path(temp) / "other.xml"
+            bad.write_bytes(b"<different/>")
+            with self.assertRaisesRegex(ValueError, "original challenge XML"):
+                generate(bad)
+
     def test_later_receipt_excluded(self):
         root = ET.fromstring(self.raw)
         root.find(".//VOUCHER[VOUCHERNUMBER='RC-0198']/DATE").text = "20261210"

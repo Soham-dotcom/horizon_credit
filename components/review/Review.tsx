@@ -5,7 +5,7 @@ import type {Draft,Locale,ReviewSession} from './model'
 import {Brand,Gate,Icon,Language,LocaleContext,Pairs,useText} from './ui'
 import {Aging,CustomerTable,Repayment,Sales} from './analysis'
 import {DraftDialog,Evidence} from './evidence'
-import {replayBalances} from '../../lib/finance/loan'
+import {principalPaise,replayBalances} from '../../lib/finance/loan'
 import './review.css'
 import './workspace.css'
 import {Drawer} from './Drawer'
@@ -25,8 +25,26 @@ export default function Review({session}:{session?:ReviewSession}){
   function change(value:Locale){setLang(value);session?.onLanguage?.(value)}
   return <LocaleContext.Provider value={lang}><div className={"hz"+(session?" activeCase":"")+(collapsed?" narrow":"")} lang={lang}>
     <Header change={change}/>
-    {session?<Case collapse={()=>toggle(!collapsed)} collapsed={collapsed} change={change} key={session.revision} session={session}/>:<Pending/>}
+    {session&&!validApplication(session)?<InvalidCase/>:session?<Case collapse={()=>toggle(!collapsed)} collapsed={collapsed} change={change} key={JSON.stringify([session.revision,session.status,session.pending])} session={session}/>:<Pending/>}
   </div></LocaleContext.Provider>
+}
+// This single-case UI must never display a replay for a different principal.
+function validApplication({data,revision}:ReviewSession){
+  if(!revision||data.principalPaise!==principalPaise||!Number.isInteger(data.rateBps)||
+    data.rateBps<0||data.rateBps>4000||!Number.isInteger(data.termMonths)||
+    data.termMonths<12||data.termMonths>120)return false
+  if(data.bills.state==='shared'&&data.buyers.state!=='shared')return false
+  if(data.cash.state!=='shared')return true
+  const {flow,debt}=data.cash.value
+  return Number.isSafeInteger(debt.servicePaise)&&flow.monthly.length===12&&
+    flow.monthly.every((m,i)=>Number.isSafeInteger(m.openingPaise)&&Number.isSafeInteger(m.closingPaise)&&
+      m.openingPaise===(i?flow.monthly[i-1].closingPaise:flow.openingPaise)&&
+      m.openingPaise+m.inflowPaise-m.outflowPaise===m.closingPaise)&&
+    flow.monthly[11].closingPaise===flow.closingPaise
+}
+function InvalidCase(){
+  const {t}=useText()
+  return <main className="wrap"><section className="panel" role="alert"><h1>{t.invalid}</h1><p>{t.failed}</p></section></main>
 }
 function Pending(){
   const {t}=useText()
@@ -58,8 +76,8 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
     notify(false)
   }
   function save(d:Draft){
-    if(!session.submit)setDrafts([...drafts.filter(old=>old.kind!==d.kind||(d.kind==='request'&&old.choice!==d.choice)),d])
-    else if(d.kind==='decision')setPosted(true)
+    if(!session.submit)setDrafts([...drafts.filter(old=>old.kind!==d.kind||(d.kind==='request'&&old.choice!==d.choice&&old.choice!==form?.choice)),d])
+    else setPosted(true) // Wait for a refreshed application revision before any further write.
     setForm(undefined);notify(true)
   }
   const debt=data.cash.state==='shared'?data.cash.value:null
@@ -70,10 +88,11 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
     .reduce((s,b)=>s+b.outstandingPaise,0):null
   const navItems=['overview','sales','clients','liquidity','repayment','evidence'] as const
   const missing=categories.filter(k=>data[k].state!=='shared')
-  return <main className="wrap">
+  return <main className="wrap" data-printable={!!session.localPrint&&!session.submit&&tab==='overview'&&!drawer&&!form}>
     <div className="context"><span className="eyebrow">{t.lender}</span>
       {!session.submit&&<span className="demo">{t.demo}</span>}
       <button className="shareLink" onClick={()=>go('evidence')}>{t.disclosure} · {shared}/{categories.length}</button>
+      {session.localPrint&&!session.submit&&tab==='overview'&&<button className="shareLink printAction" onClick={()=>window.print()}>{t.printReview}</button>}
       <span className="period">{date(data.period.start)} – {date(data.period.end)}</span></div>
     <div className="company"><h1>{data.company}</h1><span className="status">{t[session.status]}</span></div>
     <p className="subtitle">{t.industry} <em>·</em> {t.location} <em>·</em> {t.purpose}</p>
@@ -93,7 +112,7 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
         <button title={t.outcome} aria-label={t.outcome} onClick={()=>open('decision')}><Icon name="decision"/><span>{t.outcome}</span></button></>}
       <div className="railFoot"><Icon name="shield"/><span>{t.consent}</span></div>
     </nav>
-    {Boolean(session.pending?.length)&&<p role="status">{t.requested} ? {session.pending?.map(k=>t[k]).join(', ')}</p>}
+    {Boolean(session.pending?.length)&&<p role="status">{t.requested} · {session.pending?.map(k=>t[k]).join(', ')}</p>}
     <div className="layout"><article>
       {tab==='overview'&&<>
         <div className="metrics">

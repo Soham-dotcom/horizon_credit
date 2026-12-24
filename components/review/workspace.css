@@ -148,3 +148,23 @@
  }
 }
 @media(prefers-reduced-motion:reduce){.hz.activeCase,.hz.activeCase nav,.hz.activeCase button{transition:none}}
+.hz.activeCase .qualityWarning {border-left:3px solid #bd802e;padding:10px 14px;background:#fff8ec;color:#74440d}
+@media print {
+  @page {size:A4 portrait;margin:10mm}
+  .hz.activeCase {padding:0;background:white;print-color-adjust:exact}
+  .hz.activeCase :is(header,nav,.mobileActions,.actions,.draft,.shareLink,.readout button,details,dialog,.tip,.compactLoan),
+  .hz.activeCase main:not([data-printable=true]) {display:none!important}
+  .hz.activeCase main.wrap {width:100%;padding:0}
+  .hz.activeCase .layout {display:flex;flex-direction:column-reverse;gap:8px}
+  .hz.activeCase aside {position:static;display:block;width:100%;max-height:none;overflow:visible}
+  .hz.activeCase aside .watch {display:none}
+  .hz.activeCase .case {display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .hz.activeCase .case dl {grid-column:2;grid-row:1/5;margin:0}
+  .hz.activeCase .case dl div {padding:3px}
+  .hz.activeCase article {width:100%;gap:8px}
+  .hz.activeCase .panel,.hz.activeCase .brief {padding:10px;break-inside:avoid}
+  .hz.activeCase .metrics {grid-template-columns:repeat(4,1fr)}
+  .hz.activeCase .metrics button {padding:8px}
+  .hz.activeCase .brief>div {display:flex;flex-direction:row}
+  .hz.activeCase .plot {height:130px}
+}

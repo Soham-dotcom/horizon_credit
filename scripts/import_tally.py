@@ -231,8 +231,17 @@ def build(raw):
                 warnings=warnings)
 
 
+def validate_supplied(raw):
+    """Accept only the challenge XML documented in provided/README.md."""
+    if sha256(raw).hexdigest() != "7c9022f2cf98cddb76e69f9ce67c0d4ad95668c64fd0a910d7f0d9c39c2f2430":
+        raise ValueError("Expected the original challenge XML. Existing snapshot unchanged.")
+
+
 def generate(source=SOURCE, output=OUTPUT):
-    case = build(source.read_bytes())
+    raw = source.read_bytes()
+    if output.resolve() == OUTPUT.resolve():
+        validate_supplied(raw)
+    case = build(raw)
     output.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=output.parent, delete=False) as tmp:
         path = Path(tmp.name)
@@ -245,7 +254,10 @@ def generate(source=SOURCE, output=OUTPUT):
 
 
 if __name__ == "__main__":
-    result = generate()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=SOURCE, help="Local copy of the original case XML")
+    result = generate(parser.parse_args().source)
     print(OUTPUT)
     print(result["invoiceExample"])
     print(result["reconciliation"])

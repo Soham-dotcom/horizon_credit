@@ -196,5 +196,8 @@
   "trade": "Sales and collections",
   "outcome": "Credit decision",
   "revenueNav": "Revenue",
-  "buyerNav": "Customers & dues"
+  "buyerNav": "Customers & dues",
+  "printReview": "Print brief",
+  "annualShare": "Share of annual sales",
+  "delayed": "Receipt delayed beyond period"
 }
