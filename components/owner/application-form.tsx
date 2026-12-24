@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import {
@@ -52,8 +51,7 @@ export function ApplicationForm({
   const t = useTranslations("owner.application");
   const tCategory = useTranslations("owner.categories");
   const tError = useTranslations("owner.errors");
-  const router = useRouter();
-  const { busy, error, run } = useOwnerAction<"save" | "review" | "submit">();
+  const { busy, error, run, refresh } = useOwnerAction<"save" | "review" | "submit">();
   const [rate, setRate] = useState(String(terms.annualRateBps / 100));
   const [months, setMonths] = useState(String(terms.termMonths));
   const [checked, setChecked] = useState(false);
@@ -80,7 +78,7 @@ export function ApplicationForm({
           expectedApplicationRevision: applicationRevision,
           terms: { ...terms, annualRateBps, termMonths },
         });
-        router.refresh();
+        refresh();
       }
       if (next === "review") {
         setReviewing(true);
@@ -142,7 +140,7 @@ export function ApplicationForm({
                     expectedScopeRevision: scopeRevision,
                     idempotencyKey: `submit-${applicationId}`,
                   });
-                  router.refresh();
+                  refresh();
                 })
               }
             >

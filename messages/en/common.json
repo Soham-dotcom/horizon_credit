@@ -20,7 +20,8 @@
     "sales": "Sales",
     "loan": "Machine loan",
     "application": "Application",
-    "share": "Share"
+    "share": "Share",
+    "home": "Home"
   },
   "values": {
     "withheld": "Not shared",

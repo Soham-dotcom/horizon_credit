@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { ApiRequestError } from "@/lib/client/api";
 import type { ApiErrorCode } from "@/lib/contracts";
 
@@ -24,27 +24,33 @@ export function useRefreshOnFocus(): void {
   }, [router]);
 }
 
-/** Runs one action at a time and turns failures into a message key. */
+/**
+ * Runs one action at a time and turns failures into a message key. Stays busy
+ * until refreshed data has arrived, so a second click never uses old revisions.
+ */
 export function useOwnerAction<TName extends string>() {
   const router = useRouter();
-  const [busy, setBusy] = useState<TName | null>(null);
+  const [action, setAction] = useState<TName | null>(null);
+  const [refreshing, startRefresh] = useTransition();
+  const busy: TName | "refresh" | null = action ?? (refreshing ? "refresh" : null);
+  const refresh = () => startRefresh(() => router.refresh());
   const [error, setError] = useState<OwnerErrorKey | null>(null);
 
-  async function run(name: TName, action: () => Promise<void>): Promise<void> {
+  async function run(name: TName, task: () => Promise<void>): Promise<void> {
     if (busy) {
       return;
     }
-    setBusy(name);
+    setAction(name);
     setError(null);
     try {
-      await action();
+      await task();
     } catch (caught) {
       const code = caught instanceof ApiRequestError ? caught.code : null;
       if (code === "UNAUTHORIZED" || code === "FORBIDDEN") {
         router.push("/");
       } else if (code && CHANGED.includes(code)) {
         setError("changed");
-        router.refresh();
+        refresh();
       } else {
         setError(
           code === "DATA_UNAVAILABLE" || code === "NETWORK"
@@ -53,9 +59,9 @@ export function useOwnerAction<TName extends string>() {
         );
       }
     } finally {
-      setBusy(null);
+      setAction(null);
     }
   }
 
-  return { busy, error, run };
+  return { busy, error, run, refresh };
 }

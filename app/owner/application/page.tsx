@@ -1,12 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ApplicationForm } from "@/components/owner/application-form";
 import { RequestList } from "@/components/owner/request-list";
+import { OwnerPage } from "@/components/owner/owner-page";
 import { CARD, Row } from "@/components/owner/ui";
 import {
-  AppShell,
   CurrencyAmount,
   ErrorState,
-  OWNER_NAV_ITEMS,
 } from "@/components/shared";
 import type { ProjectedApplicationView } from "@/lib/contracts";
 import { emiPaise } from "@/lib/finance";
@@ -149,22 +148,7 @@ export default async function ApplicationPage() {
   const t = await getTranslations("owner");
 
   return (
-    <AppShell
-      navItems={OWNER_NAV_ITEMS}
-      roleBadge={t("header.roleBadge")}
-      maxWidth="narrow"
-      showMobileBottomNav
-    >
-      <div className="space-y-6">
-        <header className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-            {t("application.title")}
-          </h1>
-          <p className="text-sm leading-6 text-slate-700 sm:text-base">
-            {t("application.subtitle")}
-          </p>
-        </header>
-
+    <OwnerPage title={t("application.title")} subtitle={t("application.subtitle")}>
         {application === null ? (
           <ErrorState title={t("errors.load")} description={t("errors.loadText")} />
         ) : (
@@ -196,7 +180,6 @@ export default async function ApplicationPage() {
             <Timeline application={application} />
           </>
         )}
-      </div>
-    </AppShell>
+    </OwnerPage>
   );
 }

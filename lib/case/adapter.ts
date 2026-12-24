@@ -75,12 +75,24 @@ export function toCaseSnapshot(source: ImporterCase): CaseSnapshot {
         : voucher.type === "Sales"
           ? [
               {
-                billRef: invoiceById.get(voucherId)?.billRef,
+                billRef: invoiceById.get(voucherId)?.billRef ?? null,
                 billType: "New Ref",
                 amountPaise: -(invoiceById.get(voucherId)?.grossPaise ?? 0),
               },
             ]
           : [];
+    // The contract allows part of a posting to stay unallocated. This case has
+    // none, so any difference means the file was changed.
+    if (
+      bills.length > 0 &&
+      total(bills, (bill) => bill.amountPaise) !==
+        total(
+          voucher.postings.filter((posting) => posting.ledger === party),
+          (posting) => posting.signedPaise,
+        )
+    ) {
+      throw new Error(`Customer posting does not match its bills: ${voucherId}`);
+    }
     return {
       voucherId,
       voucherType: voucher.type,

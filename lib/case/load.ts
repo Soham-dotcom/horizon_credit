@@ -15,6 +15,8 @@ export interface LoadedCase {
   readonly snapshot: CaseSnapshot;
   /** Importer format used by the lib/finance functions. Never serialise it. */
   readonly source: ImporterCase;
+  /** When the importer last wrote the file. */
+  readonly preparedAt: string;
 }
 
 const SNAPSHOT_PATH = path.join(process.cwd(), "data", "generated", "case.json");
@@ -51,7 +53,11 @@ export async function loadCase(file = SNAPSHOT_PATH): Promise<LoadedCase> {
 
   try {
     const source = ImporterCaseSchema.parse(JSON.parse(raw));
-    const loaded = { source, snapshot: toCaseSnapshot(source) };
+    const loaded = {
+      source,
+      snapshot: toCaseSnapshot(source),
+      preparedAt: new Date(mtimeMs).toISOString(),
+    };
     if (file === SNAPSHOT_PATH) {
       cached = { mtimeMs, loaded };
     }

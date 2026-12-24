@@ -1,6 +1,7 @@
 export type CommonNavLabelKey =
   | "workspace"
   | "ownerHome"
+  | "home"
   | "collections"
   | "sales"
   | "loan"
@@ -58,7 +59,7 @@ export const PLANNED_OWNER_PRIMARY_NAV: readonly AppNavItem[] = [
   {
     id: "owner-home",
     href: APP_ROUTES.owner.home,
-    labelKey: "ownerHome",
+    labelKey: "home",
     exact: true,
   },
   {

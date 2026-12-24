@@ -149,3 +149,13 @@ On `soham-dev` after `65bf11f`, published with this note. Soham ran and reviewed
 - Passed 85 Vitest tests, ESLint on the changed folders, and a live Chrome run at 360 px in en, hi and mr on a scratch production build with type checking skipped. The lender's side was driven through the routes, not Kartik's screens.
 - Open: fluent review of the Hindi and Marathi. Lender-written text is shown in the language it was typed in. External evidence is only agreed or refused, no file upload.
 - Next for Soham: collections, home, machine loan and sales screens.
+
+### 2026-12-25 03:36 +0530 · Soham · Claude Code · Collections and Home screens
+
+On `soham-dev` after `8882f2d`, published with this note.
+
+- `/owner` is now the real home screen. Added `/owner/collections` (three sorts), `/owner/collections/[customer]` with a copy-only reminder, and `/owner/collections/bill?id=`. Order and customer figures come from `collections()` in `lib/finance`. The SGP/2512/0001 trace for M1.7 moved to its bill page, linked from Home.
+- `lib/case/adapter.ts` now rejects a customer posting that differs from its bills. A 1 paisa change was accepted before.
+- Owner buttons stay locked until refreshed data arrives after a save or an out-of-date message.
+- Passed 86 Vitest tests, ESLint on the changed folders, and live Chrome runs at 360 px in en, hi and mr on a scratch production build with type checking skipped, including missing and altered data files.
+- Open: fluent review of the Hindi and Marathi, and the 41 type errors in Kartik's files. Next for Soham: machine loan, then sales.

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button, TextareaField } from "@/components/shared";
@@ -65,8 +64,7 @@ function RequestCard({
   const tShare = useTranslations("owner.share");
   const tCategory = useTranslations("owner.categories");
   const tError = useTranslations("owner.errors");
-  const router = useRouter();
-  const { busy, error, run } = useOwnerAction<"see" | "approve" | "decline">();
+  const { busy, error, run, refresh } = useOwnerAction<"see" | "approve" | "decline">();
   const [note, setNote] = useState("");
   const [preview, setPreview] = useState<AuthorizedCaseView | null>(null);
 
@@ -87,7 +85,7 @@ function RequestCard({
         idempotencyKey: `${decision}-${request.requestId}`,
       });
       onAnswered(decision === "approve" ? "allowed" : "refused");
-      router.refresh();
+      refresh();
     });
   }
 

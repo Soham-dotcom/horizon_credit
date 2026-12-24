@@ -1,21 +1,16 @@
 {
   "header": {
-    "roleBadge": "Business owner",
-    "title": "Owner workspace",
-    "subtitle": "Phone-first view for collections, sales trends, machine loan replay, and consent controls."
+    "roleBadge": "Business owner"
   },
   "awaitingSnapshot": {
     "title": "Awaiting verified financial snapshot",
-    "description": "No figures are displayed until the private Tally case snapshot is validated on the server. Switching languages preserves your current route and local state.",
-    "backToWorkspace": "Back to workspace overview"
+    "description": "No figures are displayed until the private Tally case snapshot is validated on the server. Switching languages preserves your current route and local state."
   },
   "invalidSnapshot": {
     "title": "The accounting data could not be verified",
     "description": "No figures are shown because the data did not pass its checks. Generate it again from the original Tally file."
   },
   "record": {
-    "heading": "One bill, start to finish",
-    "intro": "Read from the supplied Tally file for {period}.",
     "customer": "Customer",
     "invoice": "Bill number",
     "issued": "Bill date",
@@ -28,18 +23,6 @@
     "daysValue": "{days, plural, one {# day} other {# days}}",
     "balance": "Still to be paid",
     "rounding": "The tax entries in Tally differ from the bill total by 1 paisa. The original amounts are kept."
-  },
-  "totals": {
-    "heading": "Checked totals",
-    "outstanding": "Customers still owe you (with GST)",
-    "openBills": "{count, plural, one {# unpaid bill} other {# unpaid bills}} on {date}",
-    "sales": "Sales in 12 months (before GST)"
-  },
-  "upcomingSections": {
-    "heading": "Planned owner modules",
-    "collections": "Collections priority and open invoice ageing",
-    "sales": "Twelve-month sales movement and buyer contributions",
-    "loan": "Machine loan EMI and historical cash replay"
   },
   "categories": {
     "monthly_sales": {
@@ -234,5 +217,77 @@
     "loadText": "Go back to the workspace and try again. Nothing has been changed."
   },
   "pendingBanner": "{count, plural, one {The lender has asked for # piece of information} other {The lender has asked for # pieces of information}}",
-  "pendingAction": "Answer now"
+  "pendingAction": "Answer now",
+  "home": {
+    "title": "Home",
+    "period": "Figures from Tally, {period}. Prepared on {date}.",
+    "first": "Do this first",
+    "review": "{count, plural, one {Review # bill} other {Review # bills}} from {customer}",
+    "reviewWhy": "{amount} has been unpaid for more than 60 days.",
+    "reviewAction": "See these bills",
+    "collect": "Money to collect",
+    "collectNote": "{count, plural, one {# unpaid bill} other {# unpaid bills}}, with GST",
+    "seeAll": "See all customers",
+    "cash": "Cash and bank",
+    "cashNote": "Recorded balance on {date}",
+    "cashLow": "Your books went as low as {amount} on {date}. Check for missing entries or an overdraft.",
+    "loan": "Existing loan left",
+    "suppliers": "You owe suppliers",
+    "suppliersNote": "Separate from the loan",
+    "sales": "Sales in 12 months",
+    "salesNote": "Before GST",
+    "application": "Machine loan application",
+    "applicationAction": "Open application",
+    "trace": "See how one bill moves from sale to cash"
+  },
+  "collections": {
+    "title": "Collections",
+    "subtitle": "Who owes you money, and who to call first.",
+    "total": "Customers owe you",
+    "older": "Unpaid for more than 60 days",
+    "bills": "{count, plural, one {# bill} other {# bills}}",
+    "sortLabel": "Sort customers by",
+    "sort": {
+      "priority": "Call first",
+      "largest": "Largest balance",
+      "oldest": "Oldest bill"
+    },
+    "rule": {
+      "priority": "Most money unpaid for more than 60 days comes first, then the oldest bill.",
+      "largest": "The largest total balance comes first.",
+      "oldest": "The customer with the oldest unpaid bill comes first."
+    },
+    "whyTitle": "Why this order?",
+    "why": "{top} is first because {older} is older than 60 days. {largest} owes more in total ({total}), but {largestOlder} of it is that old. {oldest} has the single oldest bill, at {days} days.",
+    "noTerms": "The file does not contain agreed payment dates. An old bill may not be late.",
+    "customers": "Customers",
+    "balance": "Balance",
+    "olderShort": "Over 60 days",
+    "oldestOpen": "Oldest bill",
+    "age": "{days, plural, one {# day} other {# days}} old",
+    "clear": "Nothing owed",
+    "back": "All customers",
+    "openBills": "Unpaid bills",
+    "noOpen": "This customer has no unpaid bills.",
+    "paidBills": "{count, plural, one {Show # paid bill} other {Show # paid bills}}",
+    "usual": "Usual time to pay",
+    "usualNote": "Half of the paid bills were settled within this time.",
+    "noHistory": "No paid bills yet",
+    "over60": "Over 60 days",
+    "billTitle": "Bill",
+    "backCustomer": "Back to {customer}",
+    "stateOpen": "Unpaid",
+    "statePaid": "Paid",
+    "ageLabel": "Age on {date}",
+    "noPayments": "No payment is recorded against this bill.",
+    "priorityYes": "This bill is older than 60 days, so it counts towards who to call first.",
+    "priorityNo": "This bill is 60 days old or less, so it does not count towards who to call first.",
+    "timing": "The sale counts in the month of the bill. The money counts in the month it arrives.",
+    "reminder": "Reminder message",
+    "reminderHint": "The balances are from {date}. Check for newer payments, edit the message, then copy it. Horizon does not send it.",
+    "reminderText": "Hello {customer},\n\nOur records on {date} show these bills as unpaid:\n{bills}\n\nTotal: {total}\n\nIf you have already paid, please share the payment details.\n\nThank you,\n{business}",
+    "copy": "Copy message",
+    "copied": "Message copied.",
+    "copyFailed": "Copying did not work. The message is selected, so copy it from there."
+  }
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/shared";
@@ -27,8 +26,7 @@ export function ShareForm({
   const tPreview = useTranslations("owner.preview");
   const tCategory = useTranslations("owner.categories");
   const tError = useTranslations("owner.errors");
-  const router = useRouter();
-  const { busy, error, run } = useOwnerAction<"preview" | "confirm">();
+  const { busy, error, run, refresh } = useOwnerAction<"preview" | "confirm">();
   // Null means no edits: the boxes follow what is really shared.
   const [edits, setEdits] = useState<readonly DisclosureCategory[] | null>(null);
   const [preview, setPreview] = useState<SharingMutationResult | null>(null);
@@ -183,7 +181,7 @@ export function ShareForm({
                     await send("confirm");
                     setPreview(null);
                     setSaved(true);
-                    router.refresh();
+                    refresh();
                   })
                 }
               >

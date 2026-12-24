@@ -6,6 +6,7 @@ import {
   type VerifiedViewerContext,
 } from "@/lib/access";
 import type { ProjectedApplicationView } from "@/lib/contracts";
+import { CaseSnapshotError, type LoadedCase, loadCase } from "@/lib/case/load";
 import { readApplication } from "./application-store";
 import { readSessionToken, SESSION_COOKIE } from "./session";
 
@@ -27,6 +28,20 @@ export async function loadOwnerApplication(
   } catch (error) {
     if (isHorizonApiError(error)) {
       return null;
+    }
+    throw error;
+  }
+}
+
+/** Returns the reason instead of figures when the snapshot cannot be used. */
+export async function loadOwnerCase(): Promise<
+  LoadedCase | CaseSnapshotError["reason"]
+> {
+  try {
+    return await loadCase();
+  } catch (error) {
+    if (error instanceof CaseSnapshotError) {
+      return error.reason;
     }
     throw error;
   }

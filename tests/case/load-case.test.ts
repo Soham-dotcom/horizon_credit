@@ -94,6 +94,10 @@ describe("M1.6 private case snapshot", () => {
     ["a changed receipt amount", (c) => { c.invoices[0]!.settlements[0]!.paidPaise -= 1; }],
     ["a receipt moved to another date", (c) => { c.invoices[0]!.settlements[0]!.paidOn = "2026-01-15"; }],
     ["a changed ledger posting", (c) => { c.vouchers["RC-0001"]!.postings[1]!.signedPaise += 5; }],
+    ["a customer posting 1 paisa off its bill", (c) => {
+      const posting = c.vouchers["SGP/2512/0001"]!.postings.find((p) => p.ledger.startsWith("Ashoka"))!;
+      posting.signedPaise -= 1;
+    }],
     ["a removed invoice", (c) => { c.invoices.pop(); }],
     ["a changed monthly total", (c) => { c.monthlySales[0]!.netSalesPaise += 1; }],
     ["a fractional amount", (c) => { c.invoices[0]!.grossPaise += 0.5; }],
