@@ -84,8 +84,8 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 | M1.3 | K | Pushed · unverified | Python ElementTree and Decimal extraction, source IDs, monthly sales and a matched receipt. Reproducible private snapshot command on both laptops. | Local XML, M1.2 for final shape |
 | M1.4 | S | PASS | Marathi lender wording corrected. en/hi/mr switching, URL and preference persistence verified in Chrome. | M1.1 |
 | M1.5 | S | PASS | Compact INR rounding and keyboard focus fixed and verified. Prior shell, controls, exact INR, date and responsive checks retained. | M1.4 |
-| M1.6 | S | Ready | Server-only loader validates private snapshot and fails explicitly on missing or invalid input. No raw payload in browser or public assets. | M1.2, M1.3 |
-| M1.7 | Both | Pending | Owner record viewer reads the real Ashoka invoice and receipt. Verify December sale, January cash, zero remaining, tax warning and both independent totals. | M0.3, M1.5–6 |
+| M1.6 | S | Implemented · see handoff | Server-only loader validates private snapshot and fails explicitly on missing or invalid input. No raw payload in browser or public assets. | M1.2, M1.3 |
+| M1.7 | Both | Owner view works · Kartik to confirm | Owner record viewer reads the real Ashoka invoice and receipt. Verify December sale, January cash, zero remaining, tax warning and both independent totals. | M0.3, M1.5–6 |
 
 ### M2 · Financial engine and owner journey · 24 Dec by 21:00, stretch target
 

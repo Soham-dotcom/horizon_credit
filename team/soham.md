@@ -115,3 +115,14 @@ On `soham-dev` at `fd342a9`, fetched `origin/Kartik-dev` at `d654cc4` unchanged.
 Pushed [ad134f3](https://github.com/Soham-dotcom/horizon_credit/commit/ad134f34eeda6f26da1f459e278aa8c48d541a96) to `origin/soham-dev` and verified its remote SHA. Antigravity implemented the shell, translations, UI, contracts, access policies and tests. Codex reviewed and published `app/`, `components/shared/`, `lib/{contracts,access,format,i18n}/`, `messages/`, `tests/`, package files and configuration. Clean staged install, 41 tests, typecheck, lint and production build passed. Fetched `origin/Kartik-dev` at `d654cc4`. No merge. This note and the two trackers follow separately.
 
 Kartik can run `git fetch origin` and inspect `git show origin/soham-dev:lib/contracts/api.ts` without switching branches. Align the lender form with `RecordDecisionRequestSchema`, including next action and rationale after refusal. Soham will map finance-2 to the private checkpoint. Verify the first invoice and sharing change together. These are contracts and policies only. Authenticated routes, storage and live AI are pending.
+
+### 2026-12-25 02:44 +0530 · Soham · Claude Code · M1.6 and owner half of M1.7
+
+On `soham-dev`. Fetched `origin/Kartik-dev` at `08a454b` and merged it locally as `304a68b`, no conflicts. Published to `origin/soham-dev` with this note.
+
+- Added `lib/case/{importer-format,adapter,load}.ts` and `tests/case/load-case.test.ts`. Updated `app/owner/page.tsx` and `messages/{en,hi,mr}/owner.json`. `loadCase()` validates finance-2, maps it to `CaseSnapshotSchema` and returns both forms. Missing and invalid files show no figures.
+- Bill references are attached to receipt postings from `settlements`, then checked by the contract against the posted amounts. Customer, cash and debt figures come from `lib/finance`.
+- Passed 70 Vitest and 16 Python tests, and ESLint on `app`, `lib/case` and `tests/case`. Checked the owner page in en, hi and mr from a scratch production build with type checking skipped.
+- `npm run typecheck` and `npm run build` fail on 41 errors in Kartik's `lib/finance`, `components/review` and `tests/finance` under `noUncheckedIndexedAccess`. Kartik to fix.
+- `/owner` has no session check yet. New Hindi and Marathi text needs a fluent reader. Vitest fails to start from a lowercase `d:` path, use `D:`.
+- Open decision for both: whether the owner sees `refusalRationale`. Next for Soham is demo sessions, the application store and the case, sharing, request and decision routes.

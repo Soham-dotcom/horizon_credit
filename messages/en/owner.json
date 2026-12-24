@@ -9,6 +9,32 @@
     "description": "No figures are displayed until the private Tally case snapshot is validated on the server. Switching languages preserves your current route and local state.",
     "backToWorkspace": "Back to workspace overview"
   },
+  "invalidSnapshot": {
+    "title": "The accounting data could not be verified",
+    "description": "No figures are shown because the data did not pass its checks. Generate it again from the original Tally file."
+  },
+  "record": {
+    "heading": "One bill, start to finish",
+    "intro": "Read from the supplied Tally file for {period}.",
+    "customer": "Customer",
+    "invoice": "Bill number",
+    "issued": "Bill date",
+    "sale": "Counted in {month} sales (before GST)",
+    "gross": "Bill total with GST",
+    "receipt": "Receipt number",
+    "received": "Payment received",
+    "cash": "Counted in {month} cash",
+    "days": "Time to pay",
+    "daysValue": "{days, plural, one {# day} other {# days}}",
+    "balance": "Still to be paid",
+    "rounding": "The tax entries in Tally differ from the bill total by 1 paisa. The original amounts are kept."
+  },
+  "totals": {
+    "heading": "Checked totals",
+    "outstanding": "Customers still owe you (with GST)",
+    "openBills": "{count, plural, one {# unpaid bill} other {# unpaid bills}} on {date}",
+    "sales": "Sales in 12 months (before GST)"
+  },
   "upcomingSections": {
     "heading": "Planned owner modules",
     "collections": "Collections priority and open invoice ageing",
