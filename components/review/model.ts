@@ -3,6 +3,10 @@ import type * as F from '../../lib/finance'
 export type Locale = 'en' | 'hi' | 'mr'
 export type Section<T> = { state:'shared'; value:T } | { state:'hidden'|'missing'|'invalid' }
 type Loan = ReturnType<typeof F.repaymentSummary>
+type Flow = Loan['cash']['value']
+type Debt = Loan['obligations']['value']
+type Buyer = ReturnType<typeof F.customerDetails>['value'][number]
+type Unpaid = ReturnType<typeof F.unpaidSummary>['value']
 type Bill = ReturnType<typeof F.invoiceEvidence>['value'] & { buyer:string }
 export type ReviewData = {
   company: string
@@ -13,9 +17,10 @@ export type ReviewData = {
   sales: Section<ReturnType<typeof F.revenue>['value']>
   contributions?: { name:string; changePaise:number; contributionPercent:number|null }[]
   concentration: Section<number|null>
-  buyers: Section<ReturnType<typeof F.customerDetails>['value']>
-  unpaid: Section<ReturnType<typeof F.unpaidSummary>['value']>
-  cash: Section<{ flow:Loan['cash']['value']; debt:Loan['obligations']['value'] }>
+  buyers: Section<Omit<Buyer,'paidCount'|'over90Paise'|'overdueDays'>[]>
+  unpaid: Section<Pick<Unpaid,'count'|'bands'|'openPaise'> & Partial<Unpaid>>
+  cash: Section<{ flow:Omit<Flow,'negativeDays'|'lowest'> & {negativeDays?:number; lowest?:{date:string; closingPaise:number}}
+    debt:Omit<Debt,'supplierOpeningPaise'|'supplierBilledPaise'|'supplierPaidPaise'|'payments'> & {payments?:Debt['payments']} }>
   bills: Section<Bill[]>
   rounding?: number
   qualityFlags?: {identity:boolean; openingGap:boolean}
@@ -30,6 +35,11 @@ export type ReviewSession = {
   revision:string
   data:ReviewData
   // Only generated offline fixtures can opt into local printing.
+  live?:boolean
+  start?:()=>void
+  refresh?:()=>void
+  history?:{topic:string;reason:string;status:'pending'|'approved'|'declined';note?:string}[]
+  decision?:{ownerVisibleReason:string;nextActionForOwner:string;conditions:string[];refusalRationale?:string}
   localPrint?:boolean
   language?:Locale
   onLanguage?:(locale:Locale)=>void

@@ -15,7 +15,7 @@ export function Quality({data,inspect}:{data:ReviewData;inspect:()=>void}){
   }
   if(data.cash.state==='shared'){
     const {flow}=data.cash.value
-    if(flow.negativeDays>0)rows.push({title:t.negative+' · '+n(flow.negativeDays),
+    if(flow.lowest&&flow.lowest.closingPaise<0)rows.push({title:flow.negativeDays===undefined?t.lowestDay:t.negative+' · '+n(flow.negativeDays),
       detail:date(flow.lowest.date)+' · '+money(flow.lowest.closingPaise)+' — '+f.bankUnknown,kind:'verifyFlag'})
     rows.push({title:t.schedule,detail:f.scheduleUnknown,kind:'missing'})
   }

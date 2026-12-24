@@ -7,6 +7,7 @@ import enF from '../../messages/en/finance.json'
 import hiF from '../../messages/hi/finance.json'
 import mrF from '../../messages/mr/finance.json'
 
+export const reviewText={en,hi,mr}
 export const LocaleContext=createContext<Locale>('en')
 export function useText(){
   const lang=useContext(LocaleContext)

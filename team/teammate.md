@@ -111,3 +111,13 @@ Started clean at 08a454b. Fast-forwarded Kartik-dev to origin/soham-dev 8882f2d,
 - Opened /owner with the demo owner role. SGP/2512/0001 was sold 6 Dec 2025, paid 14 Jan 2026 and has ₹0 left. The offline lender preview passed English, Hindi and Marathi journeys plus 108 responsive combinations.
 - Agreed with Soham that refusalRationale stays private to the lender. Only the intended owner-visible explanation and next action should go to the owner as decision messaging.
 - Next, bind ReviewSession to the published routes using the filtered case, application and revisions. Refresh both after writes and verify sharing changes, refusals and decision privacy across two sessions. The /review route remains disconnected. Live AI and fluent translation review are still pending.
+
+### 2026-12-25 04:06 +0530 — Kartik, Codex Desktop, live lender workflow
+
+Fast-forwarded clean Kartik-dev from c1d644c to origin/soham-dev 6e1ba59. Connected /review to the lender demo session and the projected application and case. Start or resume explicitly through /api/application/review. Send category or external requests through /api/requests and decisions through /api/decision. Every write is followed by uncached reads of both views. Scope and application revisions reset the form and stale evidence. The visible page refreshes every 15 seconds, on focus and on demand.
+
+The dashboard uses only projected fields. Unavailable ledger and daily count details are not inferred. The private refusalRationale stays with the lender. No changes to contracts, access policies or API handlers.
+
+Passed strict typecheck, lint, normal production build, 86 Vitest and 16 Python tests, the three offline language journeys and 108 responsive cases. After building, run node tests/finance/live-review.cjs with Playwright on NODE_PATH. The temporary application test exercised language switching, submission, start, invoice grant with customer dependency, external refusal, resume, conditional decision, reload, private rationale exclusion and paired reads after all six lender writes. The saved demo was not used.
+
+Use different browser profiles for owner and lender. Submit as owner first. Remaining work includes Ask Horizon with Soham and fluent translation review. Live sessions are demo roles. No real underwriting or fund transfer.

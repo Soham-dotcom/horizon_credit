@@ -52,7 +52,7 @@ export function Aging({data}:{data:Value<'unpaid'>}){
     {data.bands.map(b=><div className="band" key={b.minDays}><span>{b.minDays}{b.maxDays?'–'+b.maxDays:'+'} {t.days}</span>
       <span>{n(b.count)} {t.count}</span><b>{money(b.outstandingPaise)}</b></div>)}
     <details><summary>{t.calc}</summary><p>{f.receivables} {f.termsUnknown}</p>
-      <Pairs rows={[[t.ar,money(data.ledgerPaise)],[t.openingAR,money(data.openingPaise)],[t.unapplied,money(data.unappliedPaise)]]}/></details>
+      <Pairs rows={[[t.ar,money(data.ledgerPaise??null)],[t.openingAR,money(data.openingPaise??null)],[t.unapplied,money(data.unappliedPaise??null)]]}/></details>
   </>
 }
 
@@ -104,10 +104,10 @@ export function Repayment({session,cashOnly=false}:{session:ReviewSession;cashOn
   }
   if(cashOnly)return <>
     <section className="panel"><h2>{t.liquidity} · {t.inLakh}</h2>
-      <Trend rows={flow.monthly.map(m=>({month:m.month,value:m.closingPaise}))} initial={Math.max(0,flow.monthly.findIndex(m=>m.month===flow.lowest.date.slice(0,7)))}/>
+      <Trend rows={flow.monthly.map(m=>({month:m.month,value:m.closingPaise}))} initial={Math.max(0,flow.monthly.findIndex(m=>m.month===flow.lowest?.date.slice(0,7)))}/>
       <Table heads={[t.month,t.inflow,t.outflow,t.netMovement,t.closing]} rows={flow.monthly.map(m=>[m.month,money(m.inflowPaise),money(m.outflowPaise),money(m.netPaise),money(m.closingPaise)])}/>
     </section>
-    <section className="panel"><h2>{t.risk}</h2><Pairs rows={[[t.lowestDay,date(flow.lowest.date)+' · '+money(flow.lowest.closingPaise)],[t.negative,n(flow.negativeDays)]]}/><p>{t.cashMethod} {f.bankUnknown}</p></section>
+    <section className="panel"><h2>{t.risk}</h2><Pairs rows={[[t.lowestDay,flow.lowest?date(flow.lowest.date)+' · '+money(flow.lowest.closingPaise):t.missing],[t.negative,flow.negativeDays===undefined?t.missing:n(flow.negativeDays)]]}/><p>{t.cashMethod} {f.bankUnknown}</p></section>
   </>
   return <>
     <section className="panel">
@@ -145,12 +145,12 @@ export function Repayment({session,cashOnly=false}:{session:ReviewSession;cashOn
       <Pairs rows={[[t.opening,money(debt.openingDebtPaise)],[t.principal,money(debt.principalPaidPaise)],
         [t.interest,money(debt.interestPaidPaise)],[t.debt,money(debt.closingDebtPaise)],[t.supplier,money(debt.supplierClosingPaise)]]}/>
       <p>{f.obligations} {f.scheduleUnknown}</p>
-      <details><summary>{t.annual}</summary><Table heads={[t.issued,t.principal,t.interest]}
-        rows={debt.payments.map(p=>[date(p.date),money(p.principalPaidPaise),money(p.interestPaidPaise)])}/></details>
+      {debt.payments&&<details><summary>{t.annual}</summary><Table heads={[t.issued,t.principal,t.interest]}
+        rows={debt.payments.map(p=>[date(p.date),money(p.principalPaidPaise),money(p.interestPaidPaise)])}/></details>}
     </section>
     <section className="panel"><h2>{t.risk}</h2>
-      <Pairs rows={[[t.cashStart,money(flow.openingPaise)],[t.netMovement,money(flow.netPaise)],[t.closing,money(flow.closingPaise)],[t.lowestDay,date(flow.lowest.date)+' · '+money(flow.lowest.closingPaise)],
-        [t.negative,n(flow.negativeDays)]]}/><p>{t.cashMethod} {f.bankUnknown}</p>
+      <Pairs rows={[[t.cashStart,money(flow.openingPaise)],[t.netMovement,money(flow.netPaise)],[t.closing,money(flow.closingPaise)],[t.lowestDay,flow.lowest?date(flow.lowest.date)+' · '+money(flow.lowest.closingPaise):t.missing],
+        [t.negative,flow.negativeDays===undefined?t.missing:n(flow.negativeDays)]]}/><p>{t.cashMethod} {f.bankUnknown}</p>
       <h3>{t.stress}</h3>
       {stress?<><p>{stress.receiptId} · {money(stress.delayedPaise)} · {date(stress.originalDate)} → {date(stress.newDate)}</p>
         <p>{f.delayOnly}</p><button aria-pressed={delay} onClick={()=>setDelay(!delay)}>{delay?t.reset:t.testDelay}</button>

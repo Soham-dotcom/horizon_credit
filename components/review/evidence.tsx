@@ -51,12 +51,12 @@ export function Evidence({data,request,pending}:{data:ReviewData;pending?:Review
 
 export function DraftDialog({change,draft,session,close,save,used}:{change:(lang:Locale)=>void;draft:Draft;session:ReviewSession;close:()=>void;save:(d:Draft)=>void;used:string[]}){
   const {t}=useText()
-  const [form,update]=useState(draft),[busy,setBusy]=useState(false),[error,setError]=useState<'required'|'failed'>()
+  const [form,update]=useState(draft),[busy,setBusy]=useState(false),[error,setError]=useState<'required'|'failed'|'minimumReason'>()
   const ref=useRef<HTMLDialogElement>(null)
   useEffect(()=>{const d=ref.current!; d.showModal(); return ()=>d.close()},[])
   const [confirm,review]=useState(false)
   const request=draft.kind==='request'
-  const refused=!request&&Boolean(session.refused?.length)
+  const refused=!request&&Boolean(session.refused?.length||session.history?.some(r=>r.status==='declined'))
   const options=request?requestOptions(session)
     : ['approve','conditional','decline']
   const allowed=options.filter(k=>!request||!used.includes(k)||draft.choice===k)
@@ -67,6 +67,9 @@ export function DraftDialog({change,draft,session,close,save,used}:{change:(lang
     if((!request&&!form.nextAction?.trim())||(refused&&!form.refusalRationale?.trim())||
       !allowed.includes(form.choice)||!form.reason.trim()||(form.choice==='conditional'&&!form.conditions.trim())){
       setError('required');return
+    }
+    if(session.live&&(form.reason.trim().length<10||(refused&&(form.refusalRationale?.trim().length??0)<10))){
+      setError('minimumReason');return
     }
     if(!request&&!confirm){setError(undefined);review(true);return}
     setBusy(true)
@@ -83,7 +86,7 @@ export function DraftDialog({change,draft,session,close,save,used}:{change:(lang
       {refused&&<p className="qualityWarning"><b>{t.refused}</b> · {session.refused?.map(k=>t[k]).join(', ')}</p>}
       {confirm?<div className="confirmation"><h3>{t[form.choice as keyof typeof t]}</h3><b>{t.reason}</b><p>{form.reason}</p>
         {form.conditions&&<><b>{t.conditions}</b><p>{form.conditions}</p></>}
-        {refused&&<><b>{t.refusalReason}</b><p>{form.refusalRationale}</p></>}
+        {refused&&<><b>{session.live&&t.lenderOnly+' - '}{t.refusalReason}</b><p>{form.refusalRationale}</p></>}
         <b>{t.nextAction}</b><p>{form.nextAction}</p></div>:<>
       {request?<label>{t.category}<select disabled={busy} value={form.choice}
         onChange={e=>update({...form,choice:e.target.value,conditions:''})}>
@@ -94,10 +97,10 @@ export function DraftDialog({change,draft,session,close,save,used}:{change:(lang
       </fieldset>}
       {form.choice==='bills'&&session.data.buyers.state!=='shared'&&<p>{t.needsBuyer}</p>}
       {!request&&<p>{t.explain}</p>}
-      <label>{t.reason}<textarea name="reason" disabled={busy} value={form.reason} onChange={e=>update({...form,reason:e.target.value})}/></label>
-      {form.choice==='conditional'&&<label>{t.conditions}<textarea name="conditions" disabled={busy} value={form.conditions} onChange={e=>update({...form,conditions:e.target.value})}/></label>}
-      {refused&&<label>{t.refusalReason}<textarea name="refusalRationale" disabled={busy} value={form.refusalRationale??''} onChange={e=>update({...form,refusalRationale:e.target.value})}/></label>}
-      {!request&&<label>{t.nextAction}<textarea name="nextAction" disabled={busy} value={form.nextAction??''} onChange={e=>update({...form,nextAction:e.target.value})}/></label>}
+      <label>{t.reason}<textarea name="reason" maxLength={request?1000:2000} disabled={busy} value={form.reason} onChange={e=>update({...form,reason:e.target.value})}/></label>
+      {form.choice==='conditional'&&<label>{t.conditions}<textarea name="conditions" maxLength={500} disabled={busy} value={form.conditions} onChange={e=>update({...form,conditions:e.target.value})}/></label>}
+      {refused&&<label>{session.live&&t.lenderOnly+' - '}{t.refusalReason}<textarea name="refusalRationale" maxLength={1000} disabled={busy} value={form.refusalRationale??''} onChange={e=>update({...form,refusalRationale:e.target.value})}/></label>}
+      {!request&&<label>{t.nextAction}<textarea name="nextAction" maxLength={500} disabled={busy} value={form.nextAction??''} onChange={e=>update({...form,nextAction:e.target.value})}/></label>}
       </>}
       {error&&<p role="alert">{t[error]}</p>}
       <div className="row"><button type="button" disabled={busy} onClick={()=>confirm?review(false):close()}>{confirm?t.edit:t.cancel}</button>

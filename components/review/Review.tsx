@@ -114,6 +114,19 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
       <div className="railFoot"><Icon name="shield"/><span>{t.consent}</span></div>
     </nav>
     {Boolean(session.pending?.length)&&<p role="status">{t.requested} · {session.pending?.map(k=>t[k]).join(', ')} — {t.waitRequests}</p>}
+    {session.live&&<section className="panel">
+      <div className="row"><strong>{t.workspace}</strong>
+        <button onClick={session.refresh}>{t.refreshView}</button>
+        {session.start&&<button className="primary" onClick={session.start}>{session.status==='submitted'?t.startReview:t.resumeReview}</button>}
+      </div>
+      {!!session.history?.length&&<details open={session.status==='responded'||blocked}><summary>{t.requestHistory}</summary>
+        {session.history.map((r,i)=><p key={i}><b>{r.topic} - {r.status==='pending'?t.awaiting:r.status==='approved'?t.agreed:t.refused}</b><br/>{r.reason}{r.note&&<><br/>{r.note}</>}</p>)}
+      </details>}
+      {session.decision&&<><p><b>{t.reason}</b> {session.decision.ownerVisibleReason}</p>
+        {!!session.decision.conditions.length&&<p><b>{t.conditions}</b> {session.decision.conditions.join(' / ')}</p>}
+        <p><b>{t.nextAction}</b> {session.decision.nextActionForOwner}</p>
+        {session.decision.refusalRationale&&<p><b>{t.lenderOnly} - {t.refusalReason}</b> {session.decision.refusalRationale}</p>}</>}
+    </section>}
     <div className="layout"><article>
       {tab==='overview'&&<>
         <div className="metrics">

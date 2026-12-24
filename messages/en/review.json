@@ -1,4 +1,12 @@
 {
+  "startReview": "Start review",
+  "resumeReview": "Resume review",
+  "refreshView": "Refresh",
+  "lenderOnly": "Lender only",
+  "minimumReason": "Use at least 10 characters for the reason and any refusal explanation.",
+  "requestHistory": "Request history",
+  "agreed": "Agreed",
+  "awaiting": "Waiting for owner",
   "openingAR": "Opening receivables",
   "unapplied": "Unapplied credits",
   "workspace": "Credit workspace",
