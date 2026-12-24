@@ -25,7 +25,7 @@ export default function Review({session}:{session?:ReviewSession}){
   function change(value:Locale){setLang(value);session?.onLanguage?.(value)}
   return <LocaleContext.Provider value={lang}><div className={"hz"+(session?" activeCase":"")+(collapsed?" narrow":"")} lang={lang}>
     <Header change={change}/>
-    {session&&!validApplication(session)?<InvalidCase/>:session?<Case collapse={()=>toggle(!collapsed)} collapsed={collapsed} change={change} key={JSON.stringify([session.revision,session.status,session.pending])} session={session}/>:<Pending/>}
+    {session&&!validApplication(session)?<InvalidCase/>:session?<Case collapse={()=>toggle(!collapsed)} collapsed={collapsed} change={change} key={JSON.stringify([session.revision,session.status,session.pending,session.refused])} session={session}/>:<Pending/>}
   </div></LocaleContext.Provider>
 }
 // This single-case UI must never display a replay for a different principal.
@@ -60,6 +60,7 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
   const [notice,notify]=useState(false)
   const [posted,setPosted]=useState(false)
   const canAct=session.status==='reviewing'&&!posted
+  const blocked=Boolean(session.pending?.length)
   const availableRequests=requestOptions(session).length
   function go(k:Tab){
     setTab(k);notify(false)
@@ -71,6 +72,7 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
   }
   const draftsOf=(kind:Draft['kind'])=>drafts.filter(d=>d.kind===kind)
   function open(kind:Draft['kind'],choice=''){
+    if(kind==='decision'&&blocked)return
     const found=draftsOf(kind).find(d=>kind==='decision'||d.choice===choice)
     setForm(found??{kind,choice,reason:'',conditions:''})
     notify(false)
@@ -109,10 +111,10 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
         <Icon name={(['grid','sales','buyers','flow','cash','bills'] as const)[i]}/><span>{label}</span></button>})}
       {canAct&&<><small>{t.actions}</small>
         <button title={t.request} aria-label={t.request} disabled={draftsOf('request').length>=availableRequests} onClick={()=>open('request')}><Icon name="request"/><span>{t.request}</span></button>
-        <button title={t.outcome} aria-label={t.outcome} onClick={()=>open('decision')}><Icon name="decision"/><span>{t.outcome}</span></button></>}
+        <button title={t.outcome} aria-label={t.outcome} disabled={blocked} onClick={()=>open('decision')}><Icon name="decision"/><span>{t.outcome}</span></button></>}
       <div className="railFoot"><Icon name="shield"/><span>{t.consent}</span></div>
     </nav>
-    {Boolean(session.pending?.length)&&<p role="status">{t.requested} · {session.pending?.map(k=>t[k]).join(', ')}</p>}
+    {Boolean(session.pending?.length)&&<p role="status">{t.requested} · {session.pending?.map(k=>t[k]).join(', ')} — {t.waitRequests}</p>}
     <div className="layout"><article>
       {tab==='overview'&&<>
         <div className="metrics">
@@ -150,7 +152,8 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
           [t.emi,loan?money(loan.emiPaise):t[data.cash.state]],
           [t.coverage,loan?.coverage!=null?n(loan.coverage)+'×':loan?t.missing:t[data.cash.state]],
           [t.debt,debt?money(debt.debt.closingDebtPaise):t[data.cash.state]]]}/>
-        {canAct&&<div className="actions"><button className="primary" onClick={()=>open('decision')}>{t.decision}<Icon name="arrow"/></button>
+        {blocked&&<p className="qualityWarning">{t.waitRequests}</p>}
+        {canAct&&<div className="actions"><button className="primary" disabled={blocked} onClick={()=>open('decision')}>{t.decision}<Icon name="arrow"/></button>
           <button onClick={()=>open('request')} disabled={draftsOf('request').length>=availableRequests}>{t.request}</button></div>}
         {notice&&<p role="status">{session.submit?t.sent:t.saved}</p>}
         {!session.submit&&<small>{t.demoNote}</small>}
@@ -165,9 +168,10 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
       </section>
     </aside></div>
     {canAct&&<div className="mobileActions">
+      {blocked&&<small>{t.waitRequests}</small>}
       {notice&&<small>{session.submit?t.sent:t.saved}</small>}
       <button disabled={draftsOf('request').length>=availableRequests} onClick={()=>open('request')}>{t.request}</button>
-      <button className="primary" onClick={()=>open('decision')}>{t.outcome}<Icon name="arrow"/></button>
+      <button className="primary" disabled={blocked} onClick={()=>open('decision')}>{t.outcome}<Icon name="arrow"/></button>
     </div>}
     {drawer&&<Drawer data={data} loan={loan} target={drawer} close={()=>inspect(undefined)}/>}
     {form&&<DraftDialog change={change} draft={form} session={session} close={()=>setForm(undefined)} save={save}

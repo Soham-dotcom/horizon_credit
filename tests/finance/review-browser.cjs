@@ -23,7 +23,7 @@ async function run(){
       await p.mouse.move(1,1)
       await p.screenshot({path:dir+name+'.png',animations:'disabled'})
     }
-    for(const m of ['summary','empty','pending']){
+    for(const m of ['summary','refused','waiting','empty','pending']){
       const source=fs.readFileSync(file(m),'utf8')
       // "Cash" is also an English UI label. Check the exact ledger as a data value.
       assert.ok(!source.includes('"ledger":"Cash"'))
@@ -53,6 +53,12 @@ async function run(){
     assert.match(await text(),/Invalid data/)
     assert.match(await text(),/Unavailable/)
     assert.match(await text(),/₹0/)
+    await open('waiting')
+    assert.equal(await p.locator('.actions .primary').isDisabled(),true)
+    await open('refused')
+    await click('.actions .primary')
+    assert.equal(await p.locator('textarea[name=refusalRationale]').count(),1)
+    await p.keyboard.press('Escape')
     await open('summary')
     assert.equal(await p.locator('.printAction').count(),0)
     await p.emulateMedia({media:'print'})
@@ -148,6 +154,15 @@ async function run(){
     await click('article button[aria-pressed]:not(.plot button)')
     assert.match(await text(),/62,59,794.89/)
     await tab(4)
+    await click('.quality .finding button')
+    assert.equal(await p.inputValue('article select'),'rounding')
+    const count=fixtureCount()
+    function fixtureCount(){
+      const data=JSON.parse(fs.readFileSync(file('full'),'utf8').match(/id="case" type="application\/json">(.*?)<\/script>/)[1]).data
+      return data.bills.value.filter(b=>b.rounding).length
+    }
+    assert.ok(count>0)
+    assert.equal(await p.locator('.billList details').count(),Math.min(count,10))
     await p.selectOption('article select','older')
     assert.equal(await p.locator('article details').count(),5)
     assert.match(await text(),/12,36,267.12/)
@@ -184,10 +199,11 @@ async function run(){
       await p.locator('dialog input[value='+choice+']').check()
       if(choice==='conditional')await screen('decision-options')
       await p.locator('dialog textarea').first().fill('Review only')
+      await p.fill('textarea[name=nextAction]','Provide the requested records')
       if(choice==='conditional'){
         await click('dialog button.primary')
         assert.equal(await p.locator('dialog [role=alert]').count(),1)
-        await p.locator('dialog textarea').last().fill('Verification needed')
+        await p.fill('textarea[name=conditions]','Verification needed')
       }
       await click('dialog button.primary')
       assert.equal(await p.locator('dialog .confirmation').count(),1)

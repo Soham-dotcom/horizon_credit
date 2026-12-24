@@ -168,3 +168,24 @@
   .hz.activeCase .brief>div {display:flex;flex-direction:row}
   .hz.activeCase .plot {height:130px}
 }
+
+.hz .qualityCounts {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 12px;margin:16px 0 4px;background:#eff5f6;color:#495c71;font-size:13px}
+.hz .qualityCounts span {display:flex;flex-direction:column;justify-content:space-between}
+.hz .qualityCounts b {font-size:21px;color:var(--ink)}
+.hz .finding {display:grid;grid-template-columns:minmax(95px,21%) 1fr;gap:14px;border-bottom:1px solid var(--line);padding:15px 0}
+.hz .finding p {margin:4px 0 0}
+.hz .finding small {color:#855013;font-weight:650}
+.hz .finding.invalid small {color:#a02c28}
+.hz .finding.missing small {color:var(--muted)}
+.hz .finding button {margin-top:10px}
+.hz .billList {scroll-margin-top:70px}
+.hz dialog textarea[name=nextAction],.hz dialog textarea[name=refusalRationale] {min-height:68px}
+@media(max-width:640px){
+ .hz .finding {grid-template-columns:1fr;gap:3px}
+ .hz .qualityCounts {font-size:12px;gap:6px;padding:10px 6px}
+}
+
+.hz.activeCase dialog form>.row:last-child {
+ position:sticky;bottom:-25px;background:white;padding:12px 0;border-top:1px solid var(--line)
+}
+.hz.activeCase dialog textarea {scroll-margin-bottom:86px}

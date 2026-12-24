@@ -1,3 +1,4 @@
+import {Quality} from './Quality'
 import React,{useState,useEffect,useRef} from 'react'
 import {categories,requestOptions,externalQuestions} from './model'
 import type {Draft,ReviewData,ReviewSession,Locale} from './model'
@@ -6,7 +7,13 @@ import {Gate,Icon,Language,Table,useText} from './ui'
 export function Evidence({data,request,pending}:{data:ReviewData;pending?:ReviewSession['pending'];request?:(s:string)=>void}){
   const {t,f,money,date,n}=useText()
   const [find,setFind]=useState(''),[filter,setFilter]=useState('all'),[page,setPage]=useState(0)
+  const evidence=useRef<HTMLElement>(null)
+  function inspect(){
+    setPage(0);setFind('');setFilter('rounding')
+    requestAnimationFrame(()=>{evidence.current?.focus({preventScroll:true});evidence.current?.scrollIntoView()})
+  }
   return <>
+    <Quality data={data} inspect={inspect}/>
     <section className="panel"><h2>{t.availability}</h2><p>{t.consent}</p>
       {categories.map(k=><div className="access" key={k}><b>{t[k]}</b>
         <span>{t[data[k].state]}</span>
@@ -15,27 +22,16 @@ export function Evidence({data,request,pending}:{data:ReviewData;pending?:Review
       {externalQuestions.map(k=>
         <div className="access" key={k}>{t[k]}{request&&!pending?.includes(k)&&<button onClick={()=>request(k)}>{t.request}</button>}</div>)}
     </section>
-    <section className="panel"><h2>{t.quality}</h2>
-      <p>{t.source} · {date(data.period.start)} – {date(data.period.end)}</p>
-      {(data.unpaid.state==='shared'||data.buyers.state==='shared')&&<p>{t.due} · {t.missing}. {f.termsUnknown}</p>}
-      {data.cash.state==='shared'&&<>
-        <p>{f.scheduleUnknown}</p>
-        {data.cash.value.flow.negativeDays>0&&<p className="qualityWarning"><b>{t.negative} · {data.cash.value.flow.negativeDays}</b><br/>{f.bankUnknown}</p>}
-      </>}
-      {data.qualityFlags?.identity&&<p className="qualityWarning">{f.identity}</p>}
-      {data.qualityFlags?.openingGap&&<p className="qualityWarning">{f.openingGap}</p>}
-      {data.buyers.state==='shared'&&data.bills.state==='shared'&&data.rounding!==undefined&&<p>{t.countWarning} · {data.rounding}. {f.rounding}</p>}
-    </section>
-    <section className="panel"><h2>{t.bills}</h2>
+    <section className="panel billList" tabIndex={-1} ref={evidence}><h2>{t.bills}</h2>
       {data.buyers.state!=='shared'?<p>{t.needsBuyer}</p>:<Gate section={data.bills}>{bills=>{
         const needle=find.trim().toLowerCase()
-        const matches=bills.filter(b=>(filter==='all'||(filter==='older'?(b.ageDays??0)>60:filter==='open'?b.outstandingPaise>0:b.outstandingPaise===0))&&
+        const matches=bills.filter(b=>(filter==='all'||(filter==='rounding'?b.rounding:filter==='older'?(b.ageDays??0)>60:filter==='open'?b.outstandingPaise>0:b.outstandingPaise===0))&&
           [b.buyer,b.invoiceId,...b.payments.map(p=>p.receiptId)].some(s=>s.toLowerCase().includes(needle)))
         return <>
           <p>{f.bill}</p>
           <div className="terms"><label>{t.find}<input type="search" value={find} onChange={e=>{setFind(e.target.value);setPage(0)}}/></label>
             <select aria-label={t.bills} value={filter} onChange={e=>{setFilter(e.target.value);setPage(0)}}>
-              <option value="all">{t.all}</option><option value="open">{t.open}</option><option value="older">{t.over60}</option><option value="paid">{t.settled}</option>
+              <option value="all">{t.all}</option>{bills.some(b=>b.rounding)&&<option value="rounding">{t.countWarning}</option>}<option value="open">{t.open}</option><option value="older">{t.over60}</option><option value="paid">{t.settled}</option>
             </select></div>
           {matches.length>0&&<p role="status">{n(matches.length)} {t.count} · {t.balance} {money(matches.reduce((sum,b)=>sum+b.outstandingPaise,0))}</p>}
           {!matches.length&&<p>{t.empty}</p>}
@@ -60,14 +56,16 @@ export function DraftDialog({change,draft,session,close,save,used}:{change:(lang
   useEffect(()=>{const d=ref.current!; d.showModal(); return ()=>d.close()},[])
   const [confirm,review]=useState(false)
   const request=draft.kind==='request'
+  const refused=!request&&Boolean(session.refused?.length)
   const options=request?requestOptions(session)
     : ['approve','conditional','decline']
   const allowed=options.filter(k=>!request||!used.includes(k)||draft.choice===k)
   const title=request?t.request:t.decision
   async function submit(e:React.FormEvent){
     e.preventDefault()
-    if(busy||session.status!=='reviewing')return
-    if(!allowed.includes(form.choice)||!form.reason.trim()||(form.choice==='conditional'&&!form.conditions.trim())){
+    if(busy||session.status!=='reviewing'||(!request&&session.pending?.length))return
+    if((!request&&!form.nextAction?.trim())||(refused&&!form.refusalRationale?.trim())||
+      !allowed.includes(form.choice)||!form.reason.trim()||(form.choice==='conditional'&&!form.conditions.trim())){
       setError('required');return
     }
     if(!request&&!confirm){setError(undefined);review(true);return}
@@ -82,19 +80,24 @@ export function DraftDialog({change,draft,session,close,save,used}:{change:(lang
       <Language change={change}/>
       <p>{session.submit?t.check:t.demoNote}</p>
       {!request&&<section className="decisionInfo"><b>{t.requiredProof}</b><p>{categories.filter(k=>session.data[k].state!=='shared').map(k=>t[k]).join(' · ')||t.bank+' · '+t.schedule}</p></section>}
+      {refused&&<p className="qualityWarning"><b>{t.refused}</b> · {session.refused?.map(k=>t[k]).join(', ')}</p>}
       {confirm?<div className="confirmation"><h3>{t[form.choice as keyof typeof t]}</h3><b>{t.reason}</b><p>{form.reason}</p>
-        {form.conditions&&<><b>{t.conditions}</b><p>{form.conditions}</p></>}</div>:<>
+        {form.conditions&&<><b>{t.conditions}</b><p>{form.conditions}</p></>}
+        {refused&&<><b>{t.refusalReason}</b><p>{form.refusalRationale}</p></>}
+        <b>{t.nextAction}</b><p>{form.nextAction}</p></div>:<>
       {request?<label>{t.category}<select disabled={busy} value={form.choice}
         onChange={e=>update({...form,choice:e.target.value,conditions:''})}>
         <option value="">—</option>{allowed.map(k=><option value={k} key={k}>{t[k as keyof typeof t]}</option>)}
       </select></label>:<fieldset className="outcomes" disabled={busy}><legend>{t.choose}</legend>
         {allowed.map(k=><label key={k}><input type="radio" name="outcome" value={k} checked={form.choice===k}
-          onChange={()=>update({...form,choice:k,conditions:''})}/>{t[k as keyof typeof t]}</label>)}
+          onChange={()=>update({...form,choice:k,conditions:'',nextAction:''})}/>{t[k as keyof typeof t]}</label>)}
       </fieldset>}
       {form.choice==='bills'&&session.data.buyers.state!=='shared'&&<p>{t.needsBuyer}</p>}
       {!request&&<p>{t.explain}</p>}
-      <label>{t.reason}<textarea disabled={busy} value={form.reason} onChange={e=>update({...form,reason:e.target.value})}/></label>
-      {form.choice==='conditional'&&<label>{t.conditions}<textarea disabled={busy} value={form.conditions} onChange={e=>update({...form,conditions:e.target.value})}/></label>}
+      <label>{t.reason}<textarea name="reason" disabled={busy} value={form.reason} onChange={e=>update({...form,reason:e.target.value})}/></label>
+      {form.choice==='conditional'&&<label>{t.conditions}<textarea name="conditions" disabled={busy} value={form.conditions} onChange={e=>update({...form,conditions:e.target.value})}/></label>}
+      {refused&&<label>{t.refusalReason}<textarea name="refusalRationale" disabled={busy} value={form.refusalRationale??''} onChange={e=>update({...form,refusalRationale:e.target.value})}/></label>}
+      {!request&&<label>{t.nextAction}<textarea name="nextAction" disabled={busy} value={form.nextAction??''} onChange={e=>update({...form,nextAction:e.target.value})}/></label>}
       </>}
       {error&&<p role="alert">{t[error]}</p>}
       <div className="row"><button type="button" disabled={busy} onClick={()=>confirm?review(false):close()}>{confirm?t.edit:t.cancel}</button>

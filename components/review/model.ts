@@ -24,7 +24,7 @@ export type ReviewData = {
 }
 export const categories = ['sales','concentration','unpaid','buyers','cash','bills'] as const
 export type Category = typeof categories[number]
-export type Draft = { kind:'request'|'decision'; choice:string; reason:string; conditions:string }
+export type Draft = { kind:'request'|'decision'; choice:string; reason:string; conditions:string; nextAction?:string; refusalRationale?:string }
 export type ReviewSession = {
   // Supplied only by a server-authorised adapter. Remount on case or permission revision.
   revision:string
@@ -34,6 +34,8 @@ export type ReviewSession = {
   language?:Locale
   onLanguage?:(locale:Locale)=>void
   status:'submitted'|'reviewing'|'requested'|'responded'|'approved'|'conditional'|'declined'
+  // Adapter must pass explicit refusals. Hidden data alone says nothing about refusal.
+  refused?:(Category|typeof externalQuestions[number])[]
   pending?:(Category|typeof externalQuestions[number])[]
   submit?:(draft:Draft, revision:string)=>Promise<void>
   simulate?:(rateBps:number, months:number, revision:string)=>Promise<ReturnType<typeof F.replayLoan>['value']>

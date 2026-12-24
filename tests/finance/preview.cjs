@@ -26,8 +26,9 @@ const result = buildSync({stdin:{contents:`
 `,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,minify:true,
   define:{'process.env.NODE_ENV':'"production"'},nodePaths,outfile:'review.js',jsx:'automatic'})
 const asset = ext=>result.outputFiles.find(f=>f.path.endsWith(ext)).text
-for (const mode of ['full','customers','summary','empty','errors','pending']) {
-  const session = mode==='pending'?null:{localPrint:mode==='full',revision:'preview-'+mode,status:'reviewing',data:api.exports.fixture(c,mode)}
+for (const mode of ['full','customers','summary','refused','waiting','empty','errors','pending']) {
+  const session = mode==='pending'?null:{localPrint:mode==='full',revision:'preview-'+mode,status:'reviewing',data:api.exports.fixture(c,['waiting','refused'].includes(mode)?'summary':mode),
+    ...(mode==='waiting'?{pending:['buyers']}:mode==='refused'?{refused:['buyers']}:{})}
   const data = JSON.stringify(session).replaceAll('<','\\u003c')
   const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
