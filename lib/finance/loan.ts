@@ -34,13 +34,15 @@ export function replayBalances(monthly: { month:string; openingPaise:number; clo
   const months = monthly.map(({ month, closingPaise }, index) => ({
     month, recordedPaise: closingPaise, adjustedPaise: closingPaise - (index + 1) * payment
   }))
+  const first = monthly[0], last = monthly.at(-1), finalReplay = months.at(-1)
+  if (!first || !last || !finalReplay) throw new RangeError('Missing replay balances')
   const weakest = months.reduce((a,b) => a.adjustedPaise <= b.adjustedPaise ? a : b)
   // Existing service is already in historical cash. Add it back only for coverage.
-  const preServicePaise = monthly[monthly.length - 1].closingPaise - monthly[0].openingPaise + servicePaise
+  const preServicePaise = last.closingPaise - first.openingPaise + servicePaise
   const combinedServicePaise = servicePaise + months.length * payment
   const coverage = combinedServicePaise > 0 ? preServicePaise / combinedServicePaise : null
   return { principalPaise, annualRateBps, termMonths, emiPaise: payment,
     months, weakest, negativeMonths: months.filter(m => m.adjustedPaise < 0).length,
-    adjustedClosingPaise: months[months.length - 1].adjustedPaise,
+    adjustedClosingPaise: finalReplay.adjustedPaise,
     preServicePaise, existingServicePaise: servicePaise, combinedServicePaise, coverage }
 }

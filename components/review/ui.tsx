@@ -75,9 +75,10 @@ export function Trend({rows,initial,inspect}:{inspect?:(s:string)=>void;rows:Poi
   const {t,n,money,date}=useText()
   const id=useId().replace(/[^a-zA-Z0-9]/g,'')
   const [selected,pick]=useState(initial)
-  if(!rows.length) return <p>{t.empty}</p>
   const cur=rows[selected]??rows[0], prev=rows[selected-1]
-  const dual=cur.comparison!==undefined
+  if(!cur) return <p>{t.empty}</p>
+  const {comparison}=cur
+  const dual=comparison!==undefined
   const values=rows.flatMap(r=>[r.value,r.comparison??r.value]).map(p=>p/1e7)
   const step=Math.max(1,Math.ceil((Math.max(...values)-Math.min(...values))/4/5)*5)
   const bottom=Math.floor(Math.min(...values)/step)*step
@@ -89,7 +90,7 @@ export function Trend({rows,initial,inspect}:{inspect?:(s:string)=>void;rows:Poi
   return <div className="chart">
     <div className="readout" aria-live="polite"><span>{date(cur.month+'-01',true)} · {cur.month.slice(0,4)}</span>
       <b>{money(cur.value)}</b>
-      {dual?<strong>{t.adjusted} {money(cur.comparison!)}</strong>:prev&&prev.value!==0?
+      {dual?<strong>{t.adjusted} {money(comparison)}</strong>:prev&&prev.value!==0?
         <strong className={cur.value<prev.value?'down':''}>{cur.value>=prev.value?'+':''}{n(100*(cur.value-prev.value)/prev.value)}% {t.vs} {date(prev.month+'-01',true)}</strong>:null}
       {inspect&&<button onClick={()=>inspect(cur.month)}>{t.openCalc}<Icon name="arrow"/></button>}
     </div>

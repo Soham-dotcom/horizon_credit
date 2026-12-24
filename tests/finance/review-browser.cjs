@@ -1,8 +1,10 @@
 // Run after preview.cjs. Local files only. No API or authentication simulation.
-const { chromium } = require('playwright')
-const { pathToFileURL } = require('node:url')
-const fs = require('node:fs')
-const assert = require('node:assert/strict')
+const {createRequire} = process.getBuiltinModule('node:module')
+const load = createRequire(__filename)
+const { chromium } = load('playwright')
+const { pathToFileURL } = process.getBuiltinModule('node:url')
+const fs = process.getBuiltinModule('node:fs')
+const assert = process.getBuiltinModule('node:assert/strict')
 const dir='data/generated/'
 const file=m=>dir+'review-'+m+'.html'
 const snapshot=JSON.parse(fs.readFileSync(dir+'case.json','utf8'))

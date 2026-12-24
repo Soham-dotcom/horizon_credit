@@ -69,11 +69,12 @@ test('final settlement determines the paid interval, open dates do not imply ove
   const evidence = finance.invoiceEvidence(c,id)
   expect(evidence.value).toMatchObject({rounding:true, settlementDays:39, ageDays:null, paidPaise:46711067})
   expect(evidence.evidence).toEqual([id,'RC-0001'])
-  expect(evidence.value.payments[0].paidPaise).toBe(46711067)
+  expect(evidence.value.payments[0]?.paidPaise).toBe(46711067)
   expect(JSON.stringify(evidence)).not.toContain('Bank')
   const copy = structuredClone(c)
   const invoice = copy.invoices.find(i => i.invoiceId === id)!
   const first = invoice.settlements[0]
+  if (!first) throw new Error("Missing fixture settlement")
   first.paidPaise -= 100
   invoice.outstandingPaise = 100
   expect(finance.billDetail(copy,id).value).toMatchObject({status:'partial', settlementDays:null, overdueDays:null})
@@ -88,9 +89,9 @@ test('collection priority, oldest and largest are different', () => {
   expect(rows.filter(r => r.openPaise)).toHaveLength(11)
   expect(rows[0]).toMatchObject({ name:'Sunrise Agro Equipment', over60Paise:102672744,
     oldestDays:115, medianPaidDays:49 })
-  expect(rows[0].priorityInvoiceIds).toHaveLength(4)
-  expect(finance.collections(c,'oldest').value.rows[0].oldestDays).toBe(119)
-  expect(finance.collections(c,'largest').value.rows[0].outstandingPaise).toBe(255515961)
+  expect(rows[0]?.priorityInvoiceIds).toHaveLength(4)
+  expect(finance.collections(c,'oldest').value.rows[0]?.oldestDays).toBe(119)
+  expect(finance.collections(c,'largest').value.rows[0]?.outstandingPaise).toBe(255515961)
 })
 
 test('top three by net sales and anonymous concentration', () => {
@@ -113,7 +114,7 @@ test('June decline, July comparison bases, recovery and anonymity', () => {
   expect(dip.julyVsJune.value.changePaise).toBe(7454750)
   expect(dip.august.value.toPaise).toBe(541447700)
   expect(dip.june.value.contributions).toEqual([])
-  expect(finance.salesChange(c,'2026-05','2026-05','buyer').value.contributions[0].contributionPercent).toBeNull()
+  expect(finance.salesChange(c,'2026-05','2026-05','buyer').value.contributions[0]?.contributionPercent).toBeNull()
 })
 
 test('product and buyer changes reconcile to the same total', () => {
@@ -154,7 +155,7 @@ test('daily calendar and monthly movement include physical cash', () => {
 test('EMI bounds and zero interest', () => {
   expect(finance.emiPaise(0,60)).toBe(7500000)
   expect(finance.emiPaise(1200,36)).toBe(14946439)
-  for (const [rate,n] of [[-1,60],[4001,60],[1200,0],[1200,60.5],[NaN,60],[12,121]])
+  for (const [rate,n] of [[-1,60],[4001,60],[1200,0],[1200,60.5],[NaN,60],[12,121]] as const)
     expect(() => finance.emiPaise(rate,n)).toThrow()
 })
 

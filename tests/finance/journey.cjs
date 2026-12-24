@@ -1,9 +1,11 @@
 // Browser contract tests. No server, model, session or owner is simulated in the shipped page.
-const {chromium}=require('playwright')
-const assert=require('node:assert/strict')
-const fs=require('node:fs')
-const {pathToFileURL}=require('node:url')
-const {execFileSync}=require('node:child_process')
+const {createRequire} = process.getBuiltinModule('node:module')
+const load = createRequire(__filename)
+const {chromium} = load('playwright')
+const assert = process.getBuiltinModule('node:assert/strict')
+const fs = process.getBuiltinModule('node:fs')
+const {pathToFileURL} = process.getBuiltinModule('node:url')
+const {execFileSync} = process.getBuiltinModule('node:child_process')
 const out='data/generated/'
 execFileSync(process.execPath,['tests/finance/preview.cjs','--test-adapter'])
 function fixture(mode){

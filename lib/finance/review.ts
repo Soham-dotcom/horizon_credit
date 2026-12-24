@@ -16,7 +16,7 @@ export function quality(c: Snapshot) {
   }
   if (c.openingLedgerDifferencePaise)
     add('openingGap', 'balanceSheet', Object.keys(c.accounts).map(k => 'ledger:' + k))
-  const capital = Object.keys(c.accounts).filter(k => c.accounts[k].group === 'Capital Account')
+  const capital = Object.entries(c.accounts).filter(([, account]) => account.group === 'Capital Account').map(([key]) => key)
   if (!capital.some(k => /kulkarni/i.test(k))) add('identity', 'owner', capital.map(k => 'ledger:' + k))
   const flow = cashFlow(c)
   if (flow.value.negativeDays) add('bankUnknown', 'cash', flow.evidence)
@@ -35,7 +35,7 @@ export function riskIndicators(c: Snapshot, annualRateBps: number, termMonths: n
   return {
     concentration: concentration(c),
     unpaid: metric(c, 'older', { over60Paise: sum(older, b => b.outstandingPaise),
-      over90Paise: older[1].outstandingPaise }, ar.evidence, 'calculated', ['termsUnknown']),
+      over90Paise: sum(older.filter(b => b.minDays > 90), b => b.outstandingPaise) }, ar.evidence, 'calculated', ['termsUnknown']),
     liquidity: metric(c, 'liquidity', { lowest: flow.value.lowest, negativeDays: flow.value.negativeDays },
       flow.evidence, 'calculated', ['bankUnknown']),
     debt: obligations(c), replay

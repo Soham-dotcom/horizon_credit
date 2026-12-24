@@ -7,7 +7,9 @@ import { revenue, salesChange } from './revenue'
 import type { Snapshot } from './source'
 
 function summary<T extends { evidence: string[]; sourceSha256: string }>(metric: T) {
-  const { evidence, sourceSha256, ...result } = metric
+  const result: Omit<T, "evidence" | "sourceSha256"> & { evidence?: string[]; sourceSha256?: string } = { ...metric }
+  delete result.evidence
+  delete result.sourceSha256
   return result
 }
 
