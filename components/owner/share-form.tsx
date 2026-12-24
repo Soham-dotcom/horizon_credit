@@ -13,14 +13,25 @@ import { LenderPreview } from "./lender-preview";
 import { CARD, Notice } from "./ui";
 import { useOwnerAction, useRefreshOnFocus } from "./use-owner-action";
 
+/** Summaries the lender can judge without seeing a single customer name. */
+const SUGGESTED: readonly DisclosureCategory[] = [
+  "monthly_sales",
+  "buyer_concentration",
+  "unpaid_bills",
+  "debt_and_cash",
+];
+
 export function ShareForm({
   applicationId,
   scopeRevision,
   granted,
+  about,
 }: {
   readonly applicationId: string;
   readonly scopeRevision: number;
   readonly granted: readonly DisclosureCategory[];
+  /** What each choice tells the lender about this business, if figures loaded. */
+  readonly about: Readonly<Record<DisclosureCategory, string>> | null;
 }) {
   const t = useTranslations("owner.share");
   const tPreview = useTranslations("owner.preview");
@@ -66,6 +77,32 @@ export function ShareForm({
 
   return (
     <div className="space-y-6">
+      <section
+        aria-labelledby="advice-heading"
+        className="rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-6"
+      >
+        <h2 id="advice-heading" className="text-base font-semibold text-slate-900">
+          {t("adviceTitle")}
+        </h2>
+        <p className="mt-1 text-sm leading-6 text-slate-800">{t("advice")}</p>
+        <Button
+          variant="outline"
+          className="mt-3 w-full sm:w-auto"
+          disabled={busy !== null || SUGGESTED.every((c) => selected.includes(c))}
+          onClick={() => {
+            setEdits(
+              DISCLOSURE_CATEGORIES.filter(
+                (c) => selected.includes(c) || SUGGESTED.includes(c),
+              ),
+            );
+            setPreview(null);
+            setSaved(false);
+          }}
+        >
+          {t("adviceAction")}
+        </Button>
+        <p className="mt-2 text-xs leading-5 text-slate-700">{t("adviceNote")}</p>
+      </section>
       <section aria-labelledby="choose-heading" className={CARD}>
         <h2 id="choose-heading" className="text-base font-semibold text-slate-900">
           {t("choose")}
@@ -93,12 +130,17 @@ export function ShareForm({
                     disabled={blocked || busy !== null}
                     onChange={() => toggle(category)}
                     aria-describedby={`${category}-detail`}
-                    className="mt-1 h-5 w-5 shrink-0 accent-slate-900"
+                    className="mt-1 h-5 w-5 shrink-0 accent-brand-700"
                   />
                   <span className="flex flex-1 flex-wrap items-start justify-between gap-2">
                     <span className="text-sm font-semibold text-slate-900">
                       {tCategory(`${category}.name`)}
                     </span>
+                    {SUGGESTED.includes(category) && !tag ? (
+                      <span className="rounded-md border border-brand-200 bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-800">
+                        {t("suggested")}
+                      </span>
+                    ) : null}
                     {tag ? (
                       <span
                         className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
@@ -123,6 +165,11 @@ export function ShareForm({
                     <span className="font-medium">{t("hides")}</span>{" "}
                     {tCategory(`${category}.hides`)}
                   </p>
+                  {about ? (
+                    <p className="mt-1.5 border-l-2 border-gold pl-3 text-slate-900">
+                      <span className="font-medium">{t("says")}</span> {about[category]}
+                    </p>
+                  ) : null}
                   {blocked ? (
                     <p className="font-medium text-amber-900">
                       {t(was ? "cascade" : "needsCustomer")}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 import { CurrencyAmount } from "@/components/shared";
 import { formatCompactInrFromPaise, formatInrFromPaise } from "@/lib/format";
 import { resolveLocale } from "@/lib/i18n/config";
@@ -18,15 +19,14 @@ export interface ChartSeries {
   readonly values: readonly number[];
 }
 
-export const CHART_COLORS = { first: "#257de0", second: "#f47230" } as const;
+export const CHART_COLORS = { first: "#009883", second: "#d96a1c" } as const;
 
-const W = 360;
 const H = 190;
 /** Room on the left for the scale, so labels never cover a bar. */
 const GUTTER = 56;
 const TOP = 14;
 const BOTTOM = 166;
-const MUTED_BAR = "#84b9f3";
+const MUTED_BAR = "#9bd6cc";
 
 /** Round tick values from the lowest to the highest amount, always with zero. */
 function ticksFor(values: readonly number[]): number[] {
@@ -62,15 +62,32 @@ export function MonthChart({
   readonly onSelect: (index: number) => void;
 }) {
   const locale = resolveLocale(useLocale());
+  const frame = useRef<HTMLDivElement>(null);
+  // Drawn at the real width, so labels stay the same size on every screen.
+  const [W, setWidth] = useState(300);
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) {
+      return;
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry && entry.contentRect.width > 0) {
+        setWidth(Math.round(entry.contentRect.width));
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const ticks = ticksFor(series.flatMap((s) => s.values));
   const min = ticks[0] ?? 0;
   const max = ticks.at(-1) ?? 1;
   const slot = (W - GUTTER) / months.length;
+  const bar = Math.min(24, slot - 5);
   const x = (index: number) => GUTTER + slot * (index + 0.5);
   const y = (value: number) => BOTTOM - ((value - min) / (max - min)) * (BOTTOM - TOP);
 
   return (
-    <figure className="max-w-lg">
+    <figure className="max-w-2xl">
       <figcaption className="text-sm font-semibold text-slate-900">{label}</figcaption>
       {series.length > 1 ? (
         <ul className="mt-1 flex flex-wrap gap-x-4 text-xs text-slate-700">
@@ -82,7 +99,7 @@ export function MonthChart({
           ))}
         </ul>
       ) : null}
-      <div className="relative mt-2">
+      <div ref={frame} className="relative mt-2">
         <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" aria-hidden="true">
           {ticks.map((tick) => (
             <line
@@ -103,11 +120,11 @@ export function MonthChart({
               s.values.map((value, index) => {
                 const height = Math.max(0, y(0) - y(value));
                 const r = Math.min(4, height);
-                const left = x(index) - 9;
+                const left = x(index) - bar / 2;
                 return (
                   <path
                     key={months[index]?.key ?? index}
-                    d={`M${left} ${y(0)}v${-(height - r)}q0 ${-r} ${r} ${-r}h${18 - 2 * r}q${r} 0 ${r} ${r}v${height - r}z`}
+                    d={`M${left} ${y(0)}v${-(height - r)}q0 ${-r} ${r} ${-r}h${bar - 2 * r}q${r} 0 ${r} ${r}v${height - r}z`}
                     fill={index === selected ? s.color : MUTED_BAR}
                   />
                 );
@@ -138,7 +155,7 @@ export function MonthChart({
               key={tick}
               x={GUTTER - 5}
               y={y(tick) + 4}
-              fontSize={11.5}
+              fontSize={11}
               textAnchor="end"
               fill="#475569"
             >
@@ -147,7 +164,7 @@ export function MonthChart({
           ))}
           {months.map((month, index) =>
             index % 2 === 0 ? (
-              <text key={month.key} x={x(index)} y={H - 6} fontSize={12} textAnchor="middle" fill="#475569">
+              <text key={month.key} x={x(index)} y={H - 6} fontSize={11} textAnchor="middle" fill="#475569">
                 {month.short}
               </text>
             ) : null,

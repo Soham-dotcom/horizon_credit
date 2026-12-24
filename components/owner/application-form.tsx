@@ -16,7 +16,7 @@ import type {
   ProjectedApplicationView,
 } from "@/lib/contracts";
 import { parseRate, parseTerm } from "./terms";
-import { CARD, LINK, Notice, Row } from "./ui";
+import { CARD, LINK, Money, Notice, Row } from "./ui";
 import { useOwnerAction, useRefreshOnFocus } from "./use-owner-action";
 
 export function ApplicationForm({
@@ -89,7 +89,7 @@ export function ApplicationForm({
         <dl className="mt-2 divide-y divide-slate-100">
           <Row label={t("purpose")}>{t("purposeValue")}</Row>
           <Row label={t("amount")}>
-            <CurrencyAmount paise={terms.principalPaise} />
+            <Money paise={terms.principalPaise} />
           </Row>
           <Row label={t("rate")}>{t("rateValue", { rate: terms.annualRateBps / 100 })}</Row>
           <Row label={t("term")}>{t("termValue", { months: terms.termMonths })}</Row>
@@ -153,7 +153,7 @@ export function ApplicationForm({
       <dl className="mt-2 divide-y divide-slate-100">
         <Row label={t("purpose")}>{t("purposeValue")}</Row>
         <Row label={t("amount")}>
-          <CurrencyAmount paise={terms.principalPaise} />
+          <Money paise={terms.principalPaise} />
         </Row>
       </dl>
       <form

@@ -2,6 +2,8 @@
 
 **Maintained by Soham and Codex** · [Main tracker](soham-tracker.md) · [Work split](../WORK-SPLIT.md) · [Kartik’s published handoff](https://github.com/Soham-dotcom/horizon_credit/blob/Kartik-dev/team/teammate.md)
 
+**Update 25 Dec 2026, 04:52 IST** · `origin/Kartik-dev` at `f9db552`. Type fixes (`c1d644c`) and the live `/review` connection are done and verified here with both roles. Remaining: the Ask panel on `/review`, a fluent language check, final documents. The table below is the earlier 01:55 record.
+
 **Last checked 25 Dec 2026, 01:55 IST** · `origin/Kartik-dev` at [d654cc4](https://github.com/Soham-dotcom/horizon_credit/commit/d654cc42c2095d80c48cf3b1bd6a35be65803a48). Two commits and 37 changed paths since `fd342a9`. Soham’s implementation is on `origin/soham-dev` at [ad134f3](https://github.com/Soham-dotcom/horizon_credit/commit/ad134f34eeda6f26da1f459e278aa8c48d541a96). Main remains at `fd342a9`.
 
 **Next handoff** · Kartik can fetch Soham’s contracts and compare `ReviewSession` and the decision form with `lib/contracts/api.ts`. Verify one invoice and one permission change together after the adapter is ready.

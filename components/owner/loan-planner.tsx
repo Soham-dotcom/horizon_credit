@@ -1,14 +1,15 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { Button, CurrencyAmount, TextInput } from "@/components/shared";
 import { sendJson } from "@/lib/client/api";
 import type { ChallengeLoanTerms, LoanReplayResult } from "@/lib/contracts";
-import { formatInrFromPaise } from "@/lib/format";
+import { formatCompactInrFromPaise } from "@/lib/format";
+import { resolveLocale } from "@/lib/i18n/config";
 import { CHART_COLORS, MonthChart, type MonthLabel, MonthTable } from "./month-chart";
 import { parseRate, parseTerm } from "./terms";
-import { CARD, Notice, Row } from "./ui";
+import { CARD, Money, Notice, Row } from "./ui";
 import { useOwnerAction, useRefreshOnFocus } from "./use-owner-action";
 
 const sameTerms = (a: ChallengeLoanTerms, b: ChallengeLoanTerms) =>
@@ -22,6 +23,7 @@ export function LoanPlanner({
   initial,
   months,
   existingPaymentsPaise,
+  existingLoanPaise,
   endDate,
 }: {
   readonly applicationId: string;
@@ -31,12 +33,14 @@ export function LoanPlanner({
   readonly initial: LoanReplayResult;
   readonly months: readonly MonthLabel[];
   readonly existingPaymentsPaise: number;
+  readonly existingLoanPaise: number;
   readonly endDate: string;
 }) {
   const t = useTranslations("owner.loan");
   const tTerms = useTranslations("owner.application");
   const tFinance = useTranslations("finance");
   const tError = useTranslations("owner.errors");
+  const locale = resolveLocale(useLocale());
   const { busy, error, run, refresh } = useOwnerAction<"calculate" | "use">();
   const [rate, setRate] = useState(String(initial.scenario.annualRateBps / 100));
   const [term, setTerm] = useState(String(initial.scenario.termMonths));
@@ -83,7 +87,7 @@ export function LoanPlanner({
     },
   ];
   // Keeps a minus sign on the same line as its amount inside a sentence.
-  const inline = (paise: number) => formatInrFromPaise(paise).replace("₹", "\u2060₹");
+  const inline = (paise: number) => formatCompactInrFromPaise(paise, locale).replace("₹", "\u2060₹");
 
   return (
     <div className="space-y-6">
@@ -93,7 +97,7 @@ export function LoanPlanner({
         </h2>
         <dl className="mt-1">
           <Row label={tTerms("amount")}>
-            <CurrencyAmount paise={scenario.principalPaise} />
+            <Money paise={scenario.principalPaise} />
           </Row>
         </dl>
         <form
@@ -240,7 +244,7 @@ export function LoanPlanner({
         <dl className="divide-y divide-slate-100">
           {last ? (
             <Row label={t("end", { date: endDate })}>
-              <CurrencyAmount paise={last.adjustedClosingCashPaise} />
+              <Money paise={last.adjustedClosingCashPaise} />
             </Row>
           ) : null}
           <Row
@@ -251,7 +255,10 @@ export function LoanPlanner({
               </>
             }
           >
-            <CurrencyAmount paise={existingPaymentsPaise} />
+            <Money paise={existingPaymentsPaise} />
+          </Row>
+          <Row label={t("oldLoan")}>
+            <Money paise={existingLoanPaise} />
           </Row>
           <Row label={t("coverage")}>
             {result.historicalCoverageRatioX100.status === "present"

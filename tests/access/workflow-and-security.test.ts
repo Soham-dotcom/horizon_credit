@@ -1091,6 +1091,7 @@ describe("M2.5 Strict Workflow State Machine, Trusted Decision Evidence & Privat
         data: {
           status: "access_blocked",
           scopeRevision: app.scopeRevision,
+          language: "en",
           answer: "Invoice details are not currently shared for this review.",
           evidence: [],
           blockedCategories: ["invoice_evidence"],

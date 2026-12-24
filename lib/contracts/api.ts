@@ -1,7 +1,6 @@
 import { z } from "zod";
 import {
   EvidenceRefSchema,
-  IntegerMetricEnvelopeSchema,
   ValidationWarningSchema,
 } from "./evidence";
 import {
@@ -604,11 +603,21 @@ export const AskHorizonResultSchema = z
     ]),
     scopeRevision: ScopeRevisionSchema,
     answer: z.string().min(1),
-    supportingMetric: IntegerMetricEnvelopeSchema.optional(),
+    /** The language the question was asked in, which may differ from the screen. */
+    language: z.enum(["en", "hi", "mr"]),
+    /** Exact values behind the answer, already formatted. The first one leads. */
+    figures: z
+      .array(z.object({ label: z.string().min(1), value: z.string().min(1) }).strict())
+      .default([]),
     howCalculated: z.string().min(1).optional(),
+    /** What these records cannot prove. */
+    limitation: z.string().min(1).optional(),
     evidence: z.array(EvidenceRefSchema),
     blockedCategories: z.array(DisclosureCategorySchema).default([]),
     nextAction: z.string().min(1).optional(),
+    /** Owner screens only. Always a path inside this app. */
+    nextHref: z.string().startsWith("/owner").optional(),
+    /** True when code wrote the answer because no live model reply was usable. */
     isFallback: z.boolean(),
   })
   .strict();

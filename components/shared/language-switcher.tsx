@@ -77,7 +77,7 @@ export function LanguageSwitcher() {
       role="group"
       aria-label={t("label")}
       aria-busy={isPending}
-      className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-slate-100/80 p-1"
+      className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1"
     >
       <span className="sr-only">{t("label")}</span>
       {SUPPORTED_LOCALES.map((code) => {

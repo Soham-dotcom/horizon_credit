@@ -2,11 +2,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CopyText } from "@/components/owner/copy-text";
 import { CaseProblem, OwnerPage } from "@/components/owner/owner-page";
 import { SalesExplorer, type SalesMonth } from "@/components/owner/sales-explorer";
-import { CARD, Row } from "@/components/owner/ui";
-import { CurrencyAmount } from "@/components/shared";
+import { CARD, Money, Row } from "@/components/owner/ui";
 import { isoDateToMonthKey } from "@/lib/contracts";
 import { revenue, salesChange, salesDip } from "@/lib/finance";
-import { formatInrFromPaise } from "@/lib/format";
+import { formatCompactInrFromPaise, formatInrFromPaise } from "@/lib/format";
 import { resolveLocale } from "@/lib/i18n/config";
 import { billHref } from "@/lib/server/collections";
 import { monthLabel } from "@/lib/server/month-labels";
@@ -70,6 +69,8 @@ export default async function SalesPage() {
   const mainFall = june.contributions.reduce((low, c) =>
     c.changePaise < low.changePaise ? c : low,
   );
+  const short = (paise: number) => formatCompactInrFromPaise(paise, locale);
+  // The bank gets exact figures. The owner reads lakh, with exact months below.
   const money = {
     may: formatInrFromPaise(june.fromPaise),
     june: formatInrFromPaise(june.toPaise),
@@ -84,10 +85,10 @@ export default async function SalesPage() {
       <section className={CARD}>
         <dl className="divide-y divide-slate-100">
           <Row label={t("total")}>
-            <CurrencyAmount paise={sales.annualNetSalesPaise} />
+            <Money paise={sales.annualNetSalesPaise} />
           </Row>
           <Row label={t("average")}>
-            <CurrencyAmount paise={sales.averageMonthlyPaise} />
+            <Money paise={sales.averageMonthlyPaise} />
           </Row>
         </dl>
       </section>
@@ -99,18 +100,18 @@ export default async function SalesPage() {
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-700">
           <li>
             {t("june", {
-              june: money.june,
-              may: money.may,
-              fall: formatInrFromPaise(Math.abs(june.changePaise)),
+              june: short(june.toPaise),
+              may: short(june.fromPaise),
+              fall: short(Math.abs(june.changePaise)),
               percent: size(june.changePercent),
             })}
           </li>
-          <li>{t("july", { july: money.july, percent: size(july.changePercent) })}</li>
-          <li>{t("august", { august: money.august })}</li>
+          <li>{t("july", { july: short(july.toPaise), percent: size(july.changePercent) })}</li>
+          <li>{t("august", { august: short(dip.august.value.toPaise) })}</li>
           <li>
             {t("buyer", {
               buyer: mainFall.name,
-              amount: formatInrFromPaise(Math.abs(mainFall.changePaise)),
+              amount: short(Math.abs(mainFall.changePaise)),
               percent: size(mainFall.contributionPercent),
             })}
           </li>

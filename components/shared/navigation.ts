@@ -13,6 +13,8 @@ export interface AppNavItem {
   readonly href: string;
   readonly labelKey: CommonNavLabelKey;
   readonly exact?: boolean;
+  /** Shown in the wide-screen menu only. On a phone these open from Home. */
+  readonly wideOnly?: boolean;
 }
 
 /**
@@ -36,24 +38,8 @@ export const APP_ROUTES = {
 } as const;
 
 /**
- * Active navigation items for currently mounted foundation routes (`/` and `/owner`).
- */
-export const FOUNDATION_NAV_ITEMS: readonly AppNavItem[] = [
-  {
-    id: "workspace",
-    href: APP_ROUTES.workspace,
-    labelKey: "workspace",
-    exact: true,
-  },
-  {
-    id: "owner-home",
-    href: APP_ROUTES.owner.home,
-    labelKey: "ownerHome",
-  },
-] as const;
-
-/**
- * Phone-first menu for the owner screens. Collections and sales open from Home.
+ * Four items on a phone, as planned. A wide screen also has room for
+ * Collections and Sales.
  */
 export const OWNER_NAV_ITEMS: readonly AppNavItem[] = [
   {
@@ -61,6 +47,18 @@ export const OWNER_NAV_ITEMS: readonly AppNavItem[] = [
     href: APP_ROUTES.owner.home,
     labelKey: "home",
     exact: true,
+  },
+  {
+    id: "owner-collections",
+    href: APP_ROUTES.owner.collections,
+    labelKey: "collections",
+    wideOnly: true,
+  },
+  {
+    id: "owner-sales",
+    href: APP_ROUTES.owner.sales,
+    labelKey: "sales",
+    wideOnly: true,
   },
   {
     id: "owner-loan",

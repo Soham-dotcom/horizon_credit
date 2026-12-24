@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ApplicationForm } from "@/components/owner/application-form";
 import { RequestList } from "@/components/owner/request-list";
 import { OwnerPage } from "@/components/owner/owner-page";
-import { CARD, Row } from "@/components/owner/ui";
+import { CARD, Money, Row } from "@/components/owner/ui";
 import {
   CurrencyAmount,
   ErrorState,
@@ -31,7 +31,7 @@ async function Status({ application }: View) {
         <dl className="mt-3 divide-y divide-slate-100">
           <Row label={t("purpose")}>{t("purposeValue")}</Row>
           <Row label={t("amount")}>
-            <CurrencyAmount paise={terms.principalPaise} />
+            <Money paise={terms.principalPaise} />
           </Row>
           <Row label={t("rate")}>{t("rateValue", { rate: terms.annualRateBps / 100 })}</Row>
           <Row label={t("term")}>{t("termValue", { months: terms.termMonths })}</Row>

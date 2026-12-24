@@ -2,20 +2,24 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import {
   AppShell,
+  AskHorizon,
   EmptyState,
   ErrorState,
   OWNER_NAV_ITEMS,
 } from "@/components/shared";
+import { CASE_ID } from "@/lib/case/adapter";
 import type { CaseSnapshotError } from "@/lib/case/load";
 
 /** Frame shared by every owner screen: menu, language choice and heading. */
 export async function OwnerPage({
   title,
   subtitle,
+  wide = false,
   children,
 }: {
   readonly title: ReactNode;
   readonly subtitle?: ReactNode;
+  readonly wide?: boolean;
   readonly children: ReactNode;
 }) {
   const t = await getTranslations("owner.header");
@@ -23,8 +27,8 @@ export async function OwnerPage({
     <AppShell
       navItems={OWNER_NAV_ITEMS}
       roleBadge={t("roleBadge")}
-      maxWidth="narrow"
-      showMobileBottomNav
+      floating={<AskHorizon caseId={CASE_ID} />}
+      maxWidth={wide ? "wide" : "narrow"}
     >
       <div className="space-y-6">
         <header className="space-y-2">

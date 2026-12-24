@@ -2,7 +2,8 @@
   "brand": {
     "name": "Horizon",
     "tagline": "Financial intelligence and selective credit disclosure",
-    "demoBadge": "Demo environment"
+    "demoBadge": "Demo environment",
+    "demoShort": "Demo data"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -44,22 +45,175 @@
     "deniedDescription": "The business owner has not authorised disclosure for this category."
   },
   "workspace": {
-    "statusBadge": "Demo case",
-    "heading": "Horizon workspace",
-    "description": "One fictional business, Shree Ganesh Polymers, is asking for ₹45 lakh to buy a moulding machine. The owner chooses what to share and the lender reviews only that.",
-    "architectureTitle": "Active foundation safeguards",
-    "safeguardPaise": "Exact integer paise and ISO calendar dates across contracts and formatters.",
-    "safeguardDisclosure": "Explicit distinction between zero, missing, invalid, and withheld figures.",
-    "safeguardLanguage": "Persistent English, Hindi, and Marathi switching without altering source identifiers.",
-    "roleTitle": "Choose a demo role",
-    "roleDescription": "This is a demo, so there is no password. Both roles work on the same application. To use both at once, open the second role in another browser or on another device.",
-    "ownerAction": "Continue as owner (Mr. Kulkarni)",
-    "lenderAction": "Continue as lender (Ms. Iyer)",
     "currentOwner": "You are using the owner role.",
     "currentLender": "You are using the lender role.",
     "reset": "Start the demo again",
     "resetConfirm": "This clears the application, sharing choices, requests and decision for both roles. Continue?",
     "resetDone": "The demo has been reset to an empty draft.",
-    "roleError": "That did not work. Please try again."
+    "roleError": "That did not work. Please try again.",
+    "title": "One loan request, seen from both sides",
+    "intro": "Shree Ganesh Polymers, a plastic parts factory in Chakan, needs ₹45 lakh for a new moulding machine. The owner decides what to share. The lender sees only that.",
+    "demo": "Demo with a made-up business. No real money moves.",
+    "choose": "Who are you today?",
+    "ownerName": "Mr. Kulkarni",
+    "ownerRole": "Factory owner",
+    "ownerText": "See who owes you money, test the machine loan and choose what to share.",
+    "ownerAction": "Continue as owner",
+    "lenderName": "Ms. Iyer",
+    "lenderRole": "Credit officer",
+    "lenderText": "Review what the owner shared, ask for more and record a decision.",
+    "lenderAction": "Continue as lender",
+    "howTitle": "How it works",
+    "how1": "The owner reads the business in plain words, from Tally records.",
+    "how2": "The owner chooses what to share, then submits.",
+    "how3": "The lender reviews, asks for more if needed, and decides.",
+    "both": "There is no password. To use both roles at once, open the second one in another browser or on another device."
+  },
+  "ask": {
+    "title": "Ask Horizon",
+    "open": "Ask Horizon",
+    "close": "Close",
+    "intro": "Ask in English, Hindi or Marathi. Answers use only this case's Tally records.",
+    "placeholder": "Type your question",
+    "send": "Ask",
+    "thinking": "Checking the records…",
+    "try": "Try asking",
+    "you": "You asked",
+    "how": "How calculated",
+    "sources": "Sources",
+    "ai": "Written by AI from checked figures",
+    "fallback": "Calculated from the records, not written by AI",
+    "error": "That did not work. Your question is still here, so please try again.",
+    "changed": "What is shared has changed. Please ask again.",
+    "retry": "Try again",
+    "clear": "Clear",
+    "homeText": "Ask about your money, sales or the loan.",
+    "derived": {
+      "monthly-sales-summary": "12 months of sales entries in Tally",
+      "buyer-concentration-summary": "Sales entries by customer",
+      "unpaid-bills-summary": "Customer bills and matched payments",
+      "customer-detail-summary": "Customer accounts in Tally",
+      "debt-and-cash-summary": "Loan, bank and cash accounts in Tally",
+      "loan-replay-summary": "Month-end cash balances and the loan terms"
+    },
+    "suggest": {
+      "home": {
+        "q1": "Who should I call first?",
+        "q2": "How much do customers owe me?"
+      },
+      "collections": {
+        "q1": "Who should I call first?",
+        "q2": "How much money is older than 60 days?"
+      },
+      "sales": {
+        "q1": "Why did sales fall in June and July?",
+        "q2": "Are my sales stable?"
+      },
+      "loan": {
+        "q1": "What would the monthly payment do to my cash?",
+        "q2": "How much of my old loan is left?"
+      },
+      "application": {
+        "q1": "What papers may the lender ask for?",
+        "q2": "Can I afford the machine loan?"
+      },
+      "share": {
+        "q1": "What should I share with the lender?",
+        "q2": "How much do I depend on my three biggest buyers?"
+      },
+      "review": {
+        "q1": "Is revenue stable?",
+        "q2": "How much does it already owe, and can it carry 45 lakh more?",
+        "q3": "How dependent is it on its top 3 customers? Are any of them paying late?",
+        "q4": "What should I ask the owner for?"
+      }
+    },
+    "answers": {
+      "call": "Call {customer} first. {count, plural, one {# of their bills is} other {# of their bills are}} more than 60 days old, for {older}. They owe {total} in all.",
+      "unpaid": "Customers owe {total} on {count} bills, including GST. Of this, {older} on {olderCount} bills is more than 60 days old.",
+      "billOpen": "Bill {id} from {date} has {open} left to pay. It is {days} days old.",
+      "billPaid": "Bill {id} from {date} was for {gross}. It was fully paid on {paidOn}, after {days} days.",
+      "billMissing": "Please type the full bill number, exactly as it appears on the bill.",
+      "dip": "Sales were {may} in May and {june} in June, a fall of {junePercent}%. July was {july}, still {julyPercent}% below May. August recovered to {august}.",
+      "dipBuyer": "{buyer} bought {amount} less, which is {percent}% of the fall from May to June.",
+      "month": "Sales in {month} were {sales}.",
+      "up": "That is {percent}% more than {other}.",
+      "down": "That is {percent}% less than {other}.",
+      "year": "Sales over 12 months were {total}, or {average} a month on average. The lowest month was {lowMonth} at {low}, and the highest was {highMonth} at {high}. Sales fell {junePercent}% in June and recovered to {august} in August.",
+      "buyers": "The three largest buyers bring in {percent}% of sales.",
+      "buyerNames": "They are {list}.",
+      "buyerDays": "{name} (usually pays in {days} days)",
+      "buyersCurrent": "None of the three has an unpaid bill older than 60 days.",
+      "emi": "At {rate}% for {months} months, the new payment would be {emi} a month.",
+      "replay": "The tightest month would have been {month}. Recorded cash of {recorded} would have become {adjusted}.",
+      "coverage": "Over the year, cash before loan payments was {coverage} times the old and new payments together. The existing loan still has {left} to repay.",
+      "debt": "The existing loan has {left} left to repay. {principal} of the loan and {interest} of interest were paid in these 12 months. Suppliers are owed {suppliers} separately.",
+      "cash": "Cash and bank stood at {cash} on {date}.",
+      "cashLow": "The recorded balance was below zero on {days} days, with a low of {low} on {lowDate}.",
+      "shareNone": "Nothing is shared with the lender yet.",
+      "shareSome": "Shared with the lender: {list}.",
+      "shareHidden": "Not shared: {list}.",
+      "shareAdvice": "A good start is monthly sales, dependence on big buyers, unpaid bills, and debt and cash. None of these shows a customer name.",
+      "missingOwner": "The lender may ask you for bank statements and overdraft papers, payments received after {date}, agreed terms on older bills, the old loan's repayment schedule, and the machine quotation.",
+      "missingLender": "Useful checks before deciding: bank statements and overdraft papers, payments received after {date}, agreed terms on older bills, the existing loan's repayment schedule, and the machine quotation with the actual rate and fees.",
+      "clarify": "Do you mean the money customers owe, the existing loan, or the new machine payment?",
+      "unsupported": "I can explain collections, sales, buyers, the machine loan, debt and cash, sharing, and missing papers for this case. I cannot decide the loan or change what is shared.",
+      "blocked": "The owner has not shared this information. You can request: {list}.",
+      "declined": "The owner declined your request for: {list}. You can ask again with a clearer reason, or decide without it."
+    },
+    "limit": {
+      "terms": "The records do not contain agreed payment dates, so an old bill may not be late.",
+      "cause": "The records show what changed, not why. Order or machine downtime records would help explain it.",
+      "season": "One year of records cannot show whether this repeats every year.",
+      "replay": "This replays past cash. It is not a forecast or an offer from a lender.",
+      "bank": "These are book balances. Bank statements would confirm them."
+    },
+    "figures": {
+      "older": "Unpaid for more than 60 days",
+      "total": "Total owed by customers",
+      "customerTotal": "Total they owe",
+      "bills": "Unpaid bills",
+      "gross": "Bill total",
+      "open": "Left to pay",
+      "paidOn": "Paid on",
+      "june": "June 2026 against May",
+      "july": "July 2026 against May",
+      "august": "August 2026 sales",
+      "buyer": "{name}, May to June",
+      "sales": "Sales, {month}",
+      "change": "Change from {month}",
+      "year": "12-month sales",
+      "average": "Average month",
+      "topThree": "Share of three largest buyers",
+      "emi": "New monthly payment",
+      "tight": "Cash in {month} after the new payments",
+      "coverage": "Cash for each ₹1 of loan payments",
+      "loanLeft": "Existing loan left",
+      "suppliers": "Owed to suppliers",
+      "cash": "Cash and bank",
+      "low": "Lowest recorded balance"
+    },
+    "next": {
+      "call": "Open these bills",
+      "unpaid": "See all customers",
+      "bill": "Open this bill",
+      "sales": "See sales by month",
+      "buyers": "Choose what to share",
+      "loan": "Try other loan terms",
+      "share": "Choose what to share",
+      "application": "Open application",
+      "request": "Request access from the owner and explain why you need it."
+    },
+    "method": {
+      "call": "Customers are ranked by money unpaid for more than 60 days, then by their oldest bill.",
+      "unpaid": "Bills with GST, less the payments matched to them, up to {date}.",
+      "bill": "The bill total with GST, less the payments matched to it.",
+      "sales": "Sales entries before GST, added up by month of the bill.",
+      "buyers": "Sales to the three largest buyers divided by all sales, before GST.",
+      "emi": "A fixed monthly payment on ₹45 lakh. It is subtracted from each month's recorded closing cash, adding up over the months.",
+      "debt": "Opening loan less principal repaid. Cash is the bank and cash accounts added together.",
+      "sharing": "The sharing choices saved in Horizon now.",
+      "missing": "Papers that the Tally file does not contain."
+    }
   }
 }

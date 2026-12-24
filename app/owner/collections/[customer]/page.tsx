@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CopyText } from "@/components/owner/copy-text";
 import { CaseProblem, OwnerPage } from "@/components/owner/owner-page";
-import { CARD, LINK, Row } from "@/components/owner/ui";
+import { CARD, LINK, Money, Row } from "@/components/owner/ui";
 import { CurrencyAmount, FormattedDate, SourceIdentifier } from "@/components/shared";
 import type { InvoiceRecord } from "@/lib/contracts";
 import { formatInrFromPaise, formatIsoDate } from "@/lib/format";
@@ -104,10 +104,10 @@ export default async function CustomerPage({
       <section className={CARD}>
         <dl className="divide-y divide-slate-100">
           <Row label={t("balance")}>
-            <CurrencyAmount paise={row.outstandingPaise} />
+            <Money paise={row.outstandingPaise} />
           </Row>
           <Row label={t("older")}>
-            <CurrencyAmount paise={row.over60Paise} />
+            <Money paise={row.over60Paise} />
             <span className="block text-xs font-normal text-slate-600">
               {t("bills", { count: row.priorityInvoiceIds.length })}
             </span>

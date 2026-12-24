@@ -1,10 +1,27 @@
+import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
+import { formatCompactInrFromPaise, formatInrFromPaise } from "@/lib/format";
+import { resolveLocale } from "@/lib/i18n/config";
 
 export const CARD =
-  "rounded-xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6";
+  "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6";
 
 export const LINK =
-  "inline-flex min-h-11 items-center text-sm font-medium text-slate-900 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900";
+  "inline-flex min-h-11 items-center text-sm font-medium text-brand-700 underline underline-offset-4 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
+
+/** Lakh and crore first, because that is how the owner talks. Exact rupees below. */
+export function Money({ paise }: { readonly paise: number }) {
+  const short = formatCompactInrFromPaise(paise, resolveLocale(useLocale()));
+  const exact = formatInrFromPaise(paise);
+  return (
+    <span translate="no" className="tabular-nums">
+      {short}
+      {short === exact ? null : (
+        <span className="block text-xs font-normal tracking-normal text-slate-500">{exact}</span>
+      )}
+    </span>
+  );
+}
 
 export function Row({
   label,

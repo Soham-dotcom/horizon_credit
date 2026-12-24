@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
 @theme {
+  /* Shared with the lender workspace so both sides read as one product. */
+  --color-navy: #0c1a2d;
+  --color-gold: #dfbb77;
+  --color-brand-50: #ecf7f5;
+  --color-brand-100: #d3ece7;
+  --color-brand-200: #a7d8cf;
+  --color-brand-600: #0b7f70;
+  --color-brand-700: #006f61;
+  --color-brand-800: #05574d;
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal",

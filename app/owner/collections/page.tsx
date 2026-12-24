@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CaseProblem, OwnerPage } from "@/components/owner/owner-page";
-import { CARD, Notice, Row } from "@/components/owner/ui";
-import { CurrencyAmount } from "@/components/shared";
-import { formatInrFromPaise, formatIsoDate } from "@/lib/format";
+import { CARD, Money, Notice, Row } from "@/components/owner/ui";
+import { formatCompactInrFromPaise, formatIsoDate } from "@/lib/format";
 import { resolveLocale } from "@/lib/i18n/config";
 import {
   COLLECTION_SORTS,
@@ -37,6 +36,7 @@ export default async function CollectionsPage({
     );
   }
 
+  const short = (paise: number) => formatCompactInrFromPaise(paise, locale);
   const rows = customerRows(loaded, sort);
   const [top] = customerRows(loaded);
   const [largest] = customerRows(loaded, "largest");
@@ -49,13 +49,13 @@ export default async function CollectionsPage({
       <section className={CARD}>
         <dl className="divide-y divide-slate-100">
           <Row label={t("total")}>
-            <CurrencyAmount paise={total(rows, (r) => r.outstandingPaise)} />
+            <Money paise={total(rows, (r) => r.outstandingPaise)} />
             <span className="block text-xs font-normal text-slate-600">
               {t("bills", { count: total(rows, (r) => r.openCount) })}
             </span>
           </Row>
           <Row label={t("older")}>
-            <CurrencyAmount paise={total(rows, (r) => r.over60Paise)} />
+            <Money paise={total(rows, (r) => r.over60Paise)} />
             <span className="block text-xs font-normal text-slate-600">
               {t("bills", { count: total(rows, (r) => r.priorityInvoiceIds.length) })}
             </span>
@@ -94,10 +94,10 @@ export default async function CollectionsPage({
             <p>
               {t("why", {
                 top: top.name,
-                older: formatInrFromPaise(top.over60Paise),
+                older: short(top.over60Paise),
                 largest: largest.name,
-                total: formatInrFromPaise(largest.outstandingPaise),
-                largestOlder: formatInrFromPaise(largest.over60Paise),
+                total: short(largest.outstandingPaise),
+                largestOlder: short(largest.over60Paise),
                 oldest: oldest.name,
                 days: oldest.oldestDays ?? 0,
               })}
@@ -116,15 +116,15 @@ export default async function CollectionsPage({
                   <span translate="no" className="text-sm font-semibold text-slate-950">
                     {row.name}
                   </span>
-                  <span className="ml-auto text-sm font-semibold text-slate-950">
-                    {row.openCount === 0 ? t("clear") : <CurrencyAmount paise={row.outstandingPaise} />}
+                  <span className="ml-auto text-right text-base font-semibold text-slate-950">
+                    {row.openCount === 0 ? t("clear") : <Money paise={row.outstandingPaise} />}
                   </span>
                 </span>
                 {row.oldestOpenDate !== null && row.oldestDays !== null ? (
                   <span className="mt-1.5 block space-y-0.5 text-sm text-slate-600">
                     <span className={`flex justify-between gap-3 ${row.over60Paise > 0 ? "font-medium text-amber-900" : ""}`}>
                       <span>{t("olderShort")}</span>
-                      <CurrencyAmount paise={row.over60Paise} />
+                      <span translate="no">{short(row.over60Paise)}</span>
                     </span>
                     <span className="flex justify-between gap-3">
                       <span>{t("oldestOpen")}</span>

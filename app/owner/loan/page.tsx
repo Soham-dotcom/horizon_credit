@@ -56,6 +56,7 @@ export default async function LoanPage() {
         existingPaymentsPaise={
           snapshot.debt.principalPaidPaise + snapshot.debt.interestPaidPaise
         }
+        existingLoanPaise={snapshot.debt.closingPrincipalPaise}
         endDate={formatIsoDate(snapshot.reportingPeriod.cutoffDate, locale)}
       />
     </OwnerPage>

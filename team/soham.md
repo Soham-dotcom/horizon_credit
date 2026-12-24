@@ -168,3 +168,15 @@ On `soham-dev` after `4ef40b9`. Published with this note, after merging `origin/
 - Added `components/owner/{month-chart,loan-planner,sales-explorer,copy-text}.tsx`, `components/owner/terms.ts`, `lib/server/month-labels.ts` and `app/icon.svg`. `copy-text.tsx` replaces `reminder.tsx`. The loan screen is in the owner menu, Sales opens from Home.
 - Checked with Kartik's `c1d644c` in a scratch copy before merging: normal `next build` with type checking, ESLint and 86 Vitest tests passed. Live Chrome runs at 360 px in en, hi and mr passed.
 - Open: fluent review of the Hindi and Marathi. Next for Soham: Ask Horizon.
+
+### 2026-12-25 04:53 +0530 · Soham · Claude Code · Owner redesign, Ask Horizon and Kartik's lender connection
+
+On `soham-dev`, local only. Fast-forwarded to `origin/Kartik-dev` at `f9db552`. The rest is uncommitted.
+
+- Owner look and Home rebuilt: first action, four money tiles, who owes money with bill ages, sales and cash charts, loan steps, sharing and warnings. Amounts show lakh or crore first and the exact figure below. Share explains what each category says about the owner and suggests a starting set. Machine loan shows the old loan balance.
+- Ask Horizon: `lib/ai/`, `POST /api/ask`, `components/shared/ask-horizon.tsx`, `tests/ai/`. The model picks one of 13 actions and rewords a calculated answer. Code checks access and rejects wording with a wrong number, unit, sign, name or decision. Without a key it answers from calculations and says so.
+- Contract: `AskHorizonResultSchema` has `language`, `figures`, `limitation` and `nextHref`. `supportingMetric` is gone.
+- Fixed before sharing: example wording contained a real bill number, which reached the lender's page. A test now blocks real names and bill numbers in wording and model instructions.
+- Passed on the merged code: typecheck, lint, 129 Vitest and a production build. 16 Python tests passed. Chrome journeys passed for all owner screens in three languages, and for the full owner to lender story on the real `/review`: refuse, allow, decide, withdraw.
+- Not tested: a live Gemini model, because no key is set. The Hindi and Marathi needs a fluent reader. `tests/finance/live-review.cjs` was not run here because Playwright for Node is not installed.
+- For Kartik: `/review` has no Ask panel yet. In `LiveReview.tsx`, import `AskHorizon` from `@/components/shared` and add `<AskHorizon key={a.scopeRevision} caseId={a.caseId} scopeRevision={a.scopeRevision}/>` after the `inert` block. This was tried in a scratch copy and worked. The panel follows the app language, while the `/review` language menu is local, so save that choice with the shared switcher as well.

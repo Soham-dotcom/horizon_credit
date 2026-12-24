@@ -77,7 +77,21 @@
     "confirm": "Confirm these choices",
     "discard": "Discard changes",
     "noChange": "No changes to confirm.",
-    "saved": "Your sharing choices are saved."
+    "saved": "Your sharing choices are saved.",
+    "says": "What it says about you:",
+    "suggested": "Suggested",
+    "adviceTitle": "What should I share?",
+    "advice": "Start with the four summaries marked Suggested. They let the lender judge sales, unpaid bills, debt and cash without seeing any customer name. Share the other two only if the lender asks.",
+    "adviceAction": "Select the suggested four",
+    "adviceNote": "This only ticks the boxes. You still preview and confirm.",
+    "about": {
+      "monthly_sales": "Sales fell {percent}% in June, then recovered to {august} in August. The lender will probably ask about June.",
+      "buyer_concentration": "Three buyers bring in {percent}% of your sales. The lender may worry about what happens if one of them leaves.",
+      "unpaid_bills": "{older} of the {total} owed to you is more than 60 days old. The lender may ask if that money will come.",
+      "customer_detail": "It names your buyers. It also shows that {customer} owes {amount} of the older money.",
+      "debt_and_cash": "You repaid {repaid} of your loan this year. But your cash was below zero on {days} days, with a low of {low} on {date}. Be ready to explain this.",
+      "invoice_evidence": "It proves each sale and payment. Lenders usually need this only to check something specific."
+    }
   },
   "preview": {
     "heading": "What the lender will see",
@@ -240,7 +254,31 @@
     "applicationAction": "Open application",
     "trace": "See how one bill moves from sale to cash",
     "salesAction": "See sales by month",
-    "loanAction": "Try the machine loan"
+    "loanAction": "Try the machine loan",
+    "hello": "Hello, Mr. Kulkarni",
+    "owed": "Who owes you money",
+    "ages": "How old the unpaid bills are",
+    "newer": "60 days or less",
+    "old60": "Over 60 days",
+    "trends": "Your 12 months",
+    "tabSales": "Sales",
+    "tabCash": "Cash and bank",
+    "tapMonth": "Tap a month to see the amount.",
+    "machine": "Your machine loan",
+    "machineEmi": "about {emi} a month at {rate}% for {months} months",
+    "machineLow": "In {month}, this payment would have taken your cash below zero, to {amount}.",
+    "machineOk": "Your month-end cash would have stayed above zero all year.",
+    "steps": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "review": "Review",
+      "decided": "Decision"
+    },
+    "sharing": "What the lender can see",
+    "sharingCount": "{count} of 6 kinds of information shared",
+    "sharingNone": "Nothing shared yet",
+    "sharingAction": "Choose what to share",
+    "watch": "Check this"
   },
   "collections": {
     "title": "Collections",
@@ -319,7 +357,8 @@
     "coverage": "Cash for each ₹1 of loan payments",
     "coverageNote": "Past cash before loan payments, divided by old and new loan payments together. The year can look fine while one month falls short.",
     "assumptions": "What this assumes",
-    "unavailable": "Unavailable"
+    "unavailable": "Unavailable",
+    "oldLoan": "Existing loan left to repay"
   },
   "sales": {
     "title": "Sales",
