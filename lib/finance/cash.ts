@@ -50,7 +50,9 @@ function reconstruct(c: Snapshot, delay?: Delay) {
       inflow = recorded.inflowPaise
       outflow = recorded.outflowPaise
       if (delay) {
-        if (c.vouchers[delay.receiptId].date.startsWith(month)) inflow -= delayedPaise
+        const receipt = c.vouchers[delay.receiptId]
+        if (!receipt) throw new RangeError('Unknown delayed receipt')
+        if (receipt.date.startsWith(month)) inflow -= delayedPaise
         if (delay.newDate.startsWith(month) && delay.newDate <= c.period.end) inflow += delayedPaise
       }
       if (monthOpen + inflow - outflow !== closingPaise) throw new Error('Movement mismatch')

@@ -1,9 +1,10 @@
 // Offline fixtures only. Run from repo root. Output is private and git-ignored.
-const {buildSync} = require('esbuild')
-const fs = require('node:fs')
-const path = require('node:path')
-const {createHash} = require('node:crypto')
-const {createRequire} = require('node:module')
+const {createRequire} = process.getBuiltinModule('node:module')
+const load = createRequire(__filename)
+const {buildSync} = load('esbuild')
+const fs = process.getBuiltinModule('node:fs')
+const path = process.getBuiltinModule('node:path')
+const {createHash} = process.getBuiltinModule('node:crypto')
 const localRequire = createRequire(path.resolve('package.json'))
 const nodePaths = [path.dirname(path.dirname(require.resolve('react')))]
 const out = 'data/generated/'

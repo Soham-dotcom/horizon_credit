@@ -20,7 +20,7 @@ export function revenue(c: Snapshot) {
     const previous = c.monthlySales[i - 1]?.netSalesPaise
     const changePaise = previous === undefined ? null : netSalesPaise - previous
     return { month, netSalesPaise, changePaise,
-      changePercent: changePaise === null ? null : percent(changePaise, previous) }
+      changePercent: previous === undefined || changePaise === null ? null : percent(changePaise, previous) }
   })
   const total = sum(months, m => m.netSalesPaise)
   if (total !== c.annualNetSalesPaise) throw new Error('Sales mismatch')

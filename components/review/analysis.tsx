@@ -10,13 +10,13 @@ export function Sales({sales,expanded=false,contributions,inspect}:{inspect:(s:s
   const months=sales.months
   if(!months.length) return <p>{t.empty}</p>
   const june=months.findIndex(m=>m.month==='2026-06')
-  const may=months[june-1],july=months[june+1],aug=months[june+2]
+  const juneRow=months[june],may=months[june-1],july=months[june+1],aug=months[june+2]
   const label=(m:string)=>date(m+'-01',true)
   return <>
     <div className="row"><h2>{t.revenue}</h2><span className="muted">{t.inLakh} · {t.exGST}</span></div>
     <Trend rows={months.map(m=>({month:m.month,value:m.netSalesPaise}))} initial={Math.max(0,june)} inspect={inspect}/>
-    {may&&july&&aug&&<div className="events"><small>{t.mayBase}</small>
-      {[may,months[june],july,aug].map(m=><button key={m.month} onClick={()=>inspect(m.month)}>
+    {may&&juneRow&&july&&aug&&<div className="events"><small>{t.mayBase}</small>
+      {[may,juneRow,july,aug].map(m=><button key={m.month} onClick={()=>inspect(m.month)}>
         {label(m.month)} <b className={m.netSalesPaise<may.netSalesPaise?'down':''}>{m===may?t.baseline:pct(may.netSalesPaise?100*(m.netSalesPaise-may.netSalesPaise)/may.netSalesPaise:null)}</b>
       </button>)}
     </div>}
@@ -25,12 +25,12 @@ export function Sales({sales,expanded=false,contributions,inspect}:{inspect:(s:s
       <div>{t.low} · {label(sales.lowest.month)}<b>{money(sales.lowest.netSalesPaise,true)}</b></div>
       <div>{t.high} · {label(sales.highest.month)}<b>{money(sales.highest.netSalesPaise,true)}</b></div>
     </div>
-    {expanded&&may&&july&&aug&&<>
+    {expanded&&may&&juneRow&&july&&aug&&<>
       <h3>{t.dip}</h3>
       <Pairs rows={[
-        [label(months[june].month)+' '+t.vs+' '+label(may.month),money(months[june].changePaise)+' · '+pct(months[june].changePercent)],
+        [label(juneRow.month)+' '+t.vs+' '+label(may.month),money(juneRow.changePaise)+' · '+pct(juneRow.changePercent)],
         [label(july.month)+' '+t.vs+' '+label(may.month),pct(may.netSalesPaise?100*(july.netSalesPaise-may.netSalesPaise)/may.netSalesPaise:null)],
-        [label(july.month)+' '+t.vs+' '+label(months[june].month),pct(july.changePercent)],
+        [label(july.month)+' '+t.vs+' '+label(juneRow.month),pct(july.changePercent)],
         [t.recovery,money(aug.netSalesPaise)+' · '+pct(aug.changePercent)]
       ]}/><p>{f.causeUnknown}</p>
       {contributions&&<details><summary>{t.juneShare}</summary><p>{t.juneMethod}</p>
@@ -134,7 +134,11 @@ export function Repayment({session,cashOnly=false}:{session:ReviewSession;cashOn
         <Pairs rows={[[t.before,money(replay.preServicePaise)],[t.service,money(replay.existingServicePaise)],[t.combined,money(replay.combinedServicePaise)]]}/>
       </details>
       <details><summary>{t.table}</summary>
-        <Table heads={[t.month,t.inflow,t.outflow,t.recorded,t.adjusted]} rows={flow.monthly.map((m,i)=>[m.month,money(m.inflowPaise), money(m.outflowPaise),money(m.closingPaise),money(replay.months[i].adjustedPaise)])}/>
+        <Table heads={[t.month,t.inflow,t.outflow,t.recorded,t.adjusted]} rows={flow.monthly.map((m,i)=>{
+          const adjusted=replay.months[i]
+          if(!adjusted||adjusted.month!==m.month) throw new Error('Replay month mismatch')
+          return [m.month,money(m.inflowPaise),money(m.outflowPaise),money(m.closingPaise),money(adjusted.adjustedPaise)]
+        })}/>
       </details>
     </section>
     <section className="panel"><h2>{t.existing}</h2>

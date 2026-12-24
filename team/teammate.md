@@ -101,3 +101,13 @@ Kartik-dev based on d654cc4. Fresh origin/soham-dev still fd342a9. Working tree 
 Reviewed Soham's published foundation at dcb907d. The shared contracts and access policies are now available. No merge. Before connecting the form, map Draft.nextAction to nextActionForOwner and conditions to an array. Enforce RecordDecisionRequestSchema length limits (including a minimum of 10 characters for the owner reason and any refusal rationale), revisions and idempotency in the adapter. The offline form currently checks required text for presence only.
 
 Rebuilt the private preview and reran 16 Python tests, 17 Vitest tests, strict TypeScript, three language journeys and 108 responsive combinations. All passed. Generated snapshots, previews and local tooling remain ignored. Authenticated writes and live AI remain untested.
+
+### 2026-12-25 03:41 +0530 — Kartik, Codex Desktop, strict integration
+
+Started clean at 08a454b. Fast-forwarded Kartik-dev to origin/soham-dev 8882f2d, including 74e21c8 (case loader and owner record) and 65bf11f (sessions and routes). No conflicts. No separate edits to contracts, access or API routes.
+
+- Fixed 41 type errors across lib/finance, components/review and tests/finance with guarded lookups, paired bands and navigation entries, and explicit fixture checks. Kept noUncheckedIndexedAccess on. Resolved lint findings including the loan table key and CommonJS test imports. Tested with Node 22.19.
+- npm ci, typecheck, lint, 85 Vitest tests, 16 Python tests and npm run build passed. A clean Next cache outside the restricted runner resolved a worker connection failure. The importer reproduced the same case.json SHA-256. No generated data or dependencies included.
+- Opened /owner with the demo owner role. SGP/2512/0001 was sold 6 Dec 2025, paid 14 Jan 2026 and has ₹0 left. The offline lender preview passed English, Hindi and Marathi journeys plus 108 responsive combinations.
+- Agreed with Soham that refusalRationale stays private to the lender. Only the intended owner-visible explanation and next action should go to the owner as decision messaging.
+- Next, bind ReviewSession to the published routes using the filtered case, application and revisions. Refresh both after writes and verify sharing changes, refusals and decision privacy across two sessions. The /review route remains disconnected. Live AI and fluent translation review are still pending.

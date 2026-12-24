@@ -10,8 +10,8 @@ import './review.css'
 import './workspace.css'
 import {Drawer} from './Drawer'
 
-const tabs=['overview','sales','clients','repayment','evidence','liquidity'] as const
-type Tab=typeof tabs[number]
+const navItems=[['overview','grid'],['sales','sales'],['clients','buyers'],['liquidity','flow'],['repayment','cash'],['evidence','bills']] as const
+type Tab=typeof navItems[number][0]
 type Change=(lang:Locale)=>void
 function Header({change}:{change:Change}){
   const {t}=useText()
@@ -38,9 +38,9 @@ function validApplication({data,revision}:ReviewSession){
   const {flow,debt}=data.cash.value
   return Number.isSafeInteger(debt.servicePaise)&&flow.monthly.length===12&&
     flow.monthly.every((m,i)=>Number.isSafeInteger(m.openingPaise)&&Number.isSafeInteger(m.closingPaise)&&
-      m.openingPaise===(i?flow.monthly[i-1].closingPaise:flow.openingPaise)&&
+      m.openingPaise===(i?flow.monthly[i-1]?.closingPaise:flow.openingPaise)&&
       m.openingPaise+m.inflowPaise-m.outflowPaise===m.closingPaise)&&
-    flow.monthly[11].closingPaise===flow.closingPaise
+    flow.monthly[11]?.closingPaise===flow.closingPaise
 }
 function InvalidCase(){
   const {t}=useText()
@@ -88,7 +88,6 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
   const gap=loan&&loan.weakest.adjustedPaise<0
   const over60=data.unpaid.state==='shared'?data.unpaid.value.bands.filter(b=>b.minDays>60)
     .reduce((s,b)=>s+b.outstandingPaise,0):null
-  const navItems=['overview','sales','clients','liquidity','repayment','evidence'] as const
   const missing=categories.filter(k=>data[k].state!=='shared')
   return <main className="wrap" data-printable={!!session.localPrint&&!session.submit&&tab==='overview'&&!drawer&&!form}>
     <div className="context"><span className="eyebrow">{t.lender}</span>
@@ -105,10 +104,10 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
     <nav aria-label={t.navigation}>
       <div className="railTop"><Brand/><button className="collapse" title={t.navigation} aria-expanded={!collapsed} onClick={collapse}><Icon name="rail"/></button></div>
       <small>{t.assessment}</small>
-      {navItems.map((k,i)=>{
+      {navItems.map(([k,icon])=>{
         const label=k==='sales'?t.revenueNav:k==='clients'?t.buyerNav:t[k]
         return <button key={k} data-tab={k} title={label} aria-label={label} aria-current={tab===k?'page':undefined} onClick={()=>go(k)}>
-        <Icon name={(['grid','sales','buyers','flow','cash','bills'] as const)[i]}/><span>{label}</span></button>})}
+        <Icon name={icon}/><span>{label}</span></button>})}
       {canAct&&<><small>{t.actions}</small>
         <button title={t.request} aria-label={t.request} disabled={draftsOf('request').length>=availableRequests} onClick={()=>open('request')}><Icon name="request"/><span>{t.request}</span></button>
         <button title={t.outcome} aria-label={t.outcome} disabled={blocked} onClick={()=>open('decision')}><Icon name="decision"/><span>{t.outcome}</span></button></>}

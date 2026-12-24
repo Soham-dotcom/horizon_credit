@@ -24,7 +24,7 @@ export function Drawer({data,loan,target,close}:{data:ReviewData;loan:ReturnType
         [t.before,money(loan.preServicePaise)],[t.emi,n(loan.months.length)+' × '+money(loan.emiPaise)],[t.combined,money(loan.combinedServicePaise)]]}/>
       <h3>{money(loan.preServicePaise)} ÷ {money(loan.combinedServicePaise)}</h3>
       <p>{f.machineAssumptions} {f.historicalOnly} {f.bankUnknown}</p>
-      <Table heads={[t.month,t.recorded,t.adjusted]} rows={loan.months.map(m=>[m.month,money(m.recordedPaise),<span className={m.adjustedPaise<0?'down':''}>{money(m.adjustedPaise)}</span>])}/>
+      <Table heads={[t.month,t.recorded,t.adjusted]} rows={loan.months.map(m=>[m.month,money(m.recordedPaise),<span key={m.month} className={m.adjustedPaise<0?'down':''}>{money(m.adjustedPaise)}</span>])}/>
     </>}
     {!coverage&&current&&<>
       <h3>{date(target+'-01',true)} · {t.exGST}</h3><strong className="large">{money(current.netSalesPaise)}</strong>

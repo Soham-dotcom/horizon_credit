@@ -43,7 +43,11 @@ export const days = (start: string, end: string) =>
 export function entries(c: Snapshot, group: string) {
   const opening = Object.entries(c.accounts).filter(([, a]) => a.group === group)
   const postings = Object.entries(c.vouchers).flatMap(([id, v]) =>
-    v.postings.filter(p => c.accounts[p.ledger].group === group)
+    v.postings.filter(p => {
+      const account = c.accounts[p.ledger]
+      if (!account) throw new Error('Missing posting account')
+      return account.group === group
+    })
       .map(p => ({ ...p, id, date: v.date })))
   const openingPaise = sum(opening, ([, a]) => a.openingPaise)
   const signedPaise = sum(postings, p => p.signedPaise)

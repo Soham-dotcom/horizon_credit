@@ -5,7 +5,9 @@ function median(values: number[]) {
   if (!values.length) return null
   values.sort((a, b) => a - b)
   const mid = Math.floor(values.length / 2)
-  return (values[mid] + values[values.length - 1 - mid]) / 2
+  const upper = values[mid], lower = values[values.length - 1 - mid]
+  if (upper === undefined || lower === undefined) throw new RangeError('Missing median value')
+  return (upper + lower) / 2
 }
 
 function describe(i: Invoice, end: string) {
@@ -27,8 +29,7 @@ export function billDetail(c: Snapshot, invoiceId: string) {
 
 export function receivables(c: Snapshot) {
   const open = c.invoices.filter(i => i.outstandingPaise > 0)
-  const bands = [0, 31, 61, 91].map((minDays, index) => {
-    const maxDays = [30, 60, 90, null][index]
+  const bands = ([[0, 30], [31, 60], [61, 90], [91, null]] as const).map(([minDays, maxDays]) => {
     const bills = open.filter(i => {
       const age = days(i.issuedOn, c.period.end)
       return age >= minDays && (maxDays === null || age <= maxDays)
