@@ -1,0 +1,150 @@
+.hz.activeCase {
+ --rail:212px;--ink:#122238;--muted:#516175;--accent:#006f61;--line:#dfe5eb;--navy:#0c1a2d;
+ background:#f4f6f8;padding-left:var(--rail);transition:padding-left .16s;
+ &.narrow {--rail:74px}
+ & .wrap {width:min(1380px,95%)}
+ & header .wrap {min-height:62px}
+ & header .brand {display:none}
+ & .title {margin:0;border:0;padding:0;font-weight:600;color:var(--ink)}
+ & nav {position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:5;flex-direction:column;align-items:stretch;gap:5px;background:var(--navy);border:0;margin:0;padding:0 13px 20px;overflow:auto;flex-wrap:nowrap;transition:width .16s}
+ & nav .brand {color:white;letter-spacing:-.7px;font-size:22px}
+ & nav .brand path:first-child {fill:#dfbb77}
+ & .railTop {display:flex;justify-content:space-between;align-items:center;min-height:63px;border-bottom:1px solid #ffffff24;padding-left:6px}
+ & nav button {display:flex;justify-content:flex-start;text-align:left;gap:11px;white-space:normal;color:#c9d5e5;min-height:45px;padding:10px 12px;border-radius:6px;border:0;font-weight:500;font-size:14px;line-height:1.4}
+ & nav svg {flex-shrink:0}
+ & nav button:hover:not(:disabled) {background:#1e3249;color:white}
+ & nav button[aria-current] {background:#144043;color:white;box-shadow:inset 3px 0 #48c8ad}
+ & nav button[aria-current] svg {color:#7ce1ca}
+ & nav small {margin:26px 10px 8px;color:#a3b5ca;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:1.1px}
+ & nav .collapse {padding:6px}
+ & .railFoot {margin-top:auto;padding:18px 8px 0;border-top:1px solid #ffffff25;color:#bccadc;display:flex;gap:9px;font-size:12px}
+ & .mobileActions {display:none}
+ & .railFoot svg {color:#ddbd80}
+ &.narrow nav :is(.brand,span,small) {display:none}
+ &.narrow nav button {justify-content:center}
+ &.narrow .railTop {justify-content:center;padding:0}
+ & main.wrap {padding-top:22px}
+ & h1 {font-size:30px;letter-spacing:-1px}
+ & h2 {font-size:18px;letter-spacing:-.4px}
+ & .company {margin-top:8px}
+ & .subtitle {color:var(--muted);margin-bottom:22px}
+ & .demo {border-color:#becad7;color:#526377}
+ & .shareLink {padding:0 6px;border:0;background:none;color:var(--accent);font-size:12px;min-height:24px}
+ & .shareLink:hover {text-decoration:underline}
+ & .layout {grid-template-columns:minmax(0,1fr) 296px;gap:20px}
+ & article,& aside {gap:14px}
+ & aside {position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;background:white;border:1px solid var(--line);border-radius:10px;gap:0}
+ & .panel,& .metrics,& .brief {border-radius:10px;box-shadow:0 2px 4px #10223804}
+ & .panel {padding:21px}
+ & aside .panel {border:0;border-radius:0;padding:18px}
+ & .case {background:white;border-top:3px solid #c19a50!important}
+ & .case .eyebrow {color:#785421}
+ & .amount {font-size:30px;margin:3px 0;letter-spacing:-1px}
+ & .watch {border-top:1px solid var(--line)!important}
+ & .watch h2 {margin-bottom:8px}
+ & .metrics {grid-template-columns:repeat(4,minmax(0,1fr))}
+ & .metrics button {padding:16px 13px}
+ & .metrics button b {font-size:clamp(21px,1.7vw,28px);letter-spacing:-.7px;font-weight:650;line-height:1.3}
+ & .metrics button span {color:#465870}
+ & .brief {background:white;border:1px solid var(--line);padding:15px 18px}
+ & .brief h2 {font-size:16px;display:flex;align-items:center;gap:12px}
+ & .brief h2:after {content:"";height:1px;flex:1;background:var(--line)}
+ & .brief>div {display:flex;gap:15px;margin-top:10px}
+ & .brief button {display:block;text-align:left;background:transparent;flex:1;border:0;padding:0;line-height:1.45;border-radius:0;font-size:13px}
+ & .brief button+button {padding-left:16px;border-left:1px solid var(--line)}
+ & .brief button b {display:flex;gap:6px;align-items:center;color:#344964}
+ & .brief button {display:flex;flex-direction:column;align-items:start;justify-content:flex-start;gap:0}
+ & .brief button.positive b {color:var(--accent)}
+ & .brief button.concern b {color:#995315}
+ & .brief button span {display:block;margin-top:5px;color:var(--muted);font-weight:400}
+ & .brief button:hover span {text-decoration:underline}
+ & .down {color:#b03633!important}
+ & .readout {margin:9px 0 14px}
+ & .readout button {margin-left:auto;min-height:34px;padding:5px 9px;font-size:12px;color:var(--accent)}
+ & .plot {height:190px;margin-bottom:42px}
+ & .plot .below {position:absolute;inset:auto 0 0;background:#fff1ef;z-index:-1}
+ & .gridline.zero {border-color:#904139;border-width:1.5px 0 0}
+ & .plot button i.negative {background:#b03633;border-color:white;box-shadow:0 0 0 3px #bc392534;width:12px;height:12px}
+ & .plot button[aria-pressed=true] {z-index:2}
+ & .tip {position:absolute;pointer-events:none;white-space:nowrap;background:var(--navy);color:white;font:500 12px/1.6 "Segoe UI","Nirmala UI",sans-serif;border-radius:5px;padding:6px 11px;box-shadow:0 3px 8px #162f4520}
+ & .events {display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+ & .events button {font-size:12px;flex:auto;border:0;min-height:34px;padding:5px;background:#f2f6f7;border-radius:4px}
+ & .events b {color:var(--accent)}
+ & .buyerBars {margin-top:18px}
+ & .buyerBars div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:12px;background:linear-gradient(var(--line),var(--line)) bottom/100% 4px no-repeat}
+ & .buyerBars i {height:4px;background:var(--accent);margin-right:auto;display:block}
+ & .buyerBars div:before {content:"";order:1;width:100%;height:0}
+ & .buyerBars i {order:2}
+ & dialog {border-radius:12px;padding:25px;max-height:92dvh}
+ & dialog.drawer {margin:0 0 0 auto;width:min(530px,100%);height:100dvh;max-height:100dvh;border-radius:0;border:0;border-top:4px solid var(--accent)}
+ & .drawer .row:first-child {position:sticky;top:-25px;background:white;padding:14px 0;border-bottom:1px solid var(--line);z-index:1}
+ & .outcomes {margin:14px 0 0;border:0;padding:0}
+ & .outcomes legend {font-weight:600;font-size:13px;margin-bottom:6px}
+ & .outcomes label {display:flex;align-items:center;gap:12px;margin:5px 0;border:1px solid #ccd6de;border-radius:6px;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--ink);font-size:14px}
+ & .outcomes label:has(:checked) {border-color:var(--accent);background:#eaf6f3}
+ & .outcomes input {width:17px;height:17px;min-height:0;margin:0;accent-color:var(--accent)}
+ & .decisionInfo,& .confirmation {background:#f3f6f8;padding:12px;margin:12px 0;border-left:3px solid #b6904e;white-space:pre-wrap;overflow-wrap:anywhere}
+ & .confirmation h3 {margin-top:0}
+ & button {transition:background-color .14s,color .14s}
+ & button:focus-visible {outline:3px solid #bb8b39;outline-offset:1px}
+ &:not([lang=en]) :is(h1,h2,small,b,.amount) {letter-spacing:normal}
+ @media(min-width:831px) and (max-width:1199px){
+   --rail:72px;
+   & nav :is(.brand,span,small,.collapse) {display:none}
+   & nav button {justify-content:center}
+   & .railTop {background:linear-gradient(#dfbb77 0 48%,transparent 48% 56%,white 56% 72%,transparent 72% 80%,white 80%) center/26px 22px no-repeat}
+   & .layout {grid-template-columns:minmax(0,1fr) 258px;gap:12px}
+   & .metrics {grid-template-columns:1fr 1fr}
+   & .metrics button:nth-child(3):before {display:none}
+   & .brief>div {flex-direction:column;gap:9px}
+   & .brief button+button {border:0;padding:0}
+ }
+ @media(max-width:830px){
+   padding-left:0;
+   & main.wrap {padding-bottom:96px}
+   & .mobileActions {display:flex;position:fixed;inset:auto 0 0 0;background:white;border-top:1px solid var(--line);padding:10px 3% calc(10px + env(safe-area-inset-bottom));gap:8px;z-index:6}
+   & .mobileActions button {flex:1;padding:8px 4px;font-size:13px;min-height:44px}
+   & nav button:not([data-tab]) {display:none}
+   & .actions {display:none}
+   & .mobileActions {flex-wrap:wrap}
+   & .mobileActions small {flex-basis:100%;text-align:center}
+   & .mobileActions:has(small) {padding-top:5px}
+   & .compactLoan {margin-bottom:5px}
+   & .brief button {min-height:44px}
+   & nav button:hover:not(:disabled) {color:white}
+   & .drawer {padding-bottom:30px}
+   & header .brand {display:flex}
+   & header {background:var(--navy)}
+   & header .brand {color:white}
+   & .title {display:none}
+   & .layout {grid-template-columns:1fr}
+   & aside {position:static;max-height:none}
+   & nav {position:sticky;top:0;width:100%;flex-direction:row;overflow-x:auto;background:#f4f6f8;padding:4px 0;margin-bottom:10px;scrollbar-width:thin;gap:4px}
+   & nav :is(.railTop,small,.railFoot) {display:none}
+   & nav button {color:var(--muted);white-space:nowrap;font-size:13px;padding:8px;gap:5px}
+   & nav button[aria-current] {background:var(--navy);box-shadow:none}
+   & .metrics button {padding:12px}
+   & .compactLoan {display:flex}
+   & .company {gap:8px}
+   & h1 {font-size:25px}
+   & .wrap {width:93%}
+   & .panel {padding:16px}
+   & .subtitle {margin-bottom:10px}
+ }
+ @media(max-width:640px){
+   & .metrics {grid-template-columns:1fr 1fr}
+   & .metrics button b {font-size:20px}
+   & .brief>div {display:grid;gap:10px}
+   & .brief button+button {padding:0;border:0}
+   & .brief button span {margin:2px 0 0 24px}
+   & .brief {padding:14px}
+   & .context {gap:6px}
+   & .period {flex-basis:100%}
+   & .readout button {margin-left:0}
+   & .events small {width:100%}
+   & .events button {flex:1 0 42%}
+   & .plot {margin-right:10px}
+   & .tip {font-size:11px;padding:5px}
+ }
+}
+@media(prefers-reduced-motion:reduce){.hz.activeCase,.hz.activeCase nav,.hz.activeCase button{transition:none}}
