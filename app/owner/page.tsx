@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import { CARD, Row } from "@/components/owner/ui";
 import {
   APP_ROUTES,
   AppShell,
@@ -10,6 +8,7 @@ import {
   EmptyState,
   ErrorState,
   FormattedDate,
+  OWNER_NAV_ITEMS,
   SourceIdentifier,
 } from "@/components/shared";
 import { CaseSnapshotError, loadCase } from "@/lib/case/load";
@@ -20,7 +19,7 @@ import {
   formatReportingPeriod,
 } from "@/lib/format";
 import { resolveLocale } from "@/lib/i18n/config";
-import { readSessionToken, SESSION_COOKIE } from "@/lib/server/session";
+import { loadOwnerApplication, requireOwnerPage } from "@/lib/server/owner-page";
 
 /** First agreed record between both workstreams (WORK-SPLIT.md §4). */
 const FIRST_INVOICE_ID = "SGP/2512/0001";
@@ -37,23 +36,6 @@ async function loadOwnerSnapshot(): Promise<
     throw error;
   }
 }
-
-function Row({
-  label,
-  children,
-}: {
-  readonly label: string;
-  readonly children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
-      <dt className="text-sm text-slate-600">{label}</dt>
-      <dd className="ml-auto text-right text-sm font-medium text-slate-950">{children}</dd>
-    </div>
-  );
-}
-
-const CARD = "rounded-xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6";
 
 async function VerifiedRecord({ snapshot }: { readonly snapshot: CaseSnapshot }) {
   const t = await getTranslations("owner");
@@ -153,12 +135,11 @@ async function VerifiedRecord({ snapshot }: { readonly snapshot: CaseSnapshot })
 }
 
 export default async function OwnerWorkspacePage() {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (readSessionToken(token)?.role !== "owner") {
-    redirect(APP_ROUTES.workspace);
-  }
+  const viewer = await requireOwnerPage();
   const t = await getTranslations("owner");
   const snapshot = await loadOwnerSnapshot();
+  const pendingCount =
+    (await loadOwnerApplication(viewer))?.pendingRequests.length ?? 0;
   const backLink = (
     <Link
       href={APP_ROUTES.workspace}
@@ -169,7 +150,12 @@ export default async function OwnerWorkspacePage() {
   );
 
   return (
-    <AppShell roleBadge={t("header.roleBadge")} maxWidth="narrow">
+    <AppShell
+      navItems={OWNER_NAV_ITEMS}
+      roleBadge={t("header.roleBadge")}
+      maxWidth="narrow"
+      showMobileBottomNav
+    >
       <div className="space-y-6">
         <header className="space-y-2">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -179,6 +165,16 @@ export default async function OwnerWorkspacePage() {
             {t("header.subtitle")}
           </p>
         </header>
+
+        {pendingCount > 0 ? (
+          <Link
+            href={APP_ROUTES.owner.application}
+            className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            {t("pendingBanner", { count: pendingCount })}
+            <span className="underline">{t("pendingAction")}</span>
+          </Link>
+        ) : null}
 
         {snapshot === "missing" ? (
           <EmptyState
@@ -207,8 +203,6 @@ export default async function OwnerWorkspacePage() {
             <li>• {t("upcomingSections.collections")}</li>
             <li>• {t("upcomingSections.sales")}</li>
             <li>• {t("upcomingSections.loan")}</li>
-            <li>• {t("upcomingSections.application")}</li>
-            <li>• {t("upcomingSections.share")}</li>
           </ul>
         </section>
       </div>

@@ -59,6 +59,19 @@ export function formatMonthKey(
   }).format(date);
 }
 
+/** Date and time of a recorded action, always in Indian time. */
+export function formatTimestamp(
+  timestamp: string,
+  locale: AppLocale = "en",
+): string {
+  const intlTag = `${LOCALE_METADATA[locale].intlLocale}-u-nu-latn`;
+  return new Intl.DateTimeFormat(intlTag, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(timestamp));
+}
+
 export function formatReportingPeriod(
   period: ReportingPeriod,
   locale: AppLocale = "en",

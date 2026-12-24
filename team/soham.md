@@ -139,3 +139,13 @@ On `soham-dev` after `74e21c8`, published with this note. `origin/Kartik-dev` st
 - Passed 85 Vitest tests, ESLint on `app`, `lib`, `components/shared` and `tests/server`, and a live two-browser run on a scratch production build with type checking skipped. The 41 type errors in Kartik's files remain.
 - Limits: demo roles have no password. State is one JSON file, `data/generated/application.json`, so it needs one server process with a writable disk. Everyone using a deployment shares one application. Set `HORIZON_SESSION_SECRET` (32+ characters) to keep sessions across restarts, `HORIZON_STATE_FILE` to move the file.
 - Kartik next: bind `ReviewSession` to these routes. After each write, read `GET /api/application` and `GET /api/case` again. Soham next: Share and Application screens.
+
+### 2026-12-25 03:26 +0530 · Soham · Claude Code · Share and Application screens
+
+On `soham-dev` after `65bf11f`, published with this note. Soham ran and reviewed the screens.
+
+- Added `/owner/share` and `/owner/application`, `components/owner/`, `lib/client/api.ts`, `lib/server/owner-page.ts` and wording in `messages/{en,hi,mr}/owner.json`. `/owner` shows a banner for waiting requests. The owner menu gets the loan screen once it exists.
+- The preview uses the lender's own server filter. Allowing `invoice_evidence` without `customer_detail` shares both and says so.
+- Passed 85 Vitest tests, ESLint on the changed folders, and a live Chrome run at 360 px in en, hi and mr on a scratch production build with type checking skipped. The lender's side was driven through the routes, not Kartik's screens.
+- Open: fluent review of the Hindi and Marathi. Lender-written text is shown in the language it was typed in. External evidence is only agreed or refused, no file upload.
+- Next for Soham: collections, home, machine loan and sales screens.

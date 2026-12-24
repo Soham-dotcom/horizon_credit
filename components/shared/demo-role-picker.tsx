@@ -3,20 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { sendJson } from "@/lib/client/api";
 import type { ActorRole } from "@/lib/contracts";
 import { Button } from "./button";
 import { APP_ROUTES } from "./navigation";
-
-async function post(url: string, body?: unknown): Promise<void> {
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  });
-  if (!response.ok) {
-    throw new Error(`${url} returned ${response.status}`);
-  }
-}
 
 export function DemoRolePicker({
   currentRole,
@@ -36,10 +26,10 @@ export function DemoRolePicker({
     setNotice(null);
     try {
       if (action === "reset") {
-        await post("/api/demo/reset");
+        await sendJson("POST", "/api/demo/reset");
         setNotice("resetDone");
       } else {
-        await post("/api/session", { role: action });
+        await sendJson("POST", "/api/session", { role: action });
         router.push(
           action === "owner" ? APP_ROUTES.owner.home : APP_ROUTES.lender.review,
         );

@@ -103,12 +103,12 @@ describe("M1.4 Multilingual Infrastructure & Message Sets", () => {
     };
     const mr = (await loadLocaleMessages("mr")) as {
       common: { values: { withheld: string } };
-      owner: { upcomingSections: { share: string } };
+      owner: { share: { subtitle: string } };
     };
 
     expect(hi.common.values.withheld).toBe("साझा नहीं किया गया");
     expect(mr.common.values.withheld).toBe("शेअर केलेले नाही");
-    expect(mr.owner.upcomingSections.share).toContain("कर्जदाता");
-    expect(mr.owner.upcomingSections.share).not.toContain("कर्जदार ");
+    expect(mr.owner.share.subtitle).toContain("कर्जदाता");
+    expect(mr.owner.share.subtitle).not.toContain("कर्जदार ");
   });
 });

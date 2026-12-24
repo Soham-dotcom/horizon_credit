@@ -66,7 +66,7 @@ export function AppShell({
             {navItems.length > 0 ? (
               <nav
                 aria-label={tA11y("primaryNavigation")}
-                className="flex flex-wrap items-center gap-1"
+                className={`flex-wrap items-center gap-1 ${showMobileBottomNav ? "hidden sm:flex" : "flex"}`}
               >
                 {navItems.map((item) => {
                   const active = isNavItemActive(pathname, item);

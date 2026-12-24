@@ -78,6 +78,10 @@ export const PLANNED_OWNER_PRIMARY_NAV: readonly AppNavItem[] = [
   },
 ] as const;
 
+/** Owner screens that exist today. Add the loan screen here once it is built. */
+export const OWNER_NAV_ITEMS: readonly AppNavItem[] =
+  PLANNED_OWNER_PRIMARY_NAV.filter((item) => item.id !== "owner-loan");
+
 export function isNavItemActive(
   pathname: string,
   item: Pick<AppNavItem, "href" | "exact">,
