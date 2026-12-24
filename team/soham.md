@@ -159,3 +159,12 @@ On `soham-dev` after `8882f2d`, published with this note.
 - Owner buttons stay locked until refreshed data arrives after a save or an out-of-date message.
 - Passed 86 Vitest tests, ESLint on the changed folders, and live Chrome runs at 360 px in en, hi and mr on a scratch production build with type checking skipped, including missing and altered data files.
 - Open: fluent review of the Hindi and Marathi, and the 41 type errors in Kartik's files. Next for Soham: machine loan, then sales.
+
+### 2026-12-25 03:50 +0530 · Soham · Claude Code · Machine loan and Sales screens
+
+On `soham-dev` after `4ef40b9`. Published with this note, after merging `origin/Kartik-dev` at `c1d644c`.
+
+- Added `/owner/loan` (rate and term, EMI, tightest month, recorded cash against cash after the EMI, coverage, assumptions, save to the draft) and `/owner/sales` (12-month chart, change by customer, bills, copyable bank text). The bank text names a customer only while `customer_detail` is shared.
+- Added `components/owner/{month-chart,loan-planner,sales-explorer,copy-text}.tsx`, `components/owner/terms.ts`, `lib/server/month-labels.ts` and `app/icon.svg`. `copy-text.tsx` replaces `reminder.tsx`. The loan screen is in the owner menu, Sales opens from Home.
+- Checked with Kartik's `c1d644c` in a scratch copy before merging: normal `next build` with type checking, ESLint and 86 Vitest tests passed. Live Chrome runs at 360 px in en, hi and mr passed.
+- Open: fluent review of the Hindi and Marathi. Next for Soham: Ask Horizon.

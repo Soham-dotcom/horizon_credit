@@ -53,9 +53,9 @@ export const FOUNDATION_NAV_ITEMS: readonly AppNavItem[] = [
 ] as const;
 
 /**
- * Phone-first primary navigation structure for the owner journey (M2–M3).
+ * Phone-first menu for the owner screens. Collections and sales open from Home.
  */
-export const PLANNED_OWNER_PRIMARY_NAV: readonly AppNavItem[] = [
+export const OWNER_NAV_ITEMS: readonly AppNavItem[] = [
   {
     id: "owner-home",
     href: APP_ROUTES.owner.home,
@@ -78,10 +78,6 @@ export const PLANNED_OWNER_PRIMARY_NAV: readonly AppNavItem[] = [
     labelKey: "share",
   },
 ] as const;
-
-/** Owner screens that exist today. Add the loan screen here once it is built. */
-export const OWNER_NAV_ITEMS: readonly AppNavItem[] =
-  PLANNED_OWNER_PRIMARY_NAV.filter((item) => item.id !== "owner-loan");
 
 export function isNavItemActive(
   pathname: string,

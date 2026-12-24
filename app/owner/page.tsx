@@ -117,6 +117,9 @@ async function Figures({ loaded }: { readonly loaded: LoadedCase }) {
             />
           </Row>
         </dl>
+        <Link href={APP_ROUTES.owner.sales} className={LINK}>
+          {t("salesAction")}
+        </Link>
         {lowest ? (
           <div className="mt-3">
             <Notice tone="warning">
@@ -185,9 +188,14 @@ export default async function OwnerHomePage() {
           <p className="text-sm leading-6 text-slate-700">
             {t(`application.next.${application.status}`)}
           </p>
-          <Link href={APP_ROUTES.owner.application} className={LINK}>
-            {t("home.applicationAction")}
-          </Link>
+          <div className="flex flex-wrap gap-x-6">
+            <Link href={APP_ROUTES.owner.application} className={LINK}>
+              {t("home.applicationAction")}
+            </Link>
+            <Link href={APP_ROUTES.owner.loan} className={LINK}>
+              {t("home.loanAction")}
+            </Link>
+          </div>
         </section>
       ) : null}
     </OwnerPage>

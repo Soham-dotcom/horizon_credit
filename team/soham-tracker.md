@@ -98,8 +98,8 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 | M2.5 | S | PASS | R1 policy and contract checks passed on synthetic cases. Live authentication and integration remain separate. | M1.2 |
 | M2.6 | S | Published · Kartik to check figures | Authorised case read and mobile home. Show demo period, calculation time, cash, debt, outstanding, priority and pending action. | M1.5–6, M2.2–5 |
 | M2.7 | S | Published · Kartik to check figures | Customer list, priority explanation and three sorts. Bill and receipt drill-down retains filter and scroll. | M2.2, M2.6 |
-| M2.8 | S | Pending | Sales chart with table, month change, contributions, invoices and disclosure-safe copyable bank explanation. Distinguish observations from cause. | M2.3, M2.6 |
-| M2.9 | S | Pending | Validate replay API and connect machine-loan controls, reset, assumptions, existing payments, weakest month and balances. | M2.4–5 |
+| M2.8 | S | Built, checked in Chrome | Sales chart with table, month change, contributions, invoices and disclosure-safe copyable bank explanation. Distinguish observations from cause. | M2.3, M2.6 |
+| M2.9 | S | Built, checked in Chrome | Validate replay API and connect machine-loan controls, reset, assumptions, existing payments, weakest month and balances. | M2.4–5 |
 | M2.10 | S | Owner side published · lender screen to connect | Application draft, terms, actor, event, revision and status model. Persist edits within the stated demo mode and preserve values on failure. | M2.5 |
 
 ### M3 · One application from owner to lender and back · by midnight

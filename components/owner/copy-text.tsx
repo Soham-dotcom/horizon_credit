@@ -6,7 +6,15 @@ import { Button, TextareaField } from "@/components/shared";
 import { Notice } from "./ui";
 
 /** Copy only. Nothing is sent, and the owner can edit the text first. */
-export function Reminder({ message, hint }: { readonly message: string; readonly hint: string }) {
+export function CopyText({
+  label,
+  hint,
+  message,
+}: {
+  readonly label: string;
+  readonly hint: string;
+  readonly message: string;
+}) {
   const t = useTranslations("owner.collections");
   const box = useRef<HTMLDivElement>(null);
   const [text, setText] = useState(message);
@@ -28,7 +36,7 @@ export function Reminder({ message, hint }: { readonly message: string; readonly
   return (
     <div ref={box} className="space-y-3">
       <TextareaField
-        label={t("reminder")}
+        label={label}
         hint={hint}
         rows={11}
         value={text}

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { CopyText } from "@/components/owner/copy-text";
 import { CaseProblem, OwnerPage } from "@/components/owner/owner-page";
-import { Reminder } from "@/components/owner/reminder";
 import { CARD, LINK, Row } from "@/components/owner/ui";
 import { CurrencyAmount, FormattedDate, SourceIdentifier } from "@/components/shared";
 import type { InvoiceRecord } from "@/lib/contracts";
@@ -152,8 +152,9 @@ export default async function CustomerPage({
 
       {remind.length > 0 ? (
         <section className={CARD}>
-          <Reminder
+          <CopyText
             key={locale}
+            label={t("reminder")}
             hint={t("reminderHint", { date: cutoff })}
             message={t("reminderText", {
               customer: row.name,

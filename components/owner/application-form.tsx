@@ -15,23 +15,9 @@ import type {
   DisclosureCategory,
   ProjectedApplicationView,
 } from "@/lib/contracts";
+import { parseRate, parseTerm } from "./terms";
 import { CARD, LINK, Notice, Row } from "./ui";
 import { useOwnerAction, useRefreshOnFocus } from "./use-owner-action";
-
-function parseRate(text: string): number | null {
-  const value = text.trim();
-  if (!/^\d{1,2}(\.\d{1,2})?$/.test(value)) {
-    return null;
-  }
-  const bps = Math.round(Number(value) * 100);
-  return bps <= 4000 ? bps : null;
-}
-
-function parseTerm(text: string): number | null {
-  const value = text.trim();
-  const months = /^\d{1,3}$/.test(value) ? Number(value) : 0;
-  return months >= 12 && months <= 120 ? months : null;
-}
 
 export function ApplicationForm({
   applicationId,
