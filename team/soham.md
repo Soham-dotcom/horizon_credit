@@ -2,7 +2,9 @@
 
 **Starting context** — Soham's session includes AI-assisted review of the brief, JD and XML and prior planning. See the current [build plan and work split](../WORK-SPLIT.md). The plan is not a completed implementation.
 
-**Next** — Check the original requirements and one bill-to-receipt example, then compare findings with the teammate before recording agreed ownership.
+**Resume** — Read [Soham’s development tracker](soham-tracker.md) for the active batch, deferred checks and release status. Antigravity implements related steps continuously. Codex tracks progress, checks critical dependencies early, reviews batches independently and coordinates GitHub. Only take over application code if Soham explicitly requests it.
+
+Track Kartik’s published work and remaining dependencies in [Kartik’s feature status](kartik-status.md). Update it alongside the main tracker when new evidence arrives.
 
 ## Checkpoints
 
@@ -55,3 +57,61 @@ Connecting Soham’s working copy to the confirmed private repository Soham-dotc
 ### 2026-12-24 18:15 +0530 · Starting files checked
 
 Updated AGENTS.md, TEAM.md, PROJECT-PLAN.md and WORK-SPLIT.md for Kartik-dev. Added .gitignore and provided/README.md with hashes of the local inputs. Checked local links, exact branch spelling and ignored inputs. The remote was empty at the last fetch. Next, publish the common base, verify all three branches and have Kartik verify access from his laptop. No app code or change to Kartik’s note.
+
+### 2026-12-24 19:41 +0530 · Soham · Codex Desktop · local planning
+
+On `soham-dev` at `fd342a9`. Fetched `origin/Kartik-dev`, `origin/soham-dev` and `origin/main` at the same commit. No Kartik-specific changes or handoff yet. Three input hashes match. Created `team/soham-tracker.md` and updated `team/soham.md` locally. No application changes, installations or publication.
+
+Next is M1.1, the npm and Next.js foundation. First shared handoff after review is the financial contract. Kartik can independently check customer ledgers and prepare the importer. Compare ₹1,05,77,473.39 including GST at 30 Nov 2026 and invoice `SGP/2512/0001` against `RC-0001`. Need his reproducible import command because the XML and snapshot are Git-ignored.
+
+### 2026-12-24 22:43 +0530 · Soham · M1.1 PASS · local only
+
+Antigravity implemented the shell. Codex reviewed `app/`, package manifests, framework, lint and TypeScript configs and `.gitignore` on `soham-dev` at `fd342a9`. Clean offline install, dependency check, typecheck, lint, build and dev/production Chrome checks at 360 and 1366 px passed. Missing favicon and ESLint deprecation are follow-ups. Use D: for temporary install files given low C: space.
+
+Fetched `origin/Kartik-dev` at `fd342a9`, unchanged from main with no published handoff. Nothing staged or pushed. Next is M1.2, a shared Zod and TypeScript contract for the first invoice, allocations and monthly sales. Kartik can continue parsing and share his schema sample, ledger total and regeneration command. Publish the reviewed foundation and contract together when authorised.
+
+### 2026-12-24 22:55 +0530 · Soham · Codex Desktop · local only
+
+On `soham-dev` at `fd342a9`, updated `team/soham-tracker.md` and `team/soham.md` for batch validation. Checked repository state and fetched `origin/Kartik-dev` at `fd342a9`. No new pushed paths or checkpoint. M1.1 remains verified. No app changes or repeat app tests in this workflow update.
+
+Next, Antigravity can implement M1.2, M1.4 and M1.5 continuously. Check the shared contract early, then review the working multilingual shell together with the contract. Kartik can prepare the M1.3 importer, regeneration command and sample independently. Real-record verification needs those results and his M0.3 reconciliation.
+
+### 2026-12-24 23:42 +0530 · Soham · Codex Desktop · local review
+
+`soham-dev` at `fd342a9`. Fetched `origin/Kartik-dev` at `fd342a9`, no separate commits, changed paths or handoff. Reviewed Antigravity's local M1.2, M1.4 and M1.5 in app, components/shared, lib, messages, tests, configs and manifests. Codex updated only `team/soham-tracker.md` and `team/soham.md`. Nothing staged or published.
+
+**NEEDS FIXES** · Typecheck, lint, production build, 22 tests and Chrome navigation and language checks passed. XML and independent probes exposed wrong source examples and incomplete snapshot validation. For SGP/2512/0001 preserve both taxes at 3562709 paise and net plus taxes less gross of +1 paisa. Correct Marathi lender wording and compact rounding too. Next for Soham is R1 and targeted regression checks. Kartik can continue the importer independently and share his sample, reconciliation and regeneration command. Keep the contract provisional until reviewed.
+
+### 2026-12-25 00:02 +0530 · Soham · Codex Desktop · R1 local review
+
+`soham-dev` and fetched `origin/Kartik-dev` at `fd342a9`, no new Kartik paths or checkpoint. Antigravity corrected contracts, currency, switcher, Marathi messages and tests. Codex updated only `team/soham-tracker.md` and `team/soham.md`. No commit or push.
+
+M1.4 and M1.5 passed. 26 tests, types, targeted lint, Chrome keyboard and locale checks, XML fixtures and the original R1 cases passed. M1.2 remains provisional because both snapshots can accept contradictory receipt evidence. Soham's next step is R2 on receipt IDs, dates and amounts. Kartik can continue M1.3 and share the mapping between voucherId, voucherNumber, receiptId and bill references plus a sample and regeneration command.
+
+### 2026-12-25 00:12 +0530 · Soham · Codex Desktop · R2 PASS locally
+
+On `soham-dev` at `fd342a9`. Fetched `origin/Kartik-dev` at `fd342a9`, no pushed changes or checkpoint. Antigravity corrected `lib/contracts/snapshot.ts` and `tests/contracts/financial-contracts.test.ts`. Codex updated only `team/soham-tracker.md` and `team/soham.md`. No commit or push.
+
+16 contract tests, TypeScript, targeted lint, five independent regressions and split-payment checks passed. XML reconciled 230 receipts against 264 invoices, 34 open for ₹1,05,77,473.39. Soham proceeds to M2.5 access policy and workflow contracts. Kartik can continue M1.3 and share the command and sample structure. Keep receiptId unique, use the exact Receipt voucherId when supplied and preserve positive customer-side bill allocations. Compare at M1.6–7 once both sides are available.
+
+### 2026-12-25 01:13 +0530 · Soham · Codex Desktop · M2.5 local review
+
+`soham-dev` at `fd342a9`, unstaged. Antigravity implemented `lib/access/`, `lib/contracts/{api,workflow,index}.ts` and `tests/access/`. Codex updated only `team/soham-tracker.md` and `team/soham.md`. 26 tests, types and lint passed. Independent synthetic checks found excess lender fields, unverified evidence, skipped review and incorrect principal. R1 required before integration.
+
+Fetched `origin/Kartik-dev` at `d654cc4`, 37 changed paths including importer, financial engine and lender preview. No merge or push. Soham to correct M2.5. Kartik to confirm how finance-2 preserves receipt-side bill references and signed amounts for the private adapter. Meet at M1.6–7 and compare owner preview with ReviewSession using the same revision.
+
+### 2026-12-25 01:25 +0530 · Soham · Codex Desktop · M2.5 R1 PASS locally
+
+`soham-dev` at `fd342a9`. Fetched `origin/Kartik-dev` at `d654cc4`, unchanged. Antigravity corrected `lib/access/{projection,workflow}.ts`, `lib/contracts/{api,workflow}.ts` and `tests/access/`. Codex updated only the tracker and this note. 14 access tests, types and independent disclosure, evidence, decision and principal checks passed. No merge or push.
+
+Next, Soham maps finance-2 to the private M1 checkpoint using the real invoice and receipt. Kartik can confirm settlement-to-ledger mapping. Combined data, authenticated sessions and lender integration remain unverified.
+
+### 2026-12-25 01:49 +0530 · Soham · Codex Desktop · local tracking
+
+On `soham-dev` at `fd342a9`, fetched `origin/Kartik-dev` at `d654cc4` unchanged. Added `team/kartik-status.md` and linked it from `team/soham-tracker.md` and `team/soham.md`. Reviewed published paths and handoff. No application or teammate edits, merge or push. Next, coordinate the private snapshot mapping and decision fields before testing the combined flow.
+
+### 2026-12-25 01:55 +0530 · Soham · Codex Desktop · GitHub handoff
+
+Pushed [ad134f3](https://github.com/Soham-dotcom/horizon_credit/commit/ad134f34eeda6f26da1f459e278aa8c48d541a96) to `origin/soham-dev` and verified its remote SHA. Antigravity implemented the shell, translations, UI, contracts, access policies and tests. Codex reviewed and published `app/`, `components/shared/`, `lib/{contracts,access,format,i18n}/`, `messages/`, `tests/`, package files and configuration. Clean staged install, 41 tests, typecheck, lint and production build passed. Fetched `origin/Kartik-dev` at `d654cc4`. No merge. This note and the two trackers follow separately.
+
+Kartik can run `git fetch origin` and inspect `git show origin/soham-dev:lib/contracts/api.ts` without switching branches. Align the lender form with `RecordDecisionRequestSchema`, including next action and rationale after refusal. Soham will map finance-2 to the private checkpoint. Verify the first invoice and sharing change together. These are contracts and policies only. Authenticated routes, storage and live AI are pending.
