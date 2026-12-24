@@ -21,6 +21,7 @@ import {
   type SubmitApplicationRequest,
   type TimelineEvent,
   TimelineEventSchema,
+  type UpdateDraftTermsRequest,
 } from "@/lib/contracts";
 import { HorizonApiError } from "./errors";
 import {
@@ -77,6 +78,65 @@ function hasExistingIdempotencyKey(
   return application.timeline.find(
     (event) => event.idempotencyKey === idempotencyKey,
   );
+}
+
+/** Owner saves the draft rate and term. Submitted terms can never change. */
+export function evaluateDraftTermsUpdate(
+  viewer: VerifiedViewerContext,
+  application: LoanApplication,
+  input: UpdateDraftTermsRequest,
+  meta: PolicyEvaluationContext,
+): { readonly nextApplication: LoanApplication } {
+  assertVerifiedViewer(viewer, {
+    caseId: application.caseId,
+    ownerId: application.ownerId,
+    lenderId: application.lenderId,
+  });
+  assertViewerRole(viewer, "owner", "edit the loan terms");
+
+  if (input.applicationId !== application.applicationId) {
+    throw new HorizonApiError("NOT_FOUND", "Application not found.");
+  }
+  if (application.status !== "draft") {
+    throw new HorizonApiError(
+      "INVALID_STATE_TRANSITION",
+      "Loan terms can only be edited before the application is submitted.",
+      { details: { currentStatus: application.status } },
+    );
+  }
+  assertApplicationRevisionMatch(
+    input.expectedApplicationRevision,
+    application.applicationRevision,
+  );
+
+  const terms = ChallengeLoanTermsSchema.parse(input.terms);
+  if (
+    terms.annualRateBps === application.terms.annualRateBps &&
+    terms.termMonths === application.terms.termMonths
+  ) {
+    return { nextApplication: application };
+  }
+
+  const event = TimelineEventSchema.parse({
+    eventId: meta.nextEventId,
+    applicationId: application.applicationId,
+    eventType: "terms_updated",
+    actorRole: "owner",
+    occurredAt: meta.now,
+    fromStatus: "draft",
+    toStatus: "draft",
+    scopeRevision: application.scopeRevision,
+  });
+
+  return {
+    nextApplication: LoanApplicationSchema.parse({
+      ...application,
+      terms,
+      applicationRevision: application.applicationRevision + 1,
+      timeline: [...application.timeline, event],
+      updatedAt: meta.now,
+    }),
+  };
 }
 
 /**

@@ -1249,10 +1249,12 @@ export function projectApplicationForViewer(
     if (viewer.role === "owner") {
       const {
         privateNote: _omittedPrivateNote,
+        refusalRationale: _omittedRefusalRationale,
         draftInvalidated: _omittedDraftFlag,
         ...ownerFields
       } = application.decision;
       void _omittedPrivateNote;
+      void _omittedRefusalRationale;
       void _omittedDraftFlag;
 
       projectedDecision = {
@@ -1276,9 +1278,11 @@ export function projectApplicationForViewer(
     .filter((req) => req.status !== "pending")
     .map((req) => ({ ...req }));
 
-  const timeline = application.timeline.map((event) =>
-    projectTimelineEventForViewer(event, viewer.role),
-  );
+  // The lender's history starts at submission. What the owner tried out while
+  // drafting, including categories shared and withdrawn, stays with the owner.
+  const timeline = application.timeline
+    .filter((event) => viewer.role === "owner" || event.toStatus !== "draft")
+    .map((event) => projectTimelineEventForViewer(event, viewer.role));
 
   return {
     applicationId: application.applicationId,

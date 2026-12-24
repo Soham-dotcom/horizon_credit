@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import {
@@ -18,6 +20,7 @@ import {
   formatReportingPeriod,
 } from "@/lib/format";
 import { resolveLocale } from "@/lib/i18n/config";
+import { readSessionToken, SESSION_COOKIE } from "@/lib/server/session";
 
 /** First agreed record between both workstreams (WORK-SPLIT.md §4). */
 const FIRST_INVOICE_ID = "SGP/2512/0001";
@@ -150,6 +153,10 @@ async function VerifiedRecord({ snapshot }: { readonly snapshot: CaseSnapshot })
 }
 
 export default async function OwnerWorkspacePage() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (readSessionToken(token)?.role !== "owner") {
+    redirect(APP_ROUTES.workspace);
+  }
   const t = await getTranslations("owner");
   const snapshot = await loadOwnerSnapshot();
   const backLink = (

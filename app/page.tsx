@@ -1,9 +1,12 @@
-import Link from "next/link";
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { APP_ROUTES, AppShell } from "@/components/shared";
+import { AppShell, DemoRolePicker } from "@/components/shared";
+import { readSessionToken, SESSION_COOKIE } from "@/lib/server/session";
 
 export default async function HomePage() {
   const t = await getTranslations("common.workspace");
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const role = readSessionToken(token)?.role ?? null;
   const tBrand = await getTranslations("common.brand");
 
   return (
@@ -33,31 +36,7 @@ export default async function HomePage() {
         </section>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <section
-            aria-labelledby="owner-entry-heading"
-            className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-2xs"
-          >
-            <div className="space-y-2">
-              <h2
-                id="owner-entry-heading"
-                className="text-lg font-semibold text-slate-900"
-              >
-                {t("ownerEntryTitle")}
-              </h2>
-              <p className="text-sm leading-6 text-slate-700">
-                {t("ownerEntryDescription")}
-              </p>
-            </div>
-
-            <div className="mt-5">
-              <Link
-                href={APP_ROUTES.owner.home}
-                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-              >
-                {t("ownerEntryAction")}
-              </Link>
-            </div>
-          </section>
+          <DemoRolePicker currentRole={role} />
 
           <section
             aria-labelledby="architecture-safeguards-heading"

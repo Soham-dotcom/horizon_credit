@@ -349,6 +349,43 @@ export type SubmitApplicationResponse = z.infer<
   typeof SubmitApplicationResponseSchema
 >;
 
+/** PATCH /api/application — owner saves draft rate and term before submitting. */
+export const UpdateDraftTermsRequestSchema = z
+  .object({
+    applicationId: IdentifierSchema,
+    terms: ChallengeLoanTermsSchema,
+    expectedApplicationRevision: ApplicationRevisionSchema,
+  })
+  .strict();
+export type UpdateDraftTermsRequest = z.infer<
+  typeof UpdateDraftTermsRequestSchema
+>;
+
+/** POST /api/application/review — lender starts or resumes the review. */
+export const StartReviewRequestSchema = z
+  .object({
+    applicationId: IdentifierSchema,
+    expectedApplicationRevision: ApplicationRevisionSchema,
+  })
+  .strict();
+export type StartReviewRequest = z.infer<typeof StartReviewRequestSchema>;
+
+// ---------------------------------------------------------------------------
+// /api/session (demo role choice, not real authentication)
+// ---------------------------------------------------------------------------
+
+export const StartDemoSessionRequestSchema = z
+  .object({ role: ActorRoleSchema })
+  .strict();
+export type StartDemoSessionRequest = z.infer<
+  typeof StartDemoSessionRequestSchema
+>;
+
+export const DemoSessionResponseSchema = createApiSuccessResponseSchema(
+  z.object({ role: ActorRoleSchema.nullable() }).strict(),
+);
+export type DemoSessionResponse = z.infer<typeof DemoSessionResponseSchema>;
+
 // ---------------------------------------------------------------------------
 // POST /api/sharing (preview or confirm)
 // ---------------------------------------------------------------------------
@@ -445,7 +482,8 @@ export const CreateInformationRequestResponseSchema =
         request: InformationRequestSchema,
         applicationStatus: ApplicationStatusSchema,
         applicationRevision: ApplicationRevisionSchema,
-        pendingRequestCount: z.number().int().min(1),
+        // 0 when a retried create arrives after the owner has answered.
+        pendingRequestCount: z.number().int().min(0),
         event: VisibleTimelineEventSchema,
       })
       .strict(),

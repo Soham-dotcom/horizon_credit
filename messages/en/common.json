@@ -43,15 +43,22 @@
     "deniedDescription": "The business owner has not authorised disclosure for this category."
   },
   "workspace": {
-    "statusBadge": "Foundation ready",
+    "statusBadge": "Demo case",
     "heading": "Horizon workspace",
-    "description": "Shared financial contracts, multilingual support, and accessible UI primitives are active. Financial screens remain empty until the verified Tally snapshot is connected.",
-    "ownerEntryTitle": "Business owner workspace",
-    "ownerEntryDescription": "Mobile-first workspace for collections, sales review, loan affordability, and selective disclosure.",
-    "ownerEntryAction": "Open owner workspace",
+    "description": "One fictional business, Shree Ganesh Polymers, is asking for ₹45 lakh to buy a moulding machine. The owner chooses what to share and the lender reviews only that.",
     "architectureTitle": "Active foundation safeguards",
     "safeguardPaise": "Exact integer paise and ISO calendar dates across contracts and formatters.",
     "safeguardDisclosure": "Explicit distinction between zero, missing, invalid, and withheld figures.",
-    "safeguardLanguage": "Persistent English, Hindi, and Marathi switching without altering source identifiers."
+    "safeguardLanguage": "Persistent English, Hindi, and Marathi switching without altering source identifiers.",
+    "roleTitle": "Choose a demo role",
+    "roleDescription": "This is a demo, so there is no password. Both roles work on the same application. To use both at once, open the second role in another browser or on another device.",
+    "ownerAction": "Continue as owner (Mr. Kulkarni)",
+    "lenderAction": "Continue as lender (Ms. Iyer)",
+    "currentOwner": "You are using the owner role.",
+    "currentLender": "You are using the lender role.",
+    "reset": "Start the demo again",
+    "resetConfirm": "This clears the application, sharing choices, requests and decision for both roles. Continue?",
+    "resetDone": "The demo has been reset to an empty draft.",
+    "roleError": "That did not work. Please try again."
   }
 }

@@ -126,3 +126,16 @@ On `soham-dev`. Fetched `origin/Kartik-dev` at `08a454b` and merged it locally a
 - `npm run typecheck` and `npm run build` fail on 41 errors in Kartik's `lib/finance`, `components/review` and `tests/finance` under `noUncheckedIndexedAccess`. Kartik to fix.
 - `/owner` has no session check yet. New Hindi and Marathi text needs a fluent reader. Vitest fails to start from a lowercase `d:` path, use `D:`.
 - Open decision for both: whether the owner sees `refusalRationale`. Next for Soham is demo sessions, the application store and the case, sharing, request and decision routes.
+
+### 2026-12-25 03:06 +0530 · Soham · Claude Code · demo sessions, saved application and routes
+
+On `soham-dev` after `74e21c8`, published with this note. `origin/Kartik-dev` still at `08a454b`.
+
+- Added `lib/server/` (signed demo session cookie, one saved application, response checks, loan replay) and `app/api/` for session, case, application, sharing, requests, decision, loan replay and demo reset. Home page has the role choice. `/owner` needs the owner role.
+- Contract additions in `lib/contracts/api.ts`: `PATCH /api/application` saves draft terms, `POST /api/application/review` starts or resumes a review with `{ applicationId, expectedApplicationRevision }`, `/api/session` takes `{ role }`. A retried request creation may now return `pendingRequestCount` 0.
+- The lender timeline now starts at submission, so draft-stage sharing changes stay with the owner.
+- Agreed with Kartik, per Soham: the lender's `refusalRationale` is no longer in the owner view.
+- Loan replay `assumptions` are `finance.json` message keys. Without `debt_and_cash` the lender gets the EMI and withheld cash figures.
+- Passed 85 Vitest tests, ESLint on `app`, `lib`, `components/shared` and `tests/server`, and a live two-browser run on a scratch production build with type checking skipped. The 41 type errors in Kartik's files remain.
+- Limits: demo roles have no password. State is one JSON file, `data/generated/application.json`, so it needs one server process with a writable disk. Everyone using a deployment shares one application. Set `HORIZON_SESSION_SECRET` (32+ characters) to keep sessions across restarts, `HORIZON_STATE_FILE` to move the file.
+- Kartik next: bind `ReviewSession` to these routes. After each write, read `GET /api/application` and `GET /api/case` again. Soham next: Share and Application screens.

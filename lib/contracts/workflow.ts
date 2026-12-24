@@ -283,15 +283,12 @@ const CreditDecisionBaseFields = {
   decidedAt: IsoTimestampSchema,
   decidedAtScopeRevision: ScopeRevisionSchema,
   madeAfterDisclosureRefusal: z.boolean().default(false),
-  refusalRationale: z.string().trim().min(10).max(1000).optional(),
 };
 
-function refineCreditDecision(
+function refineDecisionConditions(
   decision: {
     readonly outcome: DecisionOutcome;
     readonly conditions: readonly string[];
-    readonly madeAfterDisclosureRefusal: boolean;
-    readonly refusalRationale?: string | undefined;
   },
   ctx: z.RefinementCtx,
 ): void {
@@ -309,6 +306,18 @@ function refineCreditDecision(
       message: "Declined credit decision must not attach approval conditions",
     });
   }
+}
+
+function refineCreditDecision(
+  decision: {
+    readonly outcome: DecisionOutcome;
+    readonly conditions: readonly string[];
+    readonly madeAfterDisclosureRefusal: boolean;
+    readonly refusalRationale?: string | undefined;
+  },
+  ctx: z.RefinementCtx,
+): void {
+  refineDecisionConditions(decision, ctx);
   if (
     decision.madeAfterDisclosureRefusal &&
     decision.refusalRationale === undefined
@@ -328,6 +337,7 @@ function refineCreditDecision(
 export const CreditDecisionSchema = z
   .object({
     ...CreditDecisionBaseFields,
+    refusalRationale: z.string().trim().min(10).max(1000).optional(),
     privateNote: z.string().trim().min(1).max(2000).optional(),
     draftInvalidated: z.boolean().default(false),
   })
@@ -336,12 +346,13 @@ export type CreditDecision = z.infer<typeof CreditDecisionSchema>;
 
 /**
  * Owner-visible projection of a credit decision.
- * Explicitly excludes lender privateNote and internal draft flags.
+ * Explicitly excludes lender privateNote, refusalRationale and internal draft
+ * flags. The owner still sees madeAfterDisclosureRefusal and the owner reason.
  */
 export const OwnerVisibleCreditDecisionSchema = z
   .object(CreditDecisionBaseFields)
   .strict()
-  .superRefine(refineCreditDecision);
+  .superRefine(refineDecisionConditions);
 export type OwnerVisibleCreditDecision = z.infer<
   typeof OwnerVisibleCreditDecisionSchema
 >;

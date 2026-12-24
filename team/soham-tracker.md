@@ -100,20 +100,20 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 | M2.7 | S | Pending | Customer list, priority explanation and three sorts. Bill and receipt drill-down retains filter and scroll. | M2.2, M2.6 |
 | M2.8 | S | Pending | Sales chart with table, month change, contributions, invoices and disclosure-safe copyable bank explanation. Distinguish observations from cause. | M2.3, M2.6 |
 | M2.9 | S | Pending | Validate replay API and connect machine-loan controls, reset, assumptions, existing payments, weakest month and balances. | M2.4–5 |
-| M2.10 | S | Pending | Application draft, terms, actor, event, revision and status model. Persist edits within the stated demo mode and preserve values on failure. | M2.5 |
+| M2.10 | S | Routes published · screen pending | Application draft, terms, actor, event, revision and status model. Persist edits within the stated demo mode and preserve values on failure. | M2.5 |
 
 ### M3 · One application from owner to lender and back · by midnight
 
 | ID | Owner | State | P0 module and proof | Needs |
 |---|---|---|---|---|
-| M3.1 | S | Pending | Share centre previews proposed versus current categories through lender filtering. Cancel preserves access. Confirm atomically with the permission revision. | M2.5, M2.10 |
-| M3.2 | S | Pending | Review and submit once, capture terms and grant version. Both roles read dated status, visible reasons and next action. | M3.1 |
+| M3.1 | S | Routes published · screen pending | Share centre previews proposed versus current categories through lender filtering. Cancel preserves access. Confirm atomically with the permission revision. | M2.5, M2.10 |
+| M3.2 | S | Routes published · screen pending | Review and submit once, capture terms and grant version. Both roles read dated status, visible reasons and next action. | M3.1 |
 | M3.3 | K | Preview pushed | Desktop and stacked mobile review with case summary, missing access, sales stability, concentration, ageing and permitted sources. | M2.5–6, M3.2 |
 | M3.4 | K | Preview pushed | Repayment, liquidity risk and evidence review. Separate supplier totals, principal, interest and new EMI. Track questions for external evidence. | M2.4, M3.3 |
-| M3.5 | S | Pending | Request endpoints and owner response UI. Prevent duplicate pending requests, resolve each independently, preserve existing grants on refusal. | M3.2 |
+| M3.5 | S | Routes published · screen pending | Request endpoints and owner response UI. Prevent duplicate pending requests, resolve each independently, preserve existing grants on refusal. | M3.2 |
 | M3.6 | K | Preview pushed | Lender request form with category, reason and visible pending outcomes. | M3.5 |
-| M3.7 | S | Pending | Revoke grants, remove dependent invoice access, invalidate cached answers, links, summaries and affected drafts. Reject stale revisions and refresh on focus. | M3.5 |
-| M3.8 | S | Pending | Decision endpoint and timeline. Human reason, conditions when required, private notes isolated, retry-safe event, outcome and next action reach owner. | M3.2, M3.5 |
+| M3.7 | S | Routes published · screen pending | Revoke grants, remove dependent invoice access, invalidate cached answers, links, summaries and affected drafts. Reject stale revisions and refresh on focus. | M3.5 |
+| M3.8 | S | Routes published · screen pending | Decision endpoint and timeline. Human reason, conditions when required, private notes isolated, retry-safe event, outcome and next action reach owner. | M3.2, M3.5 |
 | M3.9 | K | Preview pushed | Officer records approval, refusal or conditions, or continues review. Require explicit rationale after a refused disclosure. | M3.8 |
 | M3.10 | Both | Pending | Run submit, review, refuse, request again, allow, revoke, decide and return to owner. Also test direct decisions, refresh and repeated actions. | M3.1–9 |
 
