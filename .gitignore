@@ -1,0 +1,34 @@
+# Keep local challenge inputs, private handoffs and secrets out of Git
+/provided/*
+!/provided/README.md
+/private/
+/chat-exports/
+/submission/
+/cvs/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local dependencies and build outputs
+node_modules/
+.next/
+.vercel/
+dist/
+out/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
+/data/generated/
+*.db
+*.sqlite*
+*.log
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
