@@ -1,0 +1,57 @@
+{
+  "brand": {
+    "name": "Horizon",
+    "tagline": "Financial intelligence and selective credit disclosure",
+    "demoBadge": "Demo environment"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "primaryNavigation": "Primary navigation",
+    "sectionNavigation": "Owner section navigation"
+  },
+  "language": {
+    "label": "Language",
+    "switching": "Updating language…"
+  },
+  "nav": {
+    "workspace": "Workspace",
+    "ownerHome": "Owner view",
+    "collections": "Collections",
+    "sales": "Sales",
+    "loan": "Machine loan",
+    "application": "Application",
+    "share": "Share"
+  },
+  "values": {
+    "withheld": "Not shared",
+    "missing": "Unavailable from this file",
+    "invalid": "Invalid source value"
+  },
+  "states": {
+    "loadingBadge": "Loading",
+    "loadingTitle": "Loading records…",
+    "loadingDescription": "Preparing verified figures for this view.",
+    "emptyBadge": "No data loaded",
+    "emptyTitle": "No records loaded yet",
+    "emptyDescription": "This view displays verified calculations once the private financial snapshot is connected.",
+    "errorBadge": "Action required",
+    "errorTitle": "Unable to load this section",
+    "errorDescription": "Check the data source and try again.",
+    "retryAction": "Try again",
+    "deniedBadge": "Not shared",
+    "deniedTitle": "Information not shared",
+    "deniedDescription": "The business owner has not authorised disclosure for this category."
+  },
+  "workspace": {
+    "statusBadge": "Foundation ready",
+    "heading": "Horizon workspace",
+    "description": "Shared financial contracts, multilingual support, and accessible UI primitives are active. Financial screens remain empty until the verified Tally snapshot is connected.",
+    "ownerEntryTitle": "Business owner workspace",
+    "ownerEntryDescription": "Mobile-first workspace for collections, sales review, loan affordability, and selective disclosure.",
+    "ownerEntryAction": "Open owner workspace",
+    "architectureTitle": "Active foundation safeguards",
+    "safeguardPaise": "Exact integer paise and ISO calendar dates across contracts and formatters.",
+    "safeguardDisclosure": "Explicit distinction between zero, missing, invalid, and withheld figures.",
+    "safeguardLanguage": "Persistent English, Hindi, and Marathi switching without altering source identifiers."
+  }
+}

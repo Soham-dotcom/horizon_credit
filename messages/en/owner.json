@@ -1,0 +1,20 @@
+{
+  "header": {
+    "roleBadge": "Business owner",
+    "title": "Owner workspace",
+    "subtitle": "Phone-first view for collections, sales trends, machine loan replay, and consent controls."
+  },
+  "awaitingSnapshot": {
+    "title": "Awaiting verified financial snapshot",
+    "description": "No figures are displayed until the private Tally case snapshot is validated on the server. Switching languages preserves your current route and local state.",
+    "backToWorkspace": "Back to workspace overview"
+  },
+  "upcomingSections": {
+    "heading": "Planned owner modules",
+    "collections": "Collections priority and open invoice ageing",
+    "sales": "Twelve-month sales movement and buyer contributions",
+    "loan": "Machine loan EMI and historical cash replay",
+    "application": "Loan application submission and dated status timeline",
+    "share": "Selective category disclosure and lender preview"
+  }
+}
