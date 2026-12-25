@@ -207,3 +207,12 @@ On `soham-dev` after `9a0182a`, local until Soham approves. `origin/Kartik-dev` 
   3. Put `<Alerts role="lender"/>` in the page header. It needs no other props.
   4. Save the language choice with the shared switcher, so the panel and the page match.
 - For Kartik, also: read the credit note in THINKING.md and send Soham any change, then test the README on a clean copy.
+
+### 2026-12-25 11:49 +0530 · Soham · Claude Code · Kartik's lender Ask panel merged
+
+Merged `origin/Kartik-dev` at `be65265` into `soham-dev` after `383c191`, no conflicts. Reviewed the changes to `LiveReview.tsx`, `ask-horizon.tsx` and `language-switcher.tsx`.
+
+- Passed on the combined code: typecheck, lint, 134 Vitest, 16 Python, production build, and Chrome journeys for Ask Horizon and the full two-role story on the real `/review`, without a Gemini key. Before this, a fresh clone of `383c191` ran with the README steps on Soham's laptop.
+- Not tested: live Gemini on the real `/review`, a clean install on Kartik's laptop, a fluent language check.
+- For Kartik: run `npm ci` after pulling, because `web-push` is new. Add `<Alerts role="lender"/>` from `@/components/shared` to the review page header. Read the credit note in THINKING.md. Follow the README on a clean copy.
+- Next for Soham: review THINKING.md, then prepare `main` with Kartik.
