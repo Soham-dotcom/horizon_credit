@@ -8,7 +8,7 @@ export class ApiRequestError extends Error {
 
 /** Sends JSON and returns `data`, or throws an ApiRequestError. */
 export async function sendJson<TData = unknown>(
-  method: "POST" | "PATCH",
+  method: "POST" | "PATCH" | "DELETE",
   url: string,
   body: unknown = {},
 ): Promise<TData> {

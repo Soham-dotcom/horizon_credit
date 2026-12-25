@@ -15,6 +15,8 @@ export interface AppShellProps {
   readonly maxWidth?: "narrow" | "wide";
   /** Sits above the bottom menu, for example the Ask Horizon button. */
   readonly floating?: ReactNode;
+  /** The alerts bell, shown in the page header. */
+  readonly alerts?: ReactNode;
   readonly children: ReactNode;
 }
 
@@ -35,6 +37,7 @@ export function AppShell({
   roleBadge,
   maxWidth = "wide",
   floating,
+  alerts,
   children,
 }: AppShellProps) {
   const pathname = usePathname() ?? "/";
@@ -100,7 +103,10 @@ export function AppShell({
         >
           <div className={hasMenu ? "lg:hidden" : ""}>{brand}</div>
           <LanguageSwitcher />
-          <p className={`w-full pb-1 text-xs text-slate-300 ${hasMenu ? "lg:hidden" : ""}`}>{tag}</p>
+          <div className={`flex w-full items-center justify-between gap-3 ${hasMenu ? "lg:w-auto" : ""}`}>
+            <p className={`pb-1 text-xs text-slate-300 ${hasMenu ? "lg:hidden" : ""}`}>{tag}</p>
+            {alerts}
+          </div>
         </div>
       </header>
 

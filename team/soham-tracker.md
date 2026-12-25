@@ -146,7 +146,7 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 | M6.1 | S | Pending | Integrate reviewed revisions with approval. Recheck both branches, clean build, documented local run, private snapshot provisioning and HTTPS deployment if available. | Reviewed P0 work |
 | M6.2 | K | Pending | Clean checkout on second laptop using README and original inputs. Verify same release, limitations, setup and test results in `docs/test-results.md`. | M6.1 |
 | M6.3 | K | Drafts pushed | One-page credit note with decision, workings, biggest risk and follow-up evidence. Product rationale covers users, omissions, trade-offs and next real-user tests. | M5.4, start earlier |
-| M6.4 | S | Pending | One-page AI architecture with diagram, named model/libraries, data flow, storage, retrieval, permissions, testing and rationale. Combine with K's work in THINKING.md or PDF. | M4, M6.3 |
+| M6.4 | S | Drafted in THINKING.md · Soham to review | One-page AI architecture with diagram, named model/libraries, data flow, storage, retrieval, permissions, testing and rationale. Combine with K's work in THINKING.md or PDF. | M4, M6.3 |
 
 ### M7 · Submission · 25 Dec 14:00–16:00, one hour contingency
 
@@ -162,12 +162,12 @@ Prioritise the first integrated record and the permission-checked journey. Reass
 
 | ID | Owner | State | Module | Verification |
 |---|---|---|---|---|
-| H01 | S | Pending | Supabase PostgreSQL + Prisma | Draft, revision, grants and events survive restart. Same application in two sessions, atomic writes. |
-| H02 | S | Pending | Supabase Auth | Owner and lender sessions isolated. Server checks role and case. A simulated switch is labelled. |
-| H03 | S | Pending | In-app alerts | Request, response, status and decision visible to intended recipient only. |
-| H04 | S | Pending | Consent history | Grant and withdrawal times, actor, reason and scope revision agree with events. |
-| H05 | S | Pending | Installable web app | HTTPS, manifest, standalone, 192/512 and Apple icons, correct session launch, translated fallback instructions. No financial offline cache. |
-| H06 | S | Pending | Automated build and app checks | Reproducible lint, types, build, Vitest access/API and Playwright journeys where available. P0 verification still runs manually if needed. |
+| H01 | S | Moved to a future update · 25 Dec | Supabase PostgreSQL + Prisma | Draft, revision, grants and events survive restart. Same application in two sessions, atomic writes. |
+| H02 | S | Moved to a future update · 25 Dec | Supabase Auth | Owner and lender sessions isolated. Server checks role and case. A simulated switch is labelled. |
+| H03 | S | Built locally · lender bell to mount | In-app alerts | Request, response, status and decision visible to intended recipient only. |
+| H04 | S | Built locally | Consent history | Grant and withdrawal times, actor, reason and scope revision agree with events. |
+| H05 | S | Built locally · needs HTTPS on a phone | Installable web app | HTTPS, manifest, standalone, 192/512 and Apple icons, correct session launch, translated fallback instructions. No financial offline cache. |
+| H06 | S | Workflow written · first GitHub run pending | Automated build and app checks | Reproducible lint, types, build, Vitest access/API and Playwright journeys where available. P0 verification still runs manually if needed. |
 | H07 | K | Partial | Data-quality dashboard | Affected metric, severity, source, remedy, permitted detail only. No arbitrary score. |
 | H08 | K | Calculation pushed | Profit estimates | Document purchase and inventory adjustment, separate operating costs, interest and principal, flag missing depreciation and tax. |
 | H09 | K | Calculation pushed | Working capital | Label included inventory, customer and supplier balances and missing components. |
@@ -180,12 +180,12 @@ Check one success and one failure for each shipped extra, in all three languages
 
 | ID | Owner | State | Module and boundary |
 |---|---|---|---|
-| O01 | S | Pending | Review and copy payment reminder text. No sending or assumed phone number. |
+| O01 | S | Published | Review and copy payment reminder text. No sending or assumed phone number. |
 | O02 | K | Local preview only | Printable credit report reapplies current permissions on export. |
 | O03 | K | Importer check only | Re-upload supplied XML only. Reject invalid or duplicate input safely and preserve last valid snapshot. |
-| O04 | S | Pending | Offline public instructions and branding only. No private content, credentials or reports. |
-| O05 | S | Pending | Visual polish without accessibility or performance regressions. |
-| O06 | S | Pending | Opt-in browser push. Handle denial and keep private details out of previews. |
+| O04 | S | Built locally | Offline public instructions and branding only. No private content, credentials or reports. |
+| O05 | S | Published | Visual polish without accessibility or performance regressions. |
+| O06 | S | Built locally · real notification received | Opt-in browser push. Handle denial and keep private details out of previews. |
 
 **Scope boundary** · One fictional factory, one lender, one ₹45 lakh machine application. No additional business accounts, offer comparison, multi-company import, financial knowledge graph, MCP connector or live Tally integration. No real lending or funds movement.
 
@@ -265,3 +265,4 @@ Append a row per independent review or corrective attempt. Keep prior failures v
 | 25 Dec 2026 01:55 | Published ad134f3 on soham-dev | GitHub head matched the implementation after push. A fresh staged copy passed npm ci, 41 tests across five files, typecheck, ESLint and production build. Next.js detected the enclosing workspace lockfile in the temporary copy. Excluded private inputs, secrets, generated data and caches. Next, validate the finance-2 adapter with Kartik. |
 | 25 Dec 2026 04:52 | Owner redesign, Ask Horizon and f9db552 · local | Typecheck, lint, 129 Vitest, 16 Python tests and production build passed. Chrome: full two-role story on `/review`, Ask Horizon on six owner screens in three languages at 360 px and one desktop run. Found and fixed a real bill number in shared wording. Live model, fluent review and Kartik's Node browser script not run. |
 | 25 Dec 2026 05:38 | Ask Horizon live test · published | Model limited to choosing the action after it misstated a real figure in the first live run. Final design: 31 of 32 answered by the model, 31 right, no leaks. Backup model setting fixed afterwards. 125 Vitest, 16 Python, build and Chrome journeys passed. Backup models and fluent language review still unproven. |
+| 25 Dec 2026 11:37 | Alerts, sharing history, install, offline page, push, documents · local | 134 Vitest, 16 Python, typecheck, lint, clean `npm ci` and production build passed. Chrome: 27 checks including a real notification through Google's service, plus the Ask Horizon and full two-role journeys. npm had dropped the Mac and Linux parts of a test tool from the lock file. Restored before sharing. Install on a real phone and iPhone not tested. |

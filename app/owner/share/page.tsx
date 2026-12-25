@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ShareForm } from "@/components/owner/share-form";
+import { SharingHistory } from "@/components/owner/sharing-history";
 import { OwnerPage } from "@/components/owner/owner-page";
 import { CARD, LINK, Notice } from "@/components/owner/ui";
 import {
@@ -110,6 +111,7 @@ export default async function SharePage() {
               granted={application.grantedCategories}
               about={about}
             />
+            <SharingHistory application={application} />
           </>
         )}
     </OwnerPage>

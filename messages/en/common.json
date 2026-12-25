@@ -215,5 +215,37 @@
       "sharing": "The sharing choices saved in Horizon now.",
       "missing": "Papers that the Tally file does not contain."
     }
+  },
+  "alerts": {
+    "open": "{count, plural, =0 {Alerts} one {Alerts, # new} other {Alerts, # new}}",
+    "title": "Alerts",
+    "none": "Nothing new yet.",
+    "new": "New",
+    "openApplication": "Open application",
+    "event": {
+      "review_started": "The lender is reviewing your application.",
+      "information_requested": "The lender has asked you for information.",
+      "decision_recorded": "The lender has recorded a decision.",
+      "application_submitted": "The owner has submitted the application.",
+      "sharing_updated": "The owner shared more information.",
+      "sharing_revoked": "The owner withdrew some information.",
+      "request_approved": "The owner allowed your request.",
+      "request_declined": "The owner declined your request."
+    },
+    "push": {
+      "off": "Get a notification when something changes, even if Horizon is closed. It never shows names or amounts.",
+      "on": "Notifications are on for this device.",
+      "refused": "Notifications are blocked for this site. You can allow them in your browser settings.",
+      "turnOn": "Turn on notifications",
+      "turnOff": "Turn off notifications",
+      "failed": "That did not work. Please try again."
+    }
+  },
+  "install": {
+    "title": "Keep Horizon on your phone or computer",
+    "text": "It opens like any other app, from its own icon.",
+    "action": "Install app",
+    "ios": "In Safari, tap Share, then Add to Home Screen.",
+    "other": "Open your browser menu, then choose Install app or Add to Home screen."
   }
 }

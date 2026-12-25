@@ -192,3 +192,18 @@ On `soham-dev` after `c392969`, published with this note. `origin/Kartik-dev` st
 - Passed on this code: typecheck, lint (0 errors), 125 Vitest, 16 Python, a production build, Chrome journeys for Ask Horizon and the full owner to lender story, and four live questions in the running app. The lender journey used a scratch copy of `/review` with the Ask panel added.
 - For Kartik, still open: add the Ask panel to `LiveReview.tsx` as described in the entry above. Each laptop needs its own `GEMINI_API_KEY` in `.env.local`. Please keep live tests few, so the free quota lasts for the recording.
 - Next for Soham: README, `docs/architecture.md` and THINKING.md.
+
+### 2026-12-25 11:37 +0530 · Soham · Claude Code · Alerts, history, app install and documents
+
+On `soham-dev` after `9a0182a`, local until Soham approves. `origin/Kartik-dev` still at `f9db552`.
+
+- **Decision by Soham:** no database and no login in this release. Both move to a future update. THINKING.md says so.
+- Added a bell with alerts (`components/shared/alerts.tsx`, `lib/alerts.ts`), sharing history on `/owner/share`, an install offer, an offline page that stores no figures, and optional browser notifications (`lib/server/push.ts`, `/api/push`). `/open` sends the installed app to the current role's screen. New package: `web-push`.
+- Added README.md, THINKING.md and `.github/workflows/check.yml`. `npm run data` runs the importer. The credit note in THINKING.md is copied from `docs/credit-note.md`, with one opening line that states the decision.
+- Passed: 134 Vitest, 16 Python, typecheck, lint, clean `npm ci`, production build, and Chrome journeys including one real notification. Not tested: installing on a real phone, and the GitHub workflow, which runs after the first push.
+- For Kartik, in `components/review/LiveReview.tsx`:
+  1. Import `Alerts` and `AskHorizon` from `@/components/shared`.
+  2. Add `<AskHorizon key={a.scopeRevision} caseId={a.caseId} scopeRevision={a.scopeRevision}/>` after the `inert` block.
+  3. Put `<Alerts role="lender"/>` in the page header. It needs no other props.
+  4. Save the language choice with the shared switcher, so the panel and the page match.
+- For Kartik, also: read the credit note in THINKING.md and send Soham any change, then test the README on a clean copy.
