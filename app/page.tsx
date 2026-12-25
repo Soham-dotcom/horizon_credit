@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { AppShell, DemoRolePicker } from "@/components/shared";
+import { AppShell, DemoRolePicker, InstallApp } from "@/components/shared";
 import { readSessionToken, SESSION_COOKIE } from "@/lib/server/session";
 
 export default async function HomePage() {
@@ -21,6 +21,7 @@ export default async function HomePage() {
           </p>
         </header>
         <DemoRolePicker currentRole={role} />
+        <InstallApp />
         <section aria-labelledby="how-heading" className="border-t border-slate-200 pt-6">
           <h2 id="how-heading" className="text-lg font-semibold text-slate-950">
             {t("howTitle")}

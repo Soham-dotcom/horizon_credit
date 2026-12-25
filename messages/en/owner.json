@@ -91,7 +91,13 @@
       "customer_detail": "It names your buyers. It also shows that {customer} owes {amount} of the older money.",
       "debt_and_cash": "You repaid {repaid} of your loan this year. But your cash was below zero on {days} days, with a low of {low} on {date}. Be ready to explain this.",
       "invoice_evidence": "It proves each sale and payment. Lenders usually need this only to check something specific."
-    }
+    },
+    "history": "Sharing history",
+    "historyNone": "You have not shared anything yet.",
+    "historyVersion": "version {number}",
+    "history_shared": "Shared",
+    "history_withdrawn": "Withdrawn",
+    "historyAsked": "You allowed the lender's request"
   },
   "preview": {
     "heading": "What the lender will see",

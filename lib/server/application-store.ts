@@ -8,6 +8,7 @@ import {
   LoanApplicationSchema,
   SNAPSHOT_SCHEMA_VERSION,
 } from "@/lib/contracts";
+import { notifyAbout } from "./push";
 import { DEMO_MEMBERSHIP } from "./session";
 
 /**
@@ -125,6 +126,11 @@ export function updateApplication<
     const result = evaluate(current);
     if (result.nextApplication !== current) {
       await save(result.nextApplication);
+      const event = result.nextApplication.timeline.at(-1);
+      if (event && event.eventId !== current.timeline.at(-1)?.eventId) {
+        // Not awaited: a slow notification service must never hold up a save.
+        void notifyAbout(event).catch(() => console.warn("Notifications are unavailable."));
+      }
     }
     return result;
   });

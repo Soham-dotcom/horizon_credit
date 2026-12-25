@@ -627,3 +627,40 @@ export const AskHorizonResponseSchema = createApiSuccessResponseSchema(
   AskHorizonResultSchema,
 );
 export type AskHorizonResponse = z.infer<typeof AskHorizonResponseSchema>;
+
+// ---------------------------------------------------------------------------
+// /api/push (optional browser notifications)
+// ---------------------------------------------------------------------------
+
+/** The server calls this address, so only the browsers' own services are allowed. */
+const PushEndpointSchema = z
+  .url({ protocol: /^https$/ })
+  .max(1000)
+  .refine((value) => {
+    const { hostname, port } = new URL(value);
+    return (
+      port === "" &&
+      (hostname === "fcm.googleapis.com" ||
+        /\.(push\.services\.mozilla\.com|notify\.windows\.com|push\.apple\.com)$/.test(hostname))
+    );
+  }, "Unknown notification service");
+
+export const PushSubscriptionSchema = z.object({
+  endpoint: PushEndpointSchema,
+  keys: z.object({
+    p256dh: z.string().regex(/^[\w-]{80,100}=*$/),
+    auth: z.string().regex(/^[\w-]{16,32}=*$/),
+  }),
+});
+
+export const SubscribeToPushRequestSchema = z
+  .object({ subscription: PushSubscriptionSchema, locale: z.enum(["en", "hi", "mr"]) })
+  .strict();
+
+export const UnsubscribeFromPushRequestSchema = z
+  .object({ endpoint: PushEndpointSchema })
+  .strict();
+
+export const PushKeyResponseSchema = createApiSuccessResponseSchema(
+  z.object({ publicKey: z.string().nullable() }).strict(),
+);

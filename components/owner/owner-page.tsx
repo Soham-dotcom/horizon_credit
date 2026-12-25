@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import {
+  Alerts,
   AppShell,
   AskHorizon,
   EmptyState,
@@ -27,6 +28,7 @@ export async function OwnerPage({
     <AppShell
       navItems={OWNER_NAV_ITEMS}
       roleBadge={t("roleBadge")}
+      alerts={<Alerts role="owner" />}
       floating={<AskHorizon caseId={CASE_ID} />}
       maxWidth={wide ? "wide" : "narrow"}
     >

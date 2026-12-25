@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
+import { RegisterServiceWorker } from "@/components/shared/install-app";
 
 export const metadata: Metadata = {
   title: {
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
   },
   description:
     "AI-powered financial intelligence and business lending workspace.",
+  appleWebApp: { capable: true, title: "Horizon", statusBarStyle: "default" },
 };
+
+export const viewport: Viewport = { themeColor: "#0c1a2d" };
 
 type RootLayoutProps = Readonly<{
   children: ReactNode;
@@ -30,6 +34,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           timeZone="Asia/Kolkata"
         >
           {children}
+          <RegisterServiceWorker />
         </NextIntlClientProvider>
       </body>
     </html>
