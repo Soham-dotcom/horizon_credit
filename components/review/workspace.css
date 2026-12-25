@@ -189,3 +189,13 @@
  position:sticky;bottom:-25px;background:white;padding:12px 0;border-top:1px solid var(--line)
 }
 .hz.activeCase dialog textarea {scroll-margin-bottom:86px}
+
+.hz .reviewAlerts > button {padding:0;border:none;background:transparent;color:var(--ink);width:44px}
+.hz .reviewAlerts [popover] {text-align:left;color:var(--ink);font-weight:400}
+.hz .reviewAlerts [popover] p {margin:4px 0}
+@media(max-width:830px){
+  .hz .reviewAlerts > button {color:white}
+  .hz .reviewAlerts > button:hover {color:var(--accent)}
+  .hz header .reviewAlerts + .avatar {display:none}
+  .hz header .wrap:has(.reviewAlerts) {gap:5px}
+}

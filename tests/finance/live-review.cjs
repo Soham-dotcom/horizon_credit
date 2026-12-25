@@ -6,7 +6,8 @@ const assert=load('node:assert/strict')
 const path=load('node:path')
 const fs=load('node:fs')
 const {randomUUID}=load('node:crypto')
-const state=path.join(load('node:os').tmpdir(),'horizon-'+randomUUID()+'.json')
+const temp=fs.mkdtempSync(path.join(load('node:os').tmpdir(),'horizon-'))
+const state=path.join(temp,'application.json')
 process.env.HORIZON_STATE_FILE=state
 process.env.GEMINI_API_KEY=''
 process.env.NODE_ENV='production'
@@ -47,6 +48,21 @@ async function run(){
   const button=name=>p.getByRole('button',{name,exact:true}).first().click()
   const field=(name,value)=>p.fill('dialog textarea[name='+name+']',value)
   const confirm=()=>p.click('dialog .primary')
+  async function checkAlert(type,locale='en'){
+    const labels=load('../../messages/'+locale+'/common.json').alerts
+    const bell=p.locator('header button[popovertarget]')
+    if(type!=='application_submitted'||locale==='hi'){
+      await bell.locator('span').waitFor()
+      assert.equal(await bell.locator('span').innerText(),'1')
+    }else assert.equal(await bell.locator('span').count(),0)
+    await bell.click()
+    const panel=p.getByRole('region',{name:labels.title})
+    await panel.getByText(labels.event[type],{exact:false}).first().waitFor()
+    const box=await panel.boundingBox()
+    assert.ok(box&&box.x>=0&&box.x+box.width<=p.viewportSize().width)
+    await p.keyboard.press('Escape')
+    await bell.locator('span').waitFor({state:'detached'})
+  }
   await p.goto('/review')
   await p.locator('.status',{hasText:'Submitted'}).waitFor()
   for(const locale of ['hi','mr','en']){
@@ -54,6 +70,7 @@ async function run(){
     const ask=load('../../messages/'+locale+'/common.json').ask
     await p.setViewportSize({width:360,height:800})
     await p.selectOption('header .language',locale)
+    await checkAlert('application_submitted',locale)
     await button(ask.open)
     await p.getByRole('heading',{name:ask.title,exact:true}).waitFor()
     await p.keyboard.press('Escape')
@@ -96,6 +113,7 @@ async function run(){
     await api(owner,'requests/'+r.requestId,{...meta(a),decision:choice==='bills'?'approve':'decline',
       alsoGrantRequiredDependencies:choice==='bills'},'PATCH')
     await button('Refresh')
+    await checkAlert(choice==='bills'?'request_approved':'request_declined')
     await button('Resume review')
     await p.locator('.actions .primary').waitFor()
     if(choice==='bills'){
@@ -118,6 +136,7 @@ async function run(){
       await p.locator('dialog[open]').waitFor({state:'detached'})
       await p.locator('.billList summary').first().waitFor({state:'detached'})
       assert.doesNotMatch(await p.innerText('main'),/SGP\/|Ashoka/)
+      await checkAlert('sharing_revoked')
       await askInvoice(false)
     }
   }
@@ -146,11 +165,12 @@ async function run(){
     assert.deepEqual(calls.slice(i+1,i+3).sort(),['GET /api/application','GET /api/case'])
   }
   assert.deepEqual(errors,[])
-  console.log('PASS multilingual Ask, grant and revocation, live lender review, grant, refusal, conditional decision, privacy and paired refreshes')
+  console.log('PASS multilingual alerts and Ask, grant, revocation, refusal, conditional decision, privacy and paired refreshes')
 }
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
   await browser?.close()
   server.close()
   await app.close()
-  fs.rmSync(state,{force:true})
+  for(const file of [state,path.join(temp,'push.json')])fs.rmSync(file,{force:true})
+  fs.rmdirSync(temp)
 })

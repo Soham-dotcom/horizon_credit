@@ -45,7 +45,7 @@ To start over, use **Start the demo again** on the first page.
 
 ## Install it and get notifications (optional)
 
-The first page offers to install Horizon as an app. The bell on the owner's pages lists what the lender has done, and can turn on browser notifications. Both work on `localhost`. On another device, the browser requires an HTTPS address.
+The first page offers to install Horizon as an app. The owner and lender can open the bell to see actions by the other person and turn on browser notifications. Closing the list marks the alerts as read on that device. Both work on `localhost`. On another device, the browser requires an HTTPS address.
 
 ## Check it
 

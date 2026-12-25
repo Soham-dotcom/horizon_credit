@@ -6,7 +6,7 @@ Run these checks from the repository root with the original XML in provided/ and
 
 ~~~powershell
 npm.cmd ci
-python -B scripts/import_tally.py
+npm.cmd run data
 npm.cmd run typecheck
 npm.cmd run lint
 npm.cmd test
@@ -40,7 +40,13 @@ node tests/finance/review-browser.cjs
 node tests/finance/journey.cjs
 ~~~
 
-## Observed results
+## Integrated release check
+
+In a fresh Windows checkout with Node 22 and the supplied XML, the README installation, import, build and startup steps passed. The home page, role entry points and manifest responded on localhost:3000. Typecheck, lint, 134 Vitest tests and 16 Python tests passed. The optional live model suite was skipped.
+
+The isolated Chrome run checked lender alerts for submission, approval, withdrawal and refusal. The panel fit a 360 px viewport in English, Hindi and Marathi. Closing it cleared the badge. The test used separate browser sessions and no browser push subscription. The local Ask fallback enforced invoice permission changes and the owner response excluded the private refusal rationale.
+
+## Earlier offline fixture results
 
 - A temporary copy of the project sources and supplied XML regenerated the preview using existing cached tools. No fresh npm download, shared app build or deployment was tested.
 - Python passed 16/16. The importer reconciled 761 vouchers including 264 sales and 230 receipts. ₹7,73,82,113.75 gross less ₹6,68,04,640.36 collected equals ₹1,05,77,473.39 on 34 open bills. The 16 rounding differences are retained.

@@ -13,18 +13,18 @@ import {Drawer} from './Drawer'
 const navItems=[['overview','grid'],['sales','sales'],['clients','buyers'],['liquidity','flow'],['repayment','cash'],['evidence','bills']] as const
 type Tab=typeof navItems[number][0]
 type Change=(lang:Locale)=>void
-function Header({change}:{change:Change}){
+function Header({change,alerts}:{change:Change;alerts?:React.ReactNode}){
   const {t}=useText()
   return <header><div className="wrap"><Brand/><span className="title">{t.workspace}</span>
-    <Language change={change}/><span className="avatar" aria-hidden="true">MI</span>
+    <Language change={change}/>{alerts&&<div className="reviewAlerts">{alerts}</div>}<span className="avatar" aria-hidden="true">MI</span>
     <div className="officer"><b>{t.officer}</b><small>{t.reviewer}</small></div></div></header>
 }
-export default function Review({session}:{session?:ReviewSession}){
+export default function Review({session,alerts}:{session?:ReviewSession;alerts?:React.ReactNode}){
   const [collapsed,toggle]=useState(false)
   const [lang,setLang]=useState<Locale>(session?.language??'en')
   function change(value:Locale){setLang(value);session?.onLanguage?.(value)}
   return <LocaleContext.Provider value={lang}><div className={"hz"+(session?" activeCase":"")+(collapsed?" narrow":"")} lang={lang}>
-    <Header change={change}/>
+    <Header change={change} alerts={alerts}/>
     {session&&!validApplication(session)?<InvalidCase/>:session?<Case collapse={()=>toggle(!collapsed)} collapsed={collapsed} change={change} key={JSON.stringify([session.revision,session.status,session.pending,session.refused])} session={session}/>:<Pending/>}
   </div></LocaleContext.Provider>
 }
