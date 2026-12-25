@@ -7,6 +7,7 @@ export * from "./icon";
 export * from "./install-app";
 export * from "./formatted-values";
 export * from "./language-switcher";
+export * from "./log-out";
 export * from "./navigation";
 export * from "./state-panels";
 export * from "./demo-role-picker";

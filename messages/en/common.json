@@ -216,6 +216,10 @@
       "missing": "Papers that the Tally file does not contain."
     }
   },
+  "logOut": {
+    "label": "Log out",
+    "failed": "You are still logged in. Please try again."
+  },
   "alerts": {
     "open": "{count, plural, =0 {Alerts} one {Alerts, # new} other {Alerts, # new}}",
     "title": "Alerts",

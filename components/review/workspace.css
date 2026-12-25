@@ -191,11 +191,15 @@
 .hz.activeCase dialog textarea {scroll-margin-bottom:86px}
 
 .hz .reviewAlerts > button {padding:0;border:none;background:transparent;color:var(--ink);width:44px}
+.hz .reviewAlerts {display:flex;align-items:center;gap:4px}
+.hz .reviewAlerts > .logOut {width:auto;padding:0 10px}
 .hz .reviewAlerts [popover] {text-align:left;color:var(--ink);font-weight:400}
 .hz .reviewAlerts [popover] p {margin:4px 0}
 @media(max-width:830px){
   .hz .reviewAlerts > button {color:white}
   .hz .reviewAlerts > button:hover {color:var(--accent)}
+  .hz .reviewAlerts > .logOut {width:44px;padding:0}
+  .hz .reviewAlerts > .logOut span {display:none}
   .hz header .reviewAlerts + .avatar {display:none}
   .hz header .wrap:has(.reviewAlerts) {gap:5px}
 }

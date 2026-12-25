@@ -5,7 +5,7 @@ import {GetApplicationResponseSchema,GetCaseResponseSchema,
 import {newId,sendJson} from '@/lib/client/api'
 import Link from 'next/link'
 import {useRouter} from 'next/navigation'
-import {Alerts,AskHorizon,persistLocalePreference} from '@/components/shared'
+import {Alerts,AskHorizon,LogOut,persistLocalePreference} from '@/components/shared'
 import Review from './Review'
 import {categories,externalQuestions,type Draft,type Locale,type ReviewSession} from './model'
 import {reviewText} from './ui'
@@ -73,7 +73,7 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
   if(!views||views.a.status==='draft')return <div className="hz" lang={language}>
     <main className="wrap"><section className="panel">
       <h1>{error?t.failed:views===undefined?t.working:t.pending}</h1>
-      <button onClick={()=>void refresh()}>{t.refreshView}</button> · <Link href="/">{t.workspace}</Link>
+      <button onClick={()=>void refresh()}>{t.refreshView}</button> · <Link href="/">{t.workspace}</Link> · <LogOut/>
     </section></main></div>
   const {a,data,revision}=views
   const base={applicationId:a.applicationId,expectedApplicationRevision:a.applicationRevision}
@@ -124,7 +124,8 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
   }
   return <>
     {error&&<p role="alert">{t.failed}</p>}
-    <div inert={saving} aria-busy={saving}><Review session={session} alerts={<Alerts key={a.applicationId} role="lender" application={a}/>}/></div>
+    <div inert={saving} aria-busy={saving}><Review session={session} alerts={<>
+      <Alerts key={a.applicationId} role="lender" application={a}/><LogOut/></>}/></div>
     {/* Discard the conversation immediately when the application or disclosure scope changes. */}
     <AskHorizon key={a.applicationId+':'+a.scopeRevision} caseId={a.caseId} scopeRevision={a.scopeRevision}
       onScopeChanged={session.refresh}/>

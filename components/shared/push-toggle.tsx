@@ -16,6 +16,15 @@ async function currentSubscription() {
   return (await registration?.pushManager.getSubscription()) ?? null;
 }
 
+/** Turns this device's notifications off, if they are on. */
+export async function stopPush() {
+  const existing = supported() ? await currentSubscription() : null;
+  if (existing) {
+    await sendJson("DELETE", "/api/push", { endpoint: existing.endpoint });
+    await existing.unsubscribe();
+  }
+}
+
 /** Asks for permission only when the person presses the button. */
 export function PushToggle() {
   const t = useTranslations("common.alerts.push");

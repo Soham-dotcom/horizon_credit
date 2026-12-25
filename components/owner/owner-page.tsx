@@ -6,6 +6,7 @@ import {
   AskHorizon,
   EmptyState,
   ErrorState,
+  LogOut,
   OWNER_NAV_ITEMS,
 } from "@/components/shared";
 import { CASE_ID } from "@/lib/case/adapter";
@@ -28,7 +29,12 @@ export async function OwnerPage({
     <AppShell
       navItems={OWNER_NAV_ITEMS}
       roleBadge={t("roleBadge")}
-      alerts={<Alerts role="owner" />}
+      actions={
+        <>
+          <Alerts role="owner" />
+          <LogOut />
+        </>
+      }
       floating={<AskHorizon caseId={CASE_ID} />}
       maxWidth={wide ? "wide" : "narrow"}
     >

@@ -13,6 +13,7 @@ const PATHS = {
   arrow: <path d="M9 6l6 6-6 6" />,
   alert: <path d="M12 5l8.5 14.5h-17zM12 10.5v4M12 17v.3" />,
   bell: <path d="M6 17h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v4.5zM10.5 19.5h3" />,
+  logout: <path d="M13 5H5v14h8M10 12h10M16.5 8.5 20 12l-3.5 3.5" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
 } satisfies Record<string, ReactNode>;
 
