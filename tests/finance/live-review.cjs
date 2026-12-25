@@ -117,6 +117,13 @@ async function run(){
     await button('Resume review')
     await p.locator('.actions .primary').waitFor()
     if(choice==='bills'){
+      // All disclosures are now granted, but the live case has no delayed-receipt scenario.
+      assert.equal((await read()).grantedCategories.length,6)
+      await p.click('[data-tab=repayment]')
+      await p.locator('article .terms').waitFor()
+      const labels=load('../../messages/en/review.json')
+      assert.equal(await p.getByRole('heading',{name:labels.stress,exact:true}).count(),0)
+      assert.equal(await p.getByRole('button',{name:labels.testDelay,exact:true}).count(),0)
       await p.click('[data-tab=evidence]')
       await p.waitForSelector('input[type=search]')
       await p.fill('input[type=search]','SGP/2512/0001')

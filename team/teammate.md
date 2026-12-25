@@ -139,3 +139,9 @@ Merged origin/soham-dev 383c191 into Kartik-dev without conflicts. Verified the 
 - tests/finance/live-review.cjs passed with isolated sessions and a temporary state directory. At 360 px the submission alert fit in English, Hindi and Marathi and its read state persisted. Verified owner approval, withdrawal and refusal alerts, Ask access, stale answers, paired reads, decision delivery and privacy. No browser push opt-in, phone installation or fluent-speaker sign-off on this laptop.
 - Reviewed THINKING.md against docs/credit-note.md and the engine. No change requested to the conditional recommendation or workings. The 72-second lender video, captions and voice cues are local only. The owner response in the clip uses the real route in a second test session.
 - Soham: integrate this checkpoint into the release, then test the actual repository and prototype links signed out. Anonymous GitHub web and API checks returned 404 and Git required credentials. Do not assume public access. Both speakers still need to record their voices and verify the private submission materials.
+
+### 2026-12-25 12:06 +05:30 — Kartik, Codex Desktop, repayment cleanup
+
+Kartik-dev, local changes on 5ddd7ed. Checked origin/soham-dev 67d9227. components/review/analysis.tsx now shows the delayed-receipt section only with scenario data. Removed obsolete rehearsal instructions from docs/product-rationale.md. Left both offline source warnings unchanged.
+
+tests/finance/live-review.cjs confirmed that even with all six disclosures granted the live calculator remains and the delay heading and action are absent. Production build, targeted lint, 108 offline layouts and delay controls passed. Restored missing Vite with npm ci, then 134 Vitest tests passed with the optional model suite skipped. Next release check: verify the same Repayment view on the integrated branch.

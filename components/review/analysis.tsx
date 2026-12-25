@@ -151,11 +151,12 @@ export function Repayment({session,cashOnly=false}:{session:ReviewSession;cashOn
     <section className="panel"><h2>{t.risk}</h2>
       <Pairs rows={[[t.cashStart,money(flow.openingPaise)],[t.netMovement,money(flow.netPaise)],[t.closing,money(flow.closingPaise)],[t.lowestDay,flow.lowest?date(flow.lowest.date)+' · '+money(flow.lowest.closingPaise):t.missing],
         [t.negative,flow.negativeDays===undefined?t.missing:n(flow.negativeDays)]]}/><p>{t.cashMethod} {f.bankUnknown}</p>
-      <h3>{t.stress}</h3>
-      {stress?<><p>{stress.receiptId} · {money(stress.delayedPaise)} · {date(stress.originalDate)} → {date(stress.newDate)}</p>
+      {stress&&<>
+        <h3>{t.stress}</h3>
+        <p>{stress.receiptId} · {money(stress.delayedPaise)} · {date(stress.originalDate)} → {date(stress.newDate)}</p>
         <p>{f.delayOnly}</p><button aria-pressed={delay} onClick={()=>setDelay(!delay)}>{delay?t.reset:t.testDelay}</button>
         <p aria-live="polite">{delay?t.delayed:t.recorded} · {t.closing} · <b>{money(delay?stress.closingPaise:flow.closingPaise)}</b></p>
-      </>:<p>{t.bills} · {data.bills.state==='shared'?t.missing:t[data.bills.state]}</p>}
+      </>}
     </section>
   </>
 }
