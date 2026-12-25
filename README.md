@@ -1,14 +1,22 @@
 # Horizon
 
+**[Open the live demo](https://horizon-credit-spit.onrender.com/)** · [Try the owner and lender workflow](#try-the-story) · [Credit note and AI architecture](THINKING.md)
+
 Horizon connects a factory owner who needs a loan with the credit officer who decides on it. This prototype covers one made-up case: Shree Ganesh Polymers, a plastic parts factory in Chakan, wants ₹45 lakh for a moulding machine.
 
 - **Mr. Kulkarni, the owner,** sees whom to call first, what a new monthly payment would do to his cash, and exactly what the lender would see. His side is built for a phone.
 - **Ms. Iyer, the credit officer,** sees only what he shared, can ask for more, and records a decision.
 - **Ask Horizon** answers both of them in English, Hindi or Marathi, from the same calculations the screens use.
 
-Our credit decision, AI architecture and design reasoning are in [THINKING.md](THINKING.md).
+## Public demo
 
-## Run it
+Open the demo in two separate browser sessions, one normal and one private. Choose the owner first. The lender can start reviewing once the owner submits the application. The hosted app already has the fictional case loaded.
+
+- **Shared demo.** Everyone uses one application. Use fictional information only. Resetting clears progress for both roles and anyone else using the demo.
+- **Ask Horizon.** The public demo uses labelled keyword matching to select a calculation. The same financial engine supplies the figures with or without Gemini. [Enable Gemini locally](#turn-on-the-live-ai-optional) to try model-based question routing.
+- **Hosting.** The free Render service may take a minute to wake up. Its saved progress can disappear after sleep, restart or redeployment. [Render free service limits](https://render.com/docs/free)
+
+## Run locally
 
 You need Node.js 22, Python 3.10 or newer, and the Tally file that came with the challenge.
 
@@ -41,11 +49,13 @@ The two roles need separate sessions. Open the owner in one browser and the lend
 5. **Owner:** allow or decline the request under Application.
 6. **Lender:** continue the review and record a decision. The owner sees the outcome, the reason and the next step.
 
-To start over, use **Start the demo again** on the first page.
+To start over, choose **Start the demo again** on the first page. Check with anyone using the same demo before confirming.
 
 ## Install it and get notifications (optional)
 
-The first page offers to install Horizon as an app. The owner and lender can open the bell to see actions by the other person and turn on browser notifications. Closing the list marks the alerts as read on that device. Both work on `localhost`. On another device, the browser requires an HTTPS address.
+Open the [HTTPS demo](https://horizon-credit-spit.onrender.com/) on your phone and follow the installation instructions on the first page. The dashboards need a connection. Offline, the app shows instructions and keeps financial figures out of the offline cache.
+
+The owner and lender can open the bell to see actions by the other person and turn on browser notifications. Closing the list marks the alerts as read on that device. Both work on `localhost`. On another device, the browser requires an HTTPS address.
 
 ## Check it
 
@@ -73,7 +83,6 @@ python -m unittest discover -s tests/finance
 ## Known limits
 
 - There is no password. Anyone who opens the app can choose either role.
-- Everyone using the same running copy shares one application.
 - Run one copy of the server, on a machine where it can write to `data/generated`.
 - The Hindi and Marathi wording still needs a check by a fluent reader.
 - The loan figures replay last year's cash. They are not a forecast or a lender's offer.
