@@ -216,3 +216,27 @@ Merged `origin/Kartik-dev` at `be65265` into `soham-dev` after `383c191`, no con
 - Not tested: live Gemini on the real `/review`, a clean install on Kartik's laptop, a fluent language check.
 - For Kartik: run `npm ci` after pulling, because `web-push` is new. Add `<Alerts role="lender"/>` from `@/components/shared` to the review page header. Read the credit note in THINKING.md. Follow the README on a clean copy.
 - Next for Soham: review THINKING.md, then prepare `main` with Kartik.
+
+### 2026-12-25 15:43 +05:30 · Soham · Codex Desktop · deployment check
+
+Preparing an isolated production copy of 926c216, shared by origin/main and origin/soham-dev. Kartik-dev 6274c79 is included. Using private/release-926c216 for generated files and fresh demo state. No changes to the app or existing demo data.
+
+### 2026-12-25 15:47 +05:30 · Soham · Codex Desktop · local production check
+
+Verified origin/soham-dev and origin/main at 926c216 including origin/Kartik-dev 6274c79. The isolated release in private/release-926c216 passed clean dependency installation, XML import with matching snapshot digest, build and Chrome checks on 127.0.0.1:3418. Checked 360 px owner, January EMI replay, scope changes, three languages, conditional decision, private note isolation and fresh draft reset. Private file URLs were unavailable. Ask used its labelled fallback. Public hosting and live Gemini are unverified. Next, verify the same workflow at an approved HTTPS destination.
+
+### 2026-12-25 16:28 +05:30 · Soham · Codex Desktop · Render release
+
+Deployed origin/main 926c216, matching origin/soham-dev and including origin/Kartik-dev 6274c79, to https://horizon-credit-spit.onrender.com/ on a separate free Singapore web service. Manual deploys. The start command verifies and restores the generated fictional snapshot from server configuration. No XML, personal files or Gemini key uploaded. Only local coordination files team/soham.md and team/soham-tracker.md changed.
+
+Public HTTPS returned 200. Chrome verified the 360 px owner view, replay, two sessions, grants, withdrawal, refusal, multilingual alerts, Ask fallback, conditional decision and private rationale isolation. Checked manifest, icons, launch routes and offline page. Reset the test application to a fresh draft. The demo is shared and temporary state can reset on sleep or restart. Next, rehearse using separate browser profiles. Physical phone installation and live Gemini remain unverified.
+
+### 2026-12-25 16:33 +0530 · Soham · Codex Desktop · GitHub release documentation
+
+On soham-dev, verified origin/main and origin/soham-dev at 926c216 including origin/Kartik-dev 6274c79. GitHub Actions passed on both release branches. The public repository and Render homepage were accessible signed out. Updated README.md, team/soham-tracker.md, team/kartik-status.md and team/soham.md for the hosted demo and its limits. No application code changed. Next, review the documentation pull request together before merging into main.
+
+### 2026-12-25 17:37 +0530 · Soham · Codex Desktop · Lender preview
+
+On soham-dev at 5e63a41, checked origin/Kartik-dev 6274c79. Soham approved merging PR #1 and redeploying after checks. Working in app/review, components/review, messages, tests/finance/live-review.cjs, README.md and Soham's notes. Keep the public sample independent of the application and preserve the consent checks.
+
+2026-12-25 17:41 +0530. Implemented a public read-only dashboard using the supplied Tally figures and example terms. The four-summary preset applies only to a fresh demo. Saved drafts hide the summaries, submitted previews respect grants, and identities and invoices remain excluded. Also changed lib/access/projection.ts to reuse the existing category filters. The isolated production build, lint, 135 tests and Chrome guest, owner and lender checks passed. One optional model test skipped. Next, check PR #1 on GitHub and verify /review on Render.

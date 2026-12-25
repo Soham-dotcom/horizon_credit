@@ -43,7 +43,7 @@ export type ReviewSession = {
   localPrint?:boolean
   language?:Locale
   onLanguage?:(locale:Locale)=>void
-  status:'submitted'|'reviewing'|'requested'|'responded'|'approved'|'conditional'|'declined'
+  status:'preview'|'submitted'|'reviewing'|'requested'|'responded'|'approved'|'conditional'|'declined'
   // Adapter must pass explicit refusals. Hidden data alone says nothing about refusal.
   refused?:(Category|typeof externalQuestions[number])[]
   pending?:(Category|typeof externalQuestions[number])[]

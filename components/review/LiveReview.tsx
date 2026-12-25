@@ -31,7 +31,9 @@ function topicKey(r:InformationRequest){
     externalQuestions.find(k=>Object.values(reviewText).some(t=>t[k]===r.externalTopic))
 }
 
-export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
+export default function LiveReview({initialLanguage,isLender,preview,previewRevision}:{
+  initialLanguage:Locale;isLender:boolean;preview?:ReviewSession['data'];previewRevision:string
+}){
   const [language,setLanguage]=useState(initialLanguage)
   const router=useRouter()
   function changeLanguage(next:Locale){
@@ -58,7 +60,9 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
       if(id===sequence.current){setViews(undefined);setError(true)}
     }
   },[])
+  const showingPreview=!isLender||views===null
   useEffect(()=>{
+    if(!isLender)return
     function reload(){if(!writing.current&&!document.hidden)void refresh()}
     reload()
     const timer=setInterval(reload,15000)
@@ -69,7 +73,22 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
       window.removeEventListener('focus',reload)
       document.removeEventListener('visibilitychange',reload)
     }
-  },[refresh])
+  },[refresh,isLender])
+  useEffect(()=>{
+    if(!showingPreview)return
+    function updatePreview(){if(!document.hidden)router.refresh()}
+    if(!preview)updatePreview()
+    const timer=setInterval(updatePreview,15000)
+    window.addEventListener('focus',updatePreview)
+    return ()=>{
+      clearInterval(timer)
+      window.removeEventListener('focus',updatePreview)
+    }
+  },[router,showingPreview,preview])
+  if(preview&&showingPreview)return <Review key="preview" session={{
+    status:'preview',revision:previewRevision,data:preview,language,onLanguage:changeLanguage,
+    refresh:isLender?()=>{router.refresh();void refresh()}:undefined
+  }} alerts={isLender?<LogOut/>:undefined}/>
   if(!views||views.a.status==='draft')return <div className="hz" lang={language}>
     <main className="wrap"><section className="panel">
       <h1>{error?t.failed:views===undefined?t.working:t.pending}</h1>

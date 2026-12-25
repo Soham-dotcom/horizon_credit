@@ -6,17 +6,15 @@
 
 ## Current checkpoint
 
-| Item | Last verified state |
+**25 Dec 2026 · M6.1 deployed** · [Open the public demo](https://horizon-credit-spit.onrender.com/) · [Read the handoff](soham.md) · [Release build checks](https://github.com/Soham-dotcom/horizon_credit/actions/runs/51756732099)
+
+| Area | Latest evidence |
 |---|---|
-| Active assignment | **M4 Ask Horizon and M5 quality checks**. See the latest entry in [the handoff](soham.md). |
-| Next action | README, THINKING.md and `docs/architecture.md`. Kartik mounts the Ask panel in `/review`. |
-| Repository | [Soham-dotcom/horizon_credit](https://github.com/Soham-dotcom/horizon_credit) · Soham on `soham-dev`, Kartik on `Kartik-dev`, reviewed integration on `main`. |
-| Git check | 25 Dec 05:38 IST. `origin/Kartik-dev` at `f9db552`, already included in `soham-dev`. Redesign and Ask Horizon published. |
-| Kartik | See [implemented and pending features](kartik-status.md). Two commits, 37 changed paths. The lender preview awaits authenticated data and writes. |
-| Local checks | All three original SHA-256 values match [the manifest](../provided/README.md). Node 24.11.0, npm 11.6.1, Python 3.13.9. |
-| Work in progress | Lender Ask panel, documents, hosting choice and joint run. |
-| Outstanding issues | Clean npm ci passed on D:. ESLint 9 deprecation and missing favicon remain nonblocking. |
-| First publication | Pushed the shell, en/hi/mr infrastructure, shared components, financial and API contracts, workflow and permission policies and tests to `soham-dev`. No changes to `main` or `Kartik-dev`. |
+| Source | Render runs 926c216 from main. Kartik’s 6274c79 is included. Deployments are manual. |
+| Two-session test | Mobile owner view, EMI replay, lender requests, grant, withdrawal, refusal, conditional decision, owner delivery and private rationale isolation passed on HTTPS. |
+| Install and languages | Chrome verified icons, manifest, offline page, launch routes and multilingual lender alerts. A physical phone install and fluent translation review remain unverified. |
+| Limits | Both roles share one fictional application. State can reset after sleep or restart. Hosted Ask uses labelled word matching. Earlier Gemini results came from local tests. |
+| Next | Confirm the recording with both voices and the private submission materials. No submission is claimed here. |
 
 ## How to resume and review
 
@@ -28,15 +26,11 @@ Soham remains lead full-stack and AI engineer. Antigravity implements related su
 4. Write necessary tests alongside the change. Between steps run only checks for blockers, critical dependencies, breaking changes, financial or database integrity, privacy and security. At a usable milestone or substantial group, independently review changed code and configuration together, run relevant tests, typecheck, lint, build and integration checks, and verify affected UI, accessibility, translations, permissions and XML results. Reuse still-valid results. Fix failures and retest affected behaviour. Record outstanding gaps.
 5. At completion run comprehensive end-to-end, regression and quality checks across the integrated product, resolve outstanding defects and rerun affected checks before sign-off. Keep the release checklist below. At meaningful checkpoints update the rows, log and handoff. On explicit publication approval stage only intended paths, inspect the staged diff, commit and push `soham-dev`, verify the remote and report the result. Use reviewed pull requests into main. No automatic merges, branch switches, overwrites or force pushes.
 
-### Current validation queue
+### Remaining validation
 
-| Work | Immediate proof | Deferred checks and trigger |
-|---|---|---|
-| M1.1 accepted | Reuse 22:43 evidence. | Recheck affected behaviour with the new shell. No repeat clean install for a documentation change. |
-| M1.2 shared dependency | R2 passed. Inspect Kartik’s `lib/finance/source.ts` and `scripts/import_tally.py` from d654cc4 during integration. | Validate private format, map IDs and settlements, and preserve receipt evidence before signing off. |
-| M2.5 workflow and access | Original R1 blockers cleared. Reuse policy results for unchanged code. | Verify real separate sessions, authenticated projections and revocation when connected. |
-| M1.4 and M1.5 | R1 verified. Reuse results while unchanged. | Check unsaved form state when a real form exists. Include the corrected switcher in the next production build. |
-| M1.6, M1.7 real record | Importer published on Kartik-dev only. Use a temporary isolated export until integration is authorised. Map invoiceExample, settlements, monthlySales and signed postings without weakening R2. | Check real totals, explicit failure on invalid data and no browser access to private records. Full CaseSnapshot and ReviewSession integration follow separately. |
+- Verify a physical phone installation and review consequential Hindi and Marathi wording with fluent readers.
+- If the live provider is enabled, rerun the blocked, granted and revoked invoice questions on the deployed lender page.
+- Use separate profiles for the two roles and coordinate any reset with other testers.
 
 ## Antigravity model selection · required before every prompt
 
@@ -73,7 +67,7 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 |---|---|---|---|
 | M0.1 | S | PASS | Git base, branch spelling, working tree, guides, handoffs and three input fingerprints verified. |
 | M0.2 | S | PASS | Source review and bill-allocation check completed. 264 bills less 230 receipts leave 34 open for ₹1,05,77,473.39. This is a reference calculation only. |
-| M0.3 | K | Reported | Kartik’s published handoff reports independent ledger and source trace agreement. Recheck on integration. |
+| M0.3 | K | Reported and reconciled | Kartik’s published handoff reports independent ledger and source trace agreement. The integrated import matched both totals. |
 
 ### M1 · First real record · first 45 minutes after start, stretch target
 
@@ -81,26 +75,26 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 |---|---|---|---|---|
 | M1.1 | S | PASS | Independent install, typecheck, lint, build and live dev/production Chrome checks passed. See 24 Dec review log. | M0.1 |
 | M1.2 | S | PASS | R2 verified receipt identity, bill amounts, checkpoint references and dates, split and unallocated balances. See 25 Dec log. | M1.1, compare K sample at integration |
-| M1.3 | K | Pushed · unverified | Python ElementTree and Decimal extraction, source IDs, monthly sales and a matched receipt. Reproducible private snapshot command on both laptops. | Local XML, M1.2 for final shape |
+| M1.3 | K | Verified with supplied XML | Python ElementTree and Decimal extraction, source IDs, monthly sales and a matched receipt. Reproducible private snapshot command on both laptops. | Local XML, M1.2 for final shape |
 | M1.4 | S | PASS | Marathi lender wording corrected. en/hi/mr switching, URL and preference persistence verified in Chrome. | M1.1 |
 | M1.5 | S | PASS | Compact INR rounding and keyboard focus fixed and verified. Prior shell, controls, exact INR, date and responsive checks retained. | M1.4 |
-| M1.6 | S | Implemented · see handoff | Server-only loader validates private snapshot and fails explicitly on missing or invalid input. No raw payload in browser or public assets. | M1.2, M1.3 |
-| M1.7 | Both | Owner view works · Kartik to confirm | Owner record viewer reads the real Ashoka invoice and receipt. Verify December sale, January cash, zero remaining, tax warning and both independent totals. | M0.3, M1.5–6 |
+| M1.6 | S | Verified on release | Server-only loader validates private snapshot and fails explicitly on missing or invalid input. No raw payload in browser or public assets. | M1.2, M1.3 |
+| M1.7 | Both | Matched by both branches | Owner record viewer reads the real Ashoka invoice and receipt. Verify December sale, January cash, zero remaining, tax warning and both independent totals. | M0.3, M1.5–6 |
 
 ### M2 · Financial engine and owner journey · 24 Dec by 21:00, stretch target
 
 | ID | Owner | State | P0 module and proof | Needs |
 |---|---|---|---|---|
-| M2.1 | K | Pushed · unverified | Reconcile signed postings, both ledger formats, nested sales and inventory. Check missing dates, bad amounts, duplicate or unmatched references, partial allocations and overpayments. Repeat import safely. | M1.3 |
-| M2.2 | K | Pushed · unverified | Collections, ageing, bill evidence and payment intervals. Reconcile balances and ranking. | M2.1 |
-| M2.3 | K | Pushed · unverified | Monthly sales, buyer contributions, top-three share and payment comparisons. Reconcile with sales postings. | M2.1 |
-| M2.4 | K | Pushed · unverified | Daily and monthly cash, debt, interest, supplier balances, EMI, historical replay and coverage. Check zero-rate and default terms. | M2.1 |
+| M2.1 | K | Importer tests passed | Reconcile signed postings, both ledger formats, nested sales and inventory. Check missing dates, bad amounts, duplicate or unmatched references, partial allocations and overpayments. Repeat import safely. | M1.3 |
+| M2.2 | K | Finance tests passed | Collections, ageing, bill evidence and payment intervals. Reconcile balances and ranking. | M2.1 |
+| M2.3 | K | Finance tests passed | Monthly sales, buyer contributions, top-three share and payment comparisons. Reconcile with sales postings. | M2.1 |
+| M2.4 | K | Finance tests and hosted replay passed | Daily and monthly cash, debt, interest, supplier balances, EMI, historical replay and coverage. Check zero-rate and default terms. | M2.1 |
 | M2.5 | S | PASS | R1 policy and contract checks passed on synthetic cases. Live authentication and integration remain separate. | M1.2 |
-| M2.6 | S | Published · Kartik to check figures | Authorised case read and mobile home. Show demo period, calculation time, cash, debt, outstanding, priority and pending action. | M1.5–6, M2.2–5 |
-| M2.7 | S | Published · Kartik to check figures | Customer list, priority explanation and three sorts. Bill and receipt drill-down retains filter and scroll. | M2.2, M2.6 |
-| M2.8 | S | Published · redesigned locally | Sales chart with table, month change, contributions, invoices and disclosure-safe copyable bank explanation. Distinguish observations from cause. | M2.3, M2.6 |
-| M2.9 | S | Published · redesigned locally | Validate replay API and connect machine-loan controls, reset, assumptions, existing payments, weakest month and balances. | M2.4–5 |
-| M2.10 | S | Owner side published · lender screen to connect | Application draft, terms, actor, event, revision and status model. Persist edits within the stated demo mode and preserve values on failure. | M2.5 |
+| M2.6 | S | Deployed · mobile home verified | Authorised case read and mobile home. Show demo period, calculation time, cash, debt, outstanding, priority and pending action. | M1.5–6, M2.2–5 |
+| M2.7 | S | Deployed | Customer list, priority explanation and three sorts. Bill and receipt drill-down retains filter and scroll. | M2.2, M2.6 |
+| M2.8 | S | Deployed | Sales chart with table, month change, contributions, invoices and disclosure-safe copyable bank explanation. Distinguish observations from cause. | M2.3, M2.6 |
+| M2.9 | S | Deployed · replay checked | Validate replay API and connect machine-loan controls, reset, assumptions, existing payments, weakest month and balances. | M2.4–5 |
+| M2.10 | S | Deployed · shared demo state | Application draft, terms, actor, event, revision and status model. Persist edits within the stated demo mode and preserve values on failure. | M2.5 |
 
 ### M3 · One application from owner to lender and back · by midnight
 
@@ -115,38 +109,38 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 | M3.7 | S | Works with the real lender page | Revoke grants, remove dependent invoice access, invalidate cached answers, links, summaries and affected drafts. Reject stale revisions and refresh on focus. | M3.5 |
 | M3.8 | S | Works with the real lender page | Decision endpoint and timeline. Human reason, conditions when required, private notes isolated, retry-safe event, outcome and next action reach owner. | M3.2, M3.5 |
 | M3.9 | K | Connected to routes | Officer records approval, refusal or conditions, or continues review. Require explicit rationale after a refused disclosure. | M3.8 |
-| M3.10 | Both | Passed on one laptop · joint run pending | Run submit, review, refuse, request again, allow, revoke, decide and return to owner. Also test direct decisions, refresh and repeated actions. | M3.1–9 |
+| M3.10 | Both | Two hosted sessions passed · joint rehearsal unconfirmed | Run submit, review, refuse, request again, allow, revoke, decide and return to owner. Also test direct decisions, refresh and repeated actions. | M3.1–9 |
 
 ### M4 · Live Ask Horizon · same midnight target, interleave with M3 as dependencies allow
 
 | ID | Owner | State | P0 module and proof | Needs |
 |---|---|---|---|---|
-| M4.1 | S | Live with `gemini-3.5-flash-lite` · backup models unproven | Server-only replaceable Gemini adapter, typed results, retry and clearly labelled deterministic fallback. Verify real provider and record exact tested model. | Provider access, M1.1 |
+| M4.1 | S | Tested locally · hosted fallback | Server-only replaceable Gemini adapter, typed results, retry and clearly labelled deterministic fallback. Verify real provider and record exact tested model. | Provider access, M1.1 |
 | M4.2 | K | References pushed | Verified financial routines, evidence and reference answers for the four owner and four lender questions, including misleading premises. | M2.2–4 |
 | M4.3 | S | Published, tests pass | Zod-validated actions for collections, bill detail, sales changes, buyer risk, repayment replay, sharing and missing evidence. Reauthorise before retrieval. | M2.5, M4.2 |
-| M4.4 | S | Published · live run 31 of 31 routed correctly | Ask API routes a live model to tools. Reject invented numbers, causes and references. No raw XML, free queries, consent edits or AI decisions. | M4.1, M4.3 |
+| M4.4 | S | Local model routed 31 of 32 · one fallback | Ask API routes a live model to tools. Reject invented numbers, causes and references. No raw XML, free queries, consent edits or AI decisions. | M4.1, M4.3 |
 | M4.5 | S | Published for both roles | Both roles get free text, two contextual suggestions per screen, short follow-ups, one supporting figure, calculation, permitted sources and next action. Reset on role, case or grant change. | M4.4, M3.7 |
-| M4.6 | Both | Live test passed on the server · live run on `/review` pending | Live correct answer, blocked identity without confirmation, minimal request, subsequent authorised response and explicit unknown cause. Test unavailable provider separately. | M3.10, M4.5 |
+| M4.6 | Both | Hosted fallback passed · hosted Gemini unverified | Live correct answer, blocked identity without confirmation, minimal request, subsequent authorised response and explicit unknown cause. Test unavailable provider separately. | M3.10, M4.5 |
 
 ### M5 · Integrated quality · 25 Dec by 10:30, resolve blockers and freeze extras by noon
 
 | ID | Owner | State | P0 module and proof | Needs |
 |---|---|---|---|---|
 | M5.1 | S | Built · fluent reader pending | Complete en/hi/mr owner, common, assistant, errors, help and any shipped extras. Switch mid-form without losing terms, amounts or status. | Throughout S modules |
-| M5.2 | K | Pushed · unverified | Complete en/hi/mr lender, glossary, warnings, explanations, chart labels and decision words. Review consequential wording with a fluent reader and disclose gaps. | Throughout K modules |
-| M5.3 | Both | Pending | Run full case in all languages, owner at 360 px and officer at 1366 px plus adjacent sizes. Check Devanagari, focus, ~44 px targets, wrapping, chart alternatives and non-colour labels. | M5.1–2 |
-| M5.4 | Both | Pending | Compare actual outputs with financial reference checks below. Inspect rounding warnings, date boundaries and repeat import. | M2, M3 |
-| M5.5 | S | Pending | Verify permission chain and tracking across page, API, network, AI, links and exports. Test stale tabs, pending requests, role isolation and duplicate events. | M3, M4 |
+| M5.2 | K | Deployed · fluent reader pending | Complete en/hi/mr lender, glossary, warnings, explanations, chart labels and decision words. Review consequential wording with a fluent reader and disclose gaps. | Throughout K modules |
+| M5.3 | Both | Selected Chrome flows passed · full matrix pending | Run full case in all languages, owner at 360 px and officer at 1366 px plus adjacent sizes. Check Devanagari, focus, ~44 px targets, wrapping, chart alternatives and non-colour labels. | M5.1–2 |
+| M5.4 | Both | Reference checks and repeat import passed | Compare actual outputs with financial reference checks below. Inspect rounding warnings, date boundaries and repeat import. | M2, M3 |
+| M5.5 | S | API and hosted permission checks passed | Verify permission chain and tracking across page, API, network, AI, links and exports. Test stale tabs, pending requests, role isolation and duplicate events. | M3, M4 |
 | M5.6 | Both | 32 questions run live, 31 answered by the model, 31 right | Record actual AI passes and failures for 8 questions × 3 languages, four paraphrases, two blocked attempts, unsupported cause and ambiguity. Include Roman Hindi and Marathi loan terms. | M4, M5.1–2 |
 
 ### M6 · Release preparation · 25 Dec noon–14:00
 
 | ID | Owner | State | P0 module and proof | Needs |
 |---|---|---|---|---|
-| M6.1 | S | Pending | Integrate reviewed revisions with approval. Recheck both branches, clean build, documented local run, private snapshot provisioning and HTTPS deployment if available. | Reviewed P0 work |
-| M6.2 | K | Pending | Clean checkout on second laptop using README and original inputs. Verify same release, limitations, setup and test results in `docs/test-results.md`. | M6.1 |
-| M6.3 | K | Drafts pushed | One-page credit note with decision, workings, biggest risk and follow-up evidence. Product rationale covers users, omissions, trade-offs and next real-user tests. | M5.4, start earlier |
-| M6.4 | S | Drafted in THINKING.md · Soham to review | One-page AI architecture with diagram, named model/libraries, data flow, storage, retrieval, permissions, testing and rationale. Combine with K's work in THINKING.md or PDF. | M4, M6.3 |
+| M6.1 | S | PASS · Render 926c216 | Integrate reviewed revisions with approval. Recheck both branches, clean build, documented local run, private snapshot provisioning and HTTPS deployment if available. | Reviewed P0 work |
+| M6.2 | K | Earlier clean run reported by Kartik · exact release unconfirmed | Clean checkout on second laptop using README and original inputs. Verify same release, limitations, setup and test results in `docs/test-results.md`. | M6.1 |
+| M6.3 | K | Published in THINKING.md | One-page credit note with decision, workings, biggest risk and follow-up evidence. Product rationale covers users, omissions, trade-offs and next real-user tests. | M5.4, start earlier |
+| M6.4 | S | Published in THINKING.md | One-page AI architecture with diagram, named model/libraries, data flow, storage, retrieval, permissions, testing and rationale. Combine with K's work in THINKING.md or PDF. | M4, M6.3 |
 
 ### M7 · Submission · 25 Dec 14:00–16:00, one hour contingency
 
@@ -154,7 +148,7 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 |---|---|---|---|---|
 | M7.1 | Both | Pending | Three-minute screen recording with both voices. Demonstrate owner evidence, loan replay, selective sharing, AI refusal, grant, risk, decision, owner receipt and limitation. | Tested release |
 | M7.2 | Both | Pending | Assemble redacted private evidence, CVs and factual contribution lines. Confirm access and final checklist below. | Preserve conversations continuously |
-| M7.3 | S | Pending | Verify release links signed out. Prepare package and submit only with authority. Record actual delivery confirmation and time separately. | M6, M7.1–2 |
+| M7.3 | S | Public code and app verified · delivery unconfirmed | Verify release links signed out. Prepare package and submit only with authority. Record actual delivery confirmation and time separately. | M6, M7.1–2 |
 
 ## P1 · High-priority register
 
@@ -164,15 +158,15 @@ Prioritise the first integrated record and the permission-checked journey. Reass
 |---|---|---|---|---|
 | H01 | S | Moved to a future update · 25 Dec | Supabase PostgreSQL + Prisma | Draft, revision, grants and events survive restart. Same application in two sessions, atomic writes. |
 | H02 | S | Moved to a future update · 25 Dec | Supabase Auth | Owner and lender sessions isolated. Server checks role and case. A simulated switch is labelled. |
-| H03 | S | Built locally · lender bell to mount | In-app alerts | Request, response, status and decision visible to intended recipient only. |
-| H04 | S | Built locally | Consent history | Grant and withdrawal times, actor, reason and scope revision agree with events. |
-| H05 | S | Built locally · needs HTTPS on a phone | Installable web app | HTTPS, manifest, standalone, 192/512 and Apple icons, correct session launch, translated fallback instructions. No financial offline cache. |
-| H06 | S | Workflow written · first GitHub run pending | Automated build and app checks | Reproducible lint, types, build, Vitest access/API and Playwright journeys where available. P0 verification still runs manually if needed. |
+| H03 | S | Deployed · both roles | In-app alerts | Request, response, status and decision visible to intended recipient only. |
+| H04 | S | Deployed | Consent history | Grant and withdrawal times, actor, reason and scope revision agree with events. |
+| H05 | S | HTTPS checks passed · physical device pending | Installable web app | HTTPS, manifest, standalone, 192/512 and Apple icons, correct session launch, translated fallback instructions. No financial offline cache. |
+| H06 | S | Release workflow passed | Automated build and app checks | Reproducible lint, types, build, Vitest access/API and Playwright journeys where available. P0 verification still runs manually if needed. |
 | H07 | K | Partial | Data-quality dashboard | Affected metric, severity, source, remedy, permitted detail only. No arbitrary score. |
 | H08 | K | Calculation pushed | Profit estimates | Document purchase and inventory adjustment, separate operating costs, interest and principal, flag missing depreciation and tax. |
 | H09 | K | Calculation pushed | Working capital | Label included inventory, customer and supplier balances and missing components. |
-| H10 | K | Preview pushed | Receipt-delay stress test | Move RC-0198 to 10 Dec in simulation only. November cash ₹62,59,794.89 before new EMI. Sales unchanged. Restrict named evidence. |
-| H11 | K | Tests pushed | Automated financial regression | Python unittest importer and Vitest calculations, boundary dates, invalid data, repeatability and replay. |
+| H10 | K | Offline preview only | Receipt-delay stress test | Move RC-0198 to 10 Dec in simulation only. November cash ₹62,59,794.89 before new EMI. Sales unchanged. Restrict named evidence. |
+| H11 | K | Python and Vitest passed before deployment | Automated financial regression | Python unittest importer and Vitest calculations, boundary dates, invalid data, repeatability and replay. |
 
 ## P2 · Optional register
 
@@ -183,9 +177,9 @@ Check one success and one failure for each shipped extra, in all three languages
 | O01 | S | Published | Review and copy payment reminder text. No sending or assumed phone number. |
 | O02 | K | Local preview only | Printable credit report reapplies current permissions on export. |
 | O03 | K | Importer check only | Re-upload supplied XML only. Reject invalid or duplicate input safely and preserve last valid snapshot. |
-| O04 | S | Built locally | Offline public instructions and branding only. No private content, credentials or reports. |
+| O04 | S | Verified on HTTPS | Offline public instructions and branding only. No private content, credentials or reports. |
 | O05 | S | Published | Visual polish without accessibility or performance regressions. |
-| O06 | S | Built locally · real notification received | Opt-in browser push. Handle denial and keep private details out of previews. |
+| O06 | S | Deployed · notification tested locally | Opt-in browser push. Handle denial and keep private details out of previews. |
 
 **Scope boundary** · One fictional factory, one lender, one ₹45 lakh machine application. No additional business accounts, offer comparison, multi-company import, financial knowledge graph, MCP connector or live Tally integration. No real lending or funds movement.
 
@@ -216,20 +210,21 @@ Calculated during the earlier source review and checked against the plan. These 
 | Replay | 12% for 60 months gives ₹1,00,100.01 monthly, 0% gives ₹75,000. Subtract each rounded new EMI cumulatively once. January only negative month-end, −₹1,14,458.20. November ₹55,37,494.23. Historical coverage ≈2.10×, illustrative only. |
 | Limitations | Preserve 16 one-paisa discrepancies, investigate larger ones. Flag capital-name discrepancy and incomplete opening statement. Never invent a balancing entry, due date, overdraft facility or external document. |
 
-## Open dependencies
+## Release dependencies
 
 | Dependency | Affected modules | Resolution and owner |
 |---|---|---|
-| Kartik's independent checks and generated data | M0.3, M1.3, M1.6–7 | K reports local hashes, customer ledger result, generation command, sample and revision. S can proceed with setup without them. |
-| Snapshot delivery | M1.6, M6.1–2 | Git ignores original inputs and generated data. K documents regeneration. S verifies controlled provisioning for judges and deployment. No public raw snapshot. |
-| Service access | H01–02, M4.1, M6.1 | S verifies available model, free access, separate sessions and shared database before claiming live or persistent behaviour. No spending without permission. |
-| Schedule and release | M5–7 | S reassesses at every handoff. Capture exclusions and unmet requirements honestly. Public code release needs separate permission and secret/history review. |
+| Kartik's independent checks and generated data | M0.3, M1.3, M1.6–7 | Both methods matched. The importer and shared adapter are integrated. |
+| Snapshot delivery | M1.6, M6.1–2 | The README covers regeneration. Render restores a verified server-side snapshot. The XML and raw snapshot stay outside Git. |
+| Service access | H01–02, M4.1, M6.1 | Demo sessions and file storage are active. Database and real login were deferred. No Gemini key was deployed. |
+| Schedule and release | M5–7 | Public links verified. Keep the recording, CVs, chat exports and submission evidence separate from the repository. |
 
 ## Final submission checklist
 
-- [ ] Verify the same release on both laptops, documented commands, README, secret-free `.env.example`, and signed-out access to public code and prototype.
+- [x] Check the README, example configuration and signed-out access to the public code and prototype.
+- [ ] Verify the exact same release on both laptops.
 - [ ] Confirm number, evidence, privacy, tracking and three-language checks. Record actual results, outstanding issues and fallback behaviour.
-- [ ] Assemble PDF or THINKING.md with one-page credit decision and workings, one-page AI architecture diagram and technologies, users, design choices, omissions and proposed user tests.
+- [x] Assemble PDF or THINKING.md with one-page credit decision and workings, one-page AI architecture diagram and technologies, users, design choices, omissions and proposed user tests.
 - [ ] Record three minutes with both speakers. Verify unlisted YouTube, Loom or Drive playback signed out.
 - [ ] Collect genuine challenge conversations from both people, including earlier planning, Codex, Antigravity and any other AI tool actually used. Redact personal information and secrets. Keep outside public Git.
 - [ ] Collect both PDF CVs, accurate one-line contributions each, one previous joint project and CFA evidence if applicable.
@@ -267,3 +262,5 @@ Append a row per independent review or corrective attempt. Keep prior failures v
 | 25 Dec 2026 05:38 | Ask Horizon live test · published | Model limited to choosing the action after it misstated a real figure in the first live run. Final design: 31 of 32 answered by the model, 31 right, no leaks. Backup model setting fixed afterwards. 125 Vitest, 16 Python, build and Chrome journeys passed. Backup models and fluent language review still unproven. |
 | 25 Dec 2026 11:37 | Alerts, sharing history, install, offline page, push, documents · local | 134 Vitest, 16 Python, typecheck, lint, clean `npm ci` and production build passed. Chrome: 27 checks including a real notification through Google's service, plus the Ask Horizon and full two-role journeys. npm had dropped the Mac and Linux parts of a test tool from the lock file. Restored before sharing. Install on a real phone and iPhone not tested. |
 | 25 Dec 2026 11:49 | Kartik `be65265` merged into soham-dev | Lender Ask panel, shared language and clearing of old answers reviewed. 134 Vitest, 16 Python, typecheck, lint, build and both Chrome journeys passed without a key. Live model on `/review` and second-laptop install pending. |
+| 25 Dec 2026 16:28 | Render 926c216 | Two-session Chrome journey and mobile launch checks passed with the labelled Ask fallback. See the release handoff for limits. |
+| 2026-12-25 17:41 IST | Public lender preview · soham-dev | Tally-based read-only preview, privacy guards and multilingual guidance. Build, lint, 135 tests and isolated Chrome journey passed, one optional test skipped. PR #1 and live verification next. |

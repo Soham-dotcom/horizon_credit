@@ -36,12 +36,29 @@ async function run(){
   const initial=await read()
   assert.equal(initial.status,'draft')
   assert.ok(fs.existsSync(state),'Expected isolated application file')
+  const visitor=await browser.newPage({baseURL,viewport:{width:360,height:800}})
+  const guestCalls=[]
+  visitor.on('request',r=>{if(r.url().includes('/api/'))guestCalls.push(r.url())})
+  await visitor.goto('/review')
+  await visitor.locator('.status',{hasText:'Read-only preview'}).waitFor({timeout:8000})
+  assert.match(await visitor.innerText('main'),/2\.1(?:0)?×/)
+  await visitor.click('[data-tab=repayment]')
+  await visitor.locator('article .terms').waitFor()
+  assert.equal(await visitor.locator('.actions,.mobileActions').count(),0)
+  assert.doesNotMatch(await visitor.content(),/Ashoka|SGP\/|RC-0198/)
+  assert.deepEqual(guestCalls,[])
+  const p=await lender.newPage()
+  p.setDefaultTimeout(8000)
+  await p.goto('/review')
+  await p.locator('.status',{hasText:'Read-only preview'}).waitFor()
+  assert.equal((await lender.request.get('/api/application')).status(),403)
+  assert.equal((await read()).applicationRevision,initial.applicationRevision)
   await api(owner,'sharing',{mode:'confirm',applicationId:initial.applicationId,
     expectedScopeRevision:initial.scopeRevision,categories:['monthly_sales','unpaid_bills','buyer_concentration','debt_and_cash']})
   const draft=await read()
+  await visitor.reload()
+  assert.doesNotMatch(await visitor.innerText('main'),/2\.1(?:0)?×/)
   await api(owner,'application',{...meta(draft),terms:draft.terms})
-  const p=await lender.newPage()
-  p.setDefaultTimeout(8000)
   const errors=[],calls=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.on('request',r=>{if(r.url().includes('/api/'))calls.push(r.method()+' '+new URL(r.url()).pathname)})
@@ -63,8 +80,9 @@ async function run(){
     await p.keyboard.press('Escape')
     await bell.locator('span').waitFor({state:'detached'})
   }
-  await p.goto('/review')
+  await button('Refresh')
   await p.locator('.status',{hasText:'Submitted'}).waitFor()
+  assert.doesNotMatch(await p.innerText('main'),/Read-only preview/)
   for(const locale of ['hi','mr','en']){
     const labels=load('../../messages/'+locale+'/review.json')
     const ask=load('../../messages/'+locale+'/common.json').ask
@@ -119,6 +137,10 @@ async function run(){
     if(choice==='bills'){
       // All disclosures are now granted, but the live case has no delayed-receipt scenario.
       assert.equal((await read()).grantedCategories.length,6)
+      await visitor.reload()
+      assert.match(await visitor.innerText('main'),/2\.1(?:0)?×/)
+      assert.doesNotMatch(await visitor.content(),/Ashoka|SGP\/|RC-0198/)
+      await visitor.close()
       await p.click('[data-tab=repayment]')
       await p.locator('article .terms').waitFor()
       const labels=load('../../messages/en/review.json')

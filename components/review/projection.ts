@@ -17,6 +17,11 @@ export function projectReview(a:ProjectedApplicationView,c:AuthorizedCaseView):R
   if(a.viewerRole!=='lender'||c.viewerRole!=='lender'||c.isOwnerPreview||a.status==='draft'||
      a.caseId!==c.caseId||a.status!==c.applicationStatus||a.scopeRevision!==c.scopeRevision||
      a.pendingRequests.length!==c.pendingRequestCount) throw new Error('Inconsistent lender views')
+  return reviewData(a.terms,c)
+}
+
+export function reviewData(terms:ProjectedApplicationView['terms'],
+  c:Pick<AuthorizedCaseView,'businessName'|'reportingPeriod'|'sections'>):ReviewData{
   const s=c.sections
   let contributions:ReviewData['contributions']
   if(s.customerDetail.status==='present'&&s.monthlySales.status==='present'&&s.monthlySales.value.includesBuyerBreakdown){
@@ -40,7 +45,7 @@ export function projectReview(a:ProjectedApplicationView,c:AuthorizedCaseView):R
   })))
   return {
     company:c.businessName,period:{start:c.reportingPeriod.startDate,end:c.reportingPeriod.endDate},
-    principalPaise:a.terms.principalPaise,rateBps:a.terms.annualRateBps,termMonths:a.terms.termMonths,
+    principalPaise:terms.principalPaise,rateBps:terms.annualRateBps,termMonths:terms.termMonths,
     contributions,bills,rounding:bills.state==='shared'?bills.value.filter(b=>b.rounding).length:undefined,
     sales:section(s.monthlySales,v=>{
       const months=v.months.map(({month,netSalesPaise},i)=>{
