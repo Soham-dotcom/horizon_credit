@@ -36,7 +36,7 @@ import { loadLocaleMessages } from "@/lib/i18n/messages";
 import { billHref, customerHref } from "@/lib/server/collections";
 import type { AskAction } from "./actions";
 
-/** One answer, complete without a model. The model may only reword `answer`. */
+/** One complete answer, written by code from checked figures. */
 export interface CheckedResult {
   readonly answer: string;
   readonly figures: readonly { readonly label: string; readonly value: string }[];
@@ -46,8 +46,6 @@ export interface CheckedResult {
   readonly blocked: readonly DisclosureCategory[];
   readonly nextAction?: string;
   readonly nextHref?: string;
-  /** False for refusals and fixed guidance, which are never sent to a model. */
-  readonly mayReword: boolean;
 }
 
 export async function runAction(
@@ -117,7 +115,7 @@ export async function runAction(
   const next = (key: string, href: string) =>
     isOwner ? { nextAction: t(`next.${key}`), nextHref: href } : {};
   const fixed = (answer: string): CheckedResult => ({
-    answer, figures: [], evidence: [], blocked: [], mayReword: false,
+    answer, figures: [], evidence: [], blocked: [],
   });
   /** Says nothing about what is hidden, not even whether it exists. */
   const blocked = (...categories: DisclosureCategory[]): CheckedResult => {
@@ -169,7 +167,6 @@ export async function runAction(
         ]),
         blocked: [],
         ...next("call", customerHref(first.name, "priority")),
-        mayReword: true,
       };
     }
 
@@ -197,7 +194,6 @@ export async function runAction(
         evidence: sources([derived("unpaid-bills-summary", "unpaid_bills")]),
         blocked: [],
         ...next("unpaid", "/owner/collections"),
-        mayReword: true,
       };
     }
 
@@ -243,7 +239,6 @@ export async function runAction(
         ]),
         blocked: [],
         ...next("bill", billHref(bill.invoiceId, "priority")),
-        mayReword: true,
       };
     }
 
@@ -258,7 +253,6 @@ export async function runAction(
         evidence: sources([derived("monthly-sales-summary", "monthly_sales")]),
         blocked: [],
         ...next("sales", "/owner/sales"),
-        mayReword: true,
       };
       if (action.name === "sales_month") {
         const months = revenue(source).value.months;
@@ -390,7 +384,6 @@ export async function runAction(
         ]),
         blocked: [],
         ...next("buyers", "/owner/share"),
-        mayReword: true,
       };
     }
 
@@ -439,7 +432,6 @@ export async function runAction(
         ]),
         blocked: [],
         ...next("loan", "/owner/loan"),
-        mayReword: true,
       };
     }
 
@@ -476,7 +468,6 @@ export async function runAction(
         evidence: sources([derived("debt-and-cash-summary", "debt_and_cash")]),
         blocked: [],
         ...next("loan", "/owner/loan"),
-        mayReword: true,
       };
     }
 

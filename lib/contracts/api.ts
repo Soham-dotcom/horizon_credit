@@ -617,7 +617,7 @@ export const AskHorizonResultSchema = z
     nextAction: z.string().min(1).optional(),
     /** Owner screens only. Always a path inside this app. */
     nextHref: z.string().startsWith("/owner").optional(),
-    /** True when code wrote the answer because no live model reply was usable. */
+    /** True when no live model understood the question, so word matching chose the answer. */
     isFallback: z.boolean(),
   })
   .strict();

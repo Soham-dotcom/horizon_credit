@@ -9,12 +9,12 @@
 | Item | Last verified state |
 |---|---|
 | Active assignment | **M4 Ask Horizon and M5 quality checks**. See the latest entry in [the handoff](soham.md). |
-| Next action | Live Gemini test once a key is in `.env.local`, mount the Ask panel in `/review` with Kartik, then README, THINKING.md and `docs/architecture.md`. |
+| Next action | README, THINKING.md and `docs/architecture.md`. Kartik mounts the Ask panel in `/review`. |
 | Repository | [Soham-dotcom/horizon_credit](https://github.com/Soham-dotcom/horizon_credit) · Soham on `soham-dev`, Kartik on `Kartik-dev`, reviewed integration on `main`. |
-| Git check | 25 Dec 04:52 IST. `origin/soham-dev` at `6e1ba59`, `origin/Kartik-dev` at `f9db552`, fast-forwarded locally. Redesign and Ask Horizon uncommitted. |
+| Git check | 25 Dec 05:38 IST. `origin/Kartik-dev` at `f9db552`, already included in `soham-dev`. Redesign and Ask Horizon published. |
 | Kartik | See [implemented and pending features](kartik-status.md). Two commits, 37 changed paths. The lender preview awaits authenticated data and writes. |
 | Local checks | All three original SHA-256 values match [the manifest](../provided/README.md). Node 24.11.0, npm 11.6.1, Python 3.13.9. |
-| Work in progress | Live AI test, lender Ask panel, documents, hosting choice and joint run. |
+| Work in progress | Lender Ask panel, documents, hosting choice and joint run. |
 | Outstanding issues | Clean npm ci passed on D:. ESLint 9 deprecation and missing favicon remain nonblocking. |
 | First publication | Pushed the shell, en/hi/mr infrastructure, shared components, financial and API contracts, workflow and permission policies and tests to `soham-dev`. No changes to `main` or `Kartik-dev`. |
 
@@ -121,12 +121,12 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 
 | ID | Owner | State | P0 module and proof | Needs |
 |---|---|---|---|---|
-| M4.1 | S | Built locally · live model untested | Server-only replaceable Gemini adapter, typed results, retry and clearly labelled deterministic fallback. Verify real provider and record exact tested model. | Provider access, M1.1 |
+| M4.1 | S | Live with `gemini-3.5-flash-lite` · backup models unproven | Server-only replaceable Gemini adapter, typed results, retry and clearly labelled deterministic fallback. Verify real provider and record exact tested model. | Provider access, M1.1 |
 | M4.2 | K | References pushed | Verified financial routines, evidence and reference answers for the four owner and four lender questions, including misleading premises. | M2.2–4 |
-| M4.3 | S | Built locally, tests pass | Zod-validated actions for collections, bill detail, sales changes, buyer risk, repayment replay, sharing and missing evidence. Reauthorise before retrieval. | M2.5, M4.2 |
-| M4.4 | S | Built locally · live model untested | Ask API routes a live model to tools. Reject invented numbers, causes and references. No raw XML, free queries, consent edits or AI decisions. | M4.1, M4.3 |
-| M4.5 | S | Owner done locally · lender panel to mount | Both roles get free text, two contextual suggestions per screen, short follow-ups, one supporting figure, calculation, permitted sources and next action. Reset on role, case or grant change. | M4.4, M3.7 |
-| M4.6 | Both | Pending live key | Live correct answer, blocked identity without confirmation, minimal request, subsequent authorised response and explicit unknown cause. Test unavailable provider separately. | M3.10, M4.5 |
+| M4.3 | S | Published, tests pass | Zod-validated actions for collections, bill detail, sales changes, buyer risk, repayment replay, sharing and missing evidence. Reauthorise before retrieval. | M2.5, M4.2 |
+| M4.4 | S | Published · live run 31 of 31 routed correctly | Ask API routes a live model to tools. Reject invented numbers, causes and references. No raw XML, free queries, consent edits or AI decisions. | M4.1, M4.3 |
+| M4.5 | S | Owner published · lender panel to mount | Both roles get free text, two contextual suggestions per screen, short follow-ups, one supporting figure, calculation, permitted sources and next action. Reset on role, case or grant change. | M4.4, M3.7 |
+| M4.6 | Both | Passed in live test · joint run on `/review` pending | Live correct answer, blocked identity without confirmation, minimal request, subsequent authorised response and explicit unknown cause. Test unavailable provider separately. | M3.10, M4.5 |
 
 ### M5 · Integrated quality · 25 Dec by 10:30, resolve blockers and freeze extras by noon
 
@@ -137,7 +137,7 @@ Keep one coherent objective per prompt. Combine related steps that can proceed c
 | M5.3 | Both | Pending | Run full case in all languages, owner at 360 px and officer at 1366 px plus adjacent sizes. Check Devanagari, focus, ~44 px targets, wrapping, chart alternatives and non-colour labels. | M5.1–2 |
 | M5.4 | Both | Pending | Compare actual outputs with financial reference checks below. Inspect rounding warnings, date boundaries and repeat import. | M2, M3 |
 | M5.5 | S | Pending | Verify permission chain and tracking across page, API, network, AI, links and exports. Test stale tabs, pending requests, role isolation and duplicate events. | M3, M4 |
-| M5.6 | Both | Pending | Record actual AI passes and failures for 8 questions × 3 languages, four paraphrases, two blocked attempts, unsupported cause and ambiguity. Include Roman Hindi and Marathi loan terms. | M4, M5.1–2 |
+| M5.6 | Both | 32 questions run live, 31 answered by the model, 31 right | Record actual AI passes and failures for 8 questions × 3 languages, four paraphrases, two blocked attempts, unsupported cause and ambiguity. Include Roman Hindi and Marathi loan terms. | M4, M5.1–2 |
 
 ### M6 · Release preparation · 25 Dec noon–14:00
 
@@ -264,3 +264,4 @@ Append a row per independent review or corrective attempt. Keep prior failures v
 | 25 Dec 2026 01:25 | Integration next | Fetched origin/Kartik-dev d654cc4 unchanged. Its importer uses the original XML and finance-2. No branch integration performed. Use settlements for bill references and check against receipt-side signed ledger amounts. M1.6 ready. |
 | 25 Dec 2026 01:55 | Published ad134f3 on soham-dev | GitHub head matched the implementation after push. A fresh staged copy passed npm ci, 41 tests across five files, typecheck, ESLint and production build. Next.js detected the enclosing workspace lockfile in the temporary copy. Excluded private inputs, secrets, generated data and caches. Next, validate the finance-2 adapter with Kartik. |
 | 25 Dec 2026 04:52 | Owner redesign, Ask Horizon and f9db552 · local | Typecheck, lint, 129 Vitest, 16 Python tests and production build passed. Chrome: full two-role story on `/review`, Ask Horizon on six owner screens in three languages at 360 px and one desktop run. Found and fixed a real bill number in shared wording. Live model, fluent review and Kartik's Node browser script not run. |
+| 25 Dec 2026 05:38 | Ask Horizon live test · published | Model limited to choosing the action after it misstated a real figure in the first live run. Final design: 31 of 32 answered by the model, 31 right, no leaks. Backup model setting fixed afterwards. 125 Vitest, 16 Python, build and Chrome journeys passed. Backup models and fluent language review still unproven. |

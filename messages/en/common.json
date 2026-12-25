@@ -81,7 +81,7 @@
     "you": "You asked",
     "how": "How calculated",
     "sources": "Sources",
-    "ai": "Written by AI from checked figures",
+    "ai": "AI understood your question. Every figure is calculated from the records.",
     "fallback": "Calculated from the records, not written by AI",
     "error": "That did not work. Your question is still here, so please try again.",
     "changed": "What is shared has changed. Please ask again.",

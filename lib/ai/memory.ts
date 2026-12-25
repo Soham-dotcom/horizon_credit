@@ -23,7 +23,7 @@ const memory = () => (shared.__horizonAskMemory ??= new Map());
 
 const MAX_CONVERSATIONS = 200;
 const MAX_TURNS = 4;
-const MAX_CALLS_PER_MINUTE = 20;
+const MAX_CALLS_PER_MINUTE = 15;
 
 /** The role is part of the key, so one role can never continue the other's chat. */
 const keyOf = (role: ActorRole, id: string) => `${role}:${id}`;

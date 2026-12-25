@@ -8,17 +8,10 @@ import type {
 } from "@/lib/contracts";
 import { type AppLocale, isSupportedLocale } from "@/lib/i18n/config";
 import { type AskAction, AskActionSchema } from "./actions";
-import { problemWithAnswer } from "./check-answer";
 import { mayCallModel, recall, remember, type Turn } from "./memory";
 import type { AskProvider } from "./provider";
-import { type CheckedResult, runAction } from "./results";
+import { runAction } from "./results";
 import { guessLanguage, routeByWords } from "./route-by-words";
-
-const LANGUAGE_NAMES: Record<AppLocale, string> = {
-  en: "English",
-  hi: "Hindi in Devanagari script",
-  mr: "Marathi in Devanagari script",
-};
 
 interface Choice {
   readonly action: AskAction;
@@ -49,7 +42,11 @@ async function choose(
       const action = AskActionSchema.parse({ ...rest, name: picked.name });
       return {
         action,
-        language: typeof language === "string" && isSupportedLocale(language) ? language : input.locale,
+        // Code tells Hindi from Marathi better. The model helps with Roman letters.
+        language:
+          !/[\u0900-\u097F]/.test(input.question) && typeof language === "string" && isSupportedLocale(language)
+            ? language
+            : guessLanguage(input.question, input.locale),
         byModel: true,
       };
     } catch (error) {
@@ -61,35 +58,6 @@ async function choose(
     language: guessLanguage(input.question, input.locale),
     byModel: false,
   };
-}
-
-/** Null when the model is unavailable or its wording fails the checks. */
-async function reword(
-  provider: AskProvider,
-  question: string,
-  language: AppLocale,
-  result: CheckedResult,
-  loaded: LoadedCase,
-): Promise<string | null> {
-  if (!mayCallModel()) {
-    return null;
-  }
-  // The limitation is shown separately, so it always appears word for word.
-  const checked = [result.answer, result.limitation].filter(Boolean).join(" ");
-  try {
-    const text = await provider.writeAnswer(
-      `LANGUAGE: ${LANGUAGE_NAMES[language]}\nQUESTION: ${JSON.stringify(question)}\nCHECKED ANSWER: ${checked}`,
-    );
-    const problem = problemWithAnswer(text, checked, loaded.snapshot.customers.map((c) => c.customerName));
-    if (problem) {
-      report("rejected the wording", new Error(problem));
-      return null;
-    }
-    return text;
-  } catch (error) {
-    report("could not write the answer", error);
-    return null;
-  }
 }
 
 export async function askHorizon({
@@ -112,14 +80,10 @@ export async function askHorizon({
   const turns = recall(viewer.role, input.conversationId, before.scopeRevision);
   const { action, language, byModel } = await choose(provider, input, viewer.role, turns);
 
-  // Permissions are read again after the model has replied, then once more
-  // after it has written, so a withdrawal in between always wins.
+  // Permissions are read again after the model has replied, and once more after
+  // calculating, so a withdrawal in between always wins.
   const application = await readApplication();
   const result = await runAction(action, { viewer, application, loaded, language });
-  const text =
-    provider && byModel && result.mayReword
-      ? await reword(provider, input.question, language, result, loaded)
-      : null;
   const after = await readApplication();
   assertScopeRevisionMatch(application.scopeRevision, after.scopeRevision);
 
@@ -128,7 +92,7 @@ export async function askHorizon({
     action,
   });
 
-  const isFallback = !(byModel && (text !== null || !result.mayReword));
+  const isFallback = !byModel;
   return {
     status:
       result.blocked.length > 0
@@ -140,7 +104,7 @@ export async function askHorizon({
             : "answered",
     scopeRevision: after.scopeRevision,
     language,
-    answer: text ?? result.answer,
+    answer: result.answer,
     figures: result.figures.map((f) => ({ ...f })),
     ...(result.howCalculated ? { howCalculated: result.howCalculated } : {}),
     ...(result.limitation ? { limitation: result.limitation } : {}),

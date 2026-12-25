@@ -42,7 +42,7 @@ const describe: Record<
   who_to_call: { text: "Which customer to call or follow up with first about unpaid bills." },
   unpaid_bills: { text: "How much customers owe in total, how many bills are open and how old they are. Also for 'how much money is pending'." },
   bill_detail: {
-    text: "One bill or receipt by its number.",
+    text: "One bill, receipt or payment record. Also for any request to show a bill or receipt without a number or without permission; access is checked later.",
     properties: { invoiceId: { type: "string", description: "Bill number exactly as typed: letters, four digits and four digits joined by slashes. Omit if none was given." } },
   },
   sales_dip: { text: "Why or how sales fell in June and July 2026, what changed after May, or what to tell the bank about it. Also for a claimed cause such as downtime." },
@@ -57,7 +57,7 @@ const describe: Record<
     properties: { wantsNames: { type: "boolean", description: "True if the user wants a customer's identity or a guess about it confirmed." } },
   },
   loan_payment: {
-    text: "The new machine loan: monthly payment, whether it is affordable, coverage, and its effect on cash or on January.",
+    text: "The new machine loan: its monthly payment, EMI or instalment, whether the owner can pay or afford it, coverage, and its effect on cash or on January.",
     properties: {
       annualRate: { type: "number", description: "Yearly interest percent, only if the user gave one." },
       termMonths: { type: "integer", description: "Repayment months, only if the user gave one." },
@@ -66,7 +66,7 @@ const describe: Record<
   debt_and_cash: { text: "The existing loan, supplier dues, and cash and bank balances." },
   sharing_status: { text: "What is shared with the lender now, what the lender can see, or what the owner should share." },
   missing_evidence: { text: "Which documents or proof are missing or should be requested." },
-  clarify: { text: "The question could mean customer dues, the existing loan or the new payment, and nothing shows which one. For example 'how much do I pay?'." },
+  clarify: { text: "Only for a question such as 'how much do I pay?' that names no loan, EMI, instalment, customer or supplier, so it could mean any of them." },
   unsupported: { text: "Anything else, including requests to approve or refuse the loan, change sharing, or discuss another business." },
 };
 

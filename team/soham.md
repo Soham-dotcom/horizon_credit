@@ -180,3 +180,15 @@ On `soham-dev`, local only. Fast-forwarded to `origin/Kartik-dev` at `f9db552`. 
 - Passed on the merged code: typecheck, lint, 129 Vitest and a production build. 16 Python tests passed. Chrome journeys passed for all owner screens in three languages, and for the full owner to lender story on the real `/review`: refuse, allow, decide, withdraw.
 - Not tested: a live Gemini model, because no key is set. The Hindi and Marathi needs a fluent reader. `tests/finance/live-review.cjs` was not run here because Playwright for Node is not installed.
 - For Kartik: `/review` has no Ask panel yet. In `LiveReview.tsx`, import `AskHorizon` from `@/components/shared` and add `<AskHorizon key={a.scopeRevision} caseId={a.caseId} scopeRevision={a.scopeRevision}/>` after the `inert` block. This was tried in a scratch copy and worked. The panel follows the app language, while the `/review` language menu is local, so save that choice with the shared switcher as well.
+
+### 2026-12-25 05:38 +0530 · Soham · Claude Code · Ask Horizon tested with the live model
+
+On `soham-dev` after `c392969`, published with this note. `origin/Kartik-dev` still at `f9db552`.
+
+- **Design change, replaces the description in the entry above:** the model now only chooses one of the 13 actions and the language. Code writes the whole answer. In the first live run the model reworded an answer and said Sunrise owes ₹10.27 lakh in total. That is the part older than 60 days, the total is ₹21.07 lakh, and the number check let it through. A later version with short model-written openings contradicted an answer. `lib/ai/check-answer.ts` is removed.
+- Model order: `gemini-3.5-flash-lite`, then `gemini-3.8-flash`, then `gemini-helium`. `GEMINI_MODEL` can replace the list. After 8 seconds, word matching chooses the answer and the panel says so.
+- Live run of `tests/ai/live.test.ts` at 05:25 with the last design: 32 questions, the model answered 31, all 31 with the right action, 32 in the right language, no hidden names. Median 0.7 s, longest 2.5 s. The one miss came from a backup model refusing a setting. That is fixed. The full live run was not repeated after the fix.
+- Not proven: a real reply from either backup model since the fix. `gemini-3.8-flash` was overloaded, and `gemini-helium` allows only 20 free requests a day, all used.
+- Passed on this code: typecheck, lint (0 errors), 125 Vitest, 16 Python, a production build, Chrome journeys for Ask Horizon and the full owner to lender story, and four live questions in the running app. The lender journey used a scratch copy of `/review` with the Ask panel added.
+- For Kartik, still open: add the Ask panel to `LiveReview.tsx` as described in the entry above. Each laptop needs its own `GEMINI_API_KEY` in `.env.local`. Please keep live tests few, so the free quota lasts for the recording.
+- Next for Soham: README, `docs/architecture.md` and THINKING.md.

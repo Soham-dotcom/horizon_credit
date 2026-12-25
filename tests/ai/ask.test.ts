@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createVerifiedServerViewer } from "@/lib/access";
 import { ACTION_TOOLS, type AskAction, AskActionSchema } from "@/lib/ai/actions";
 import { askHorizon } from "@/lib/ai/ask";
-import { problemWithAnswer } from "@/lib/ai/check-answer";
 import { type AskProvider, geminiProvider } from "@/lib/ai/provider";
 import { guessLanguage, routeByWords } from "@/lib/ai/route-by-words";
 import { type LoadedCase, loadCase } from "@/lib/case/load";
@@ -48,15 +47,12 @@ const application = (grantedCategories: DisclosureCategory[] = [], extra = {}): 
     ...extra,
   }) as unknown as LoanApplication;
 
-const model = (action: object | Error, text: string | Error | ((prompt: string) => string)) => ({
-  pickAction: vi.fn(async () => {
+const model = (action: object | Error, onPick?: () => void) => ({
+  pickAction: vi.fn<(prompt: string) => Promise<{ name: string; arguments: unknown }>>(async () => {
+    onPick?.();
     if (action instanceof Error) throw action;
     const { name, ...rest } = action as { name: string };
     return { name, arguments: { language: "en", ...rest } };
-  }),
-  writeAnswer: vi.fn(async (prompt: string) => {
-    if (text instanceof Error) throw text;
-    return typeof text === "function" ? text(prompt) : text;
   }),
 }) satisfies AskProvider;
 
@@ -198,13 +194,12 @@ describe("the lender sees only what was shared", () => {
       "SGP/9999/9999",
       "What was the receipt for the largest bill?",
     ]) {
-      const provider = model(routeByWords(question), "must not be used");
+      const provider = model(routeByWords(question));
       const reply = await ask("lender", question, { app: application(["monthly_sales", "buyer_concentration"]), provider });
       expect(reply.status, question).toBe("access_blocked");
       expect(reply).toMatchObject({ figures: [], evidence: [] });
       expect(reply.answer).not.toMatch(/\d/);
       expect(NAMES.some((name) => reply.answer.includes(name.split(" ")[0]!))).toBe(false);
-      expect(provider.writeAnswer).not.toHaveBeenCalled();
     }
   });
 
@@ -269,19 +264,23 @@ describe("the lender sees only what was shared", () => {
     await expect(ask("lender", "Is revenue stable?", { app: application(["monthly_sales"], { status: "draft" }) })).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
-  it("stops if sharing changes while the model is writing", async () => {
+  it("uses the newest sharing choice if it changes while the model is thinking", async () => {
     let current = application(["monthly_sales"]);
     const provider = model({ name: "sales_year" }, () => {
       current = application([], { scopeRevision: 4 });
-      return "Sales were steady.";
     });
-    await expect(ask("lender", "Is revenue stable?", { provider, read: async () => current })).rejects.toMatchObject({ code: "STALE_REVISION" });
+    const reply = await ask("lender", "Is revenue stable?", { provider, read: async () => current });
+    expect(reply).toMatchObject({ status: "access_blocked", figures: [], scopeRevision: 4 });
+    // A change during the calculation itself stops the reply.
+    let reads = 0;
+    const changing = async () => application(["monthly_sales"], { scopeRevision: ++reads });
+    await expect(ask("lender", "Is revenue stable?", { read: changing })).rejects.toMatchObject({ code: "STALE_REVISION" });
     await expect(ask("lender", "Is revenue stable?", { input: { expectedScopeRevision: 2 } })).rejects.toMatchObject({ code: "STALE_REVISION" });
   });
 
   it("forgets follow-ups when sharing changes and never mixes roles", async () => {
     const input = { conversationId: "chat-1" };
-    const provider = model({ name: "sales_dip" }, "Sales fell.");
+    const provider = model({ name: "sales_dip" });
     await ask("owner", "Why did sales fall?", { provider, input });
     await ask("owner", "And then?", { provider, input });
     expect((provider.pickAction.mock.calls as unknown as string[][])[1]?.[0]).toContain("Why did sales fall?");
@@ -294,37 +293,31 @@ describe("the lender sees only what was shared", () => {
 });
 
 describe("a live model is checked", () => {
-  it("uses good wording and says it is live", async () => {
-    const text = "Call Sunrise Agro Equipment first, because ₹10.27 lakh is more than 60 days old.";
-    const reply = await ask("owner", "Who first?", { provider: model({ name: "who_to_call" }, text) });
-    expect(reply).toMatchObject({ answer: text, isFallback: false, status: "answered" });
+  it("lets the model choose the question, never the words or figures", async () => {
+    const live = await ask("owner", "Which party do I chase?", { provider: model({ name: "who_to_call" }) });
+    expect(live).toMatchObject({ isFallback: false, status: "answered" });
+    expect(live.answer).toBe((await ask("owner", "Who should I call first?")).answer);
   });
 
-  it("never sends the model the raw file, other customers or hidden facts", async () => {
-    const provider = model({ name: "sales_dip" }, "Sales fell.");
+  it("sends the model only the question, never figures or customer names", async () => {
+    const provider = model({ name: "sales_dip" });
     await ask("lender", "Why did sales fall?", { provider, app: application(["monthly_sales"]) });
-    const sent = JSON.stringify([provider.pickAction.mock.calls, provider.writeAnswer.mock.calls]);
-    expect(NAMES.some((n) => sent.includes(n))).toBe(false);
-    expect(sent.length).toBeLessThan(2000);
+    expect(provider.pickAction.mock.calls).toEqual([
+      ['Role: lender. Screen: unknown.\nQuestion: "Why did sales fall?"'],
+    ]);
   });
 
-  it.each([
-    ["an invented number", "Call Sunrise Agro Equipment first about ₹12.5 lakh."],
-    ["a changed unit", "Call Sunrise Agro Equipment first about ₹10.27 crore."],
-    ["an unmentioned customer", "Call Ashoka first."],
-    ["a loan decision", "You should approve this loan."],
-  ])("replaces %s with the calculated answer", async (_, text) => {
-    const reply = await ask("owner", "Who first?", { provider: model({ name: "who_to_call" }, text) });
-    expect(reply.isFallback).toBe(true);
-    expect(reply.answer).toContain("₹10.27 lakh");
+  it("trusts code over the model to tell Hindi from Marathi", async () => {
+    const provider = model({ name: "loan_payment", language: "hi" });
+    expect((await ask("owner", "हप्ता भरता येईल का?", { provider })).language).toBe("mr");
+    expect((await ask("owner", "Mala kiti dyayche ahe", { provider: model({ name: "loan_payment", language: "mr" }) })).language).toBe("mr");
   });
 
   it("falls back when the model fails, picks an unknown action or gives bad arguments", async () => {
     for (const provider of [
-      model(new Error("offline"), "x"),
-      model({ name: "delete_everything" }, "x"),
-      model({ name: "sales_month", month: "2031-01" }, "x"),
-      model({ name: "who_to_call" }, new Error("timeout")),
+      model(new Error("offline")),
+      model({ name: "delete_everything" }),
+      model({ name: "sales_month", month: "2031-01" }),
     ]) {
       const reply = await ask("owner", "Who should I call first?", { provider });
       expect(reply).toMatchObject({ isFallback: true, status: "fallback_deterministic" });
@@ -332,17 +325,10 @@ describe("a live model is checked", () => {
     }
   });
 
-  it("stops calling the model after 20 requests in a minute", async () => {
-    const provider = model({ name: "clarify" }, "x");
+  it("stops calling the model after 15 requests in a minute", async () => {
+    const provider = model({ name: "clarify" });
     for (let i = 0; i < 25; i += 1) await ask("owner", "How much do I pay?", { provider });
-    expect(provider.pickAction).toHaveBeenCalledTimes(20);
-  });
-
-  it("checks signs, Devanagari digits and Hindi units", () => {
-    expect(problemWithAnswer("जून में १२.२२% गिरावट", "a fall of 12.22%", [])).toBeNull();
-    expect(problemWithAnswer("₹10.27 लाख", "₹10.27 lakh", [])).toBeNull();
-    expect(problemWithAnswer("₹10.27 करोड़", "₹10.27 lakh", [])).toBe("number");
-    expect(problemWithAnswer("cash of ₹1.14 lakh", "cash of −₹1.14 lakh", [])).toBe("number");
+    expect(provider.pickAction).toHaveBeenCalledTimes(15);
   });
 });
 
@@ -357,11 +343,43 @@ describe("Gemini connection", () => {
     expect(await provider.pickAction("Question")).toEqual({ name: "sales_year", arguments: { language: "hi" } });
     const [url, init] = fetchMock.mock.calls[0]!;
     expect(url).not.toContain("test-key");
-    expect(JSON.parse(init.body as string)).toMatchObject({ model: "gemini-helium", store: false, generation_config: { tool_choice: "any" } });
-    fetchMock.mockResolvedValueOnce(Response.json({ steps: [{ type: "model_output", content: [{ type: "text", text: " Hello " }] }] }));
-    expect(await provider.writeAnswer("x")).toBe("Hello");
-    fetchMock.mockResolvedValueOnce(new Response("secret prompt", { status: 429 }));
-    await expect(provider.writeAnswer("x")).rejects.toThrow("status 429");
+    expect(JSON.parse(init.body as string)).toMatchObject({ model: "gemini-3.5-flash-lite", store: false, generation_config: { tool_choice: "any" } });
+    const picked = () => Response.json({ steps: [{ type: "function_call", name: "sales_year", arguments: {} }] });
+    const models = () => fetchMock.mock.calls.map(([, sent]) => JSON.parse(sent.body as string).model);
+    const lite = "gemini-3.5-flash-lite";
+
+    // A rejected key is not tried again, and the reply body never reaches the log.
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValueOnce(new Response("secret prompt", { status: 403 }));
+    await expect(provider.pickAction("x")).rejects.toThrow(/status 403$/);
+    expect(models()).toEqual([lite]);
+
+    // Quota used up or request refused: straight to the next model.
+    fetchMock.mockReset();
+    fetchMock
+      .mockResolvedValueOnce(new Response("", { status: 429 }))
+      .mockResolvedValueOnce(new Response("", { status: 400 }))
+      .mockResolvedValueOnce(picked());
+    await provider.pickAction("x");
+    expect(models()).toEqual([lite, "gemini-3.8-flash", "gemini-helium"]);
+    // The larger models refuse the "minimal" setting.
+    expect(
+      fetchMock.mock.calls.map(([, sent]) => JSON.parse(sent.body as string).generation_config.thinking_level),
+    ).toEqual(["minimal", "low", "low"]);
+
+    // Busy or silent: the same model once more.
+    vi.useFakeTimers();
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValueOnce(new Response("", { status: 503 })).mockResolvedValueOnce(picked());
+    const busy = provider.pickAction("x");
+    await vi.runAllTimersAsync();
+    await busy;
+    fetchMock.mockRejectedValueOnce(new DOMException("late", "TimeoutError")).mockResolvedValueOnce(picked());
+    const silent = provider.pickAction("x");
+    await vi.runAllTimersAsync();
+    await silent;
+    vi.useRealTimers();
+    expect(models()).toEqual([lite, lite, lite, lite]);
     vi.unstubAllGlobals();
   });
 
