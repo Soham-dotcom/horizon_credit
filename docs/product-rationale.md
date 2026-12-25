@@ -7,7 +7,7 @@ The officer needs to see how annual performance and payment timing can point in 
 - Start with the company, purpose, amount, period, terms and shared categories. Keep actions available beside the evidence on desktop and at the bottom on phones.
 - Compare June and July to the same May baseline. Show month-on-month movement separately. Net sales exclude GST. Gross invoice collections answer a different question.
 - Show older unpaid balances next to the largest customers. Collection priority follows the amount older than 60 days, then the oldest bill. Without terms, age alone cannot establish default.
-- Keep the cash replay separate from the receipt-delay test. One adds monthly instalments. The other moves a real receipt while holding sales fixed. Rate edits do not change submitted terms.
+- The live cash replay adds monthly instalments without changing submitted terms. Only the full offline preview includes a receipt-delay test, which moves a receipt while holding sales fixed.
 - When information is withheld, show a request path. A missing record, invalid data and a measured zero have different meanings. Retire drawers and drafts when the application revision changes. Server checks must happen before sending a response.
 - Keep the static exercise note and full preview outside the live application. Profit estimates remain private because the agreed lender categories do not authorise inventory and expense details. No live Tally connection, multiple borrowers, competing offers or automatic decisions.
 
@@ -33,8 +33,6 @@ Start around 01:30 in the joint recording. Use a summary-only application alread
 - Next action — Provide bank statements, overdraft confirmation, the loan schedule and evidence of subsequent collections to the credit officer.
 - Refusal branch — If the owner declines customer details, skip the named view. Explain “The aggregate ageing still supports asking about older receipts. I cannot assess individual buyer exposure, so I require independent collection evidence before proceeding.” Never present a refusal as evidence of poor credit.
 - Pending branch — Leave the application under review until each request has a response. Do not simulate delivery by clicking through a disabled decision.
-
-**Rehearsal without authenticated APIs.** Announce “These are separate local previews. No request or decision is sent.” Use review-summary.html and review-customers.html in separate tabs. Say “In the customer-only example” instead of claiming an actual grant. End on Review draft. Reserve owner receipt and the AI refusal demonstration for the integrated build. Use review-full.html only for a separately labelled invoice drill-down.
 
 ## Next user checks
 
