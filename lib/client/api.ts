@@ -6,6 +6,13 @@ export class ApiRequestError extends Error {
   }
 }
 
+/** A random ID. crypto.randomUUID is missing when the app is opened over plain http on a network address. */
+export function newId(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
 /** Sends JSON and returns `data`, or throws an ApiRequestError. */
 export async function sendJson<TData = unknown>(
   method: "POST" | "PATCH" | "DELETE",

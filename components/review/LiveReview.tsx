@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {GetApplicationResponseSchema,GetCaseResponseSchema,
   type CreateInformationRequestBody,type RecordDecisionRequest,type InformationRequest} from '@/lib/contracts'
-import {sendJson} from '@/lib/client/api'
+import {newId,sendJson} from '@/lib/client/api'
 import Link from 'next/link'
 import {useRouter} from 'next/navigation'
 import {Alerts,AskHorizon,persistLocalePreference} from '@/components/shared'
@@ -91,7 +91,7 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
   }
   async function submit(d:Draft,expected:string){
     if(expected!==revision)throw new Error('Outdated review')
-    const meta={...base,expectedScopeRevision:a.scopeRevision,idempotencyKey:crypto.randomUUID()}
+    const meta={...base,expectedScopeRevision:a.scopeRevision,idempotencyKey:newId()}
     if(d.kind==='request'){
       const category=categories.find(k=>k===d.choice)
       const topic=externalQuestions.find(k=>k===d.choice)

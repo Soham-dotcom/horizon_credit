@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
-import { ApiRequestError, sendJson } from "@/lib/client/api";
+import { ApiRequestError, newId, sendJson } from "@/lib/client/api";
 import type {
   AskHorizonResult,
   AskScreenContext,
@@ -205,7 +205,7 @@ export function AskHorizon({
     setPending(trimmed);
     setFailed(null);
     setQuestion("");
-    conversation.current ??= crypto.randomUUID();
+    conversation.current ??= newId();
     try {
       const result = await sendJson<AskHorizonResult>("POST", "/api/ask", {
         caseId,
