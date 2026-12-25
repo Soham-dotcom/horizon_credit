@@ -177,9 +177,11 @@ function Answer({
 export function AskHorizon({
   caseId,
   scopeRevision,
+  onScopeChanged,
 }: {
   readonly caseId: string;
   readonly scopeRevision?: number;
+  readonly onScopeChanged?: () => void;
 }) {
   const t = useTranslations("common.ask");
   const locale = resolveLocale(useLocale());
@@ -215,6 +217,11 @@ export function AskHorizon({
       });
       setExchanges((all) => [...all, { id: all.length, question: trimmed, result }]);
     } catch (error) {
+      if (error instanceof ApiRequestError && error.code === "STALE_REVISION") {
+        setExchanges([]);
+        conversation.current = null;
+        onScopeChanged?.();
+      }
       setQuestion(trimmed);
       setFailed(
         error instanceof ApiRequestError && error.code === "STALE_REVISION" ? "changed" : "error",

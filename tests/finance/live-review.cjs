@@ -6,8 +6,9 @@ const assert=load('node:assert/strict')
 const path=load('node:path')
 const fs=load('node:fs')
 const {randomUUID}=load('node:crypto')
-const state=path.resolve('data/generated',randomUUID()+'.json')
+const state=path.join(load('node:os').tmpdir(),'horizon-'+randomUUID()+'.json')
 process.env.HORIZON_STATE_FILE=state
+process.env.GEMINI_API_KEY=''
 process.env.NODE_ENV='production'
 const app=load('next')({dev:false,hostname:'127.0.0.1'})
 const server=load('node:http').createServer(app.getRequestHandler())
@@ -50,9 +51,35 @@ async function run(){
   await p.locator('.status',{hasText:'Submitted'}).waitFor()
   for(const locale of ['hi','mr','en']){
     const labels=load('../../messages/'+locale+'/review.json')
+    const ask=load('../../messages/'+locale+'/common.json').ask
+    await p.setViewportSize({width:360,height:800})
     await p.selectOption('header .language',locale)
+    await button(ask.open)
+    await p.getByRole('heading',{name:ask.title,exact:true}).waitFor()
+    await p.keyboard.press('Escape')
+    await p.reload()
+    assert.equal(await p.inputValue('header .language'),locale)
+    await p.setViewportSize({width:1280,height:900})
     await p.getByRole('button',{name:labels.startReview,exact:true}).waitFor()
   }
+  async function askInvoice(allowed){
+    await button('Ask Horizon')
+    const panel=p.locator('dialog[open]')
+    assert.equal(await panel.locator('article').count(),0)
+    const response=p.waitForResponse(r=>r.url().endsWith('/api/ask'))
+    await panel.locator('textarea').fill('Show invoice SGP/2512/0001')
+    await panel.locator('textarea').press('Enter')
+    const reply=await response
+    const {data}=await reply.json()
+    assert.equal(data.isFallback,true)
+    assert.equal(data.scopeRevision,(await read()).scopeRevision)
+    assert.equal(data.status,allowed?'fallback_deterministic':'access_blocked')
+    if(allowed)assert.match(data.answer,/SGP\/2512\/0001/)
+    else assert.doesNotMatch(JSON.stringify(data),/SGP\/2512\/0001|Ashoka/)
+    await panel.locator('article').first().waitFor()
+    await p.keyboard.press('Escape')
+  }
+  await askInvoice(false)
   await button('Start review')
   await p.locator('.actions .primary').waitFor()
   assert.doesNotMatch(await p.innerText('main'),/SGP\/|Ashoka/)
@@ -76,6 +103,22 @@ async function run(){
       await p.waitForSelector('input[type=search]')
       await p.fill('input[type=search]','SGP/2512/0001')
       await p.locator('.billList summary',{hasText:'SGP/2512/0001'}).first().waitFor()
+      await askInvoice(true)
+      await button('Ask Horizon')
+      await p.locator('dialog[open] article').waitFor()
+      const granted=await read()
+      await api(owner,'sharing',{mode:'confirm',applicationId:granted.applicationId,
+        expectedScopeRevision:granted.scopeRevision,categories:['monthly_sales','unpaid_bills','buyer_concentration','debt_and_cash']})
+      // Ask again before the periodic refresh. The stale response must clear the old answer.
+      const stale=p.waitForResponse(r=>r.url().endsWith('/api/ask'))
+      const input=p.locator('dialog[open] textarea')
+      await input.fill('Show invoice SGP/2512/0001')
+      await input.press('Enter')
+      assert.equal((await (await stale).json()).error.code,'STALE_REVISION')
+      await p.locator('dialog[open]').waitFor({state:'detached'})
+      await p.locator('.billList summary').first().waitFor({state:'detached'})
+      assert.doesNotMatch(await p.innerText('main'),/SGP\/|Ashoka/)
+      await askInvoice(false)
     }
   }
   await p.click('.actions .primary')
@@ -97,13 +140,13 @@ async function run(){
   assert.equal(final.decision.ownerVisibleReason,'Repayment needs a verified schedule.')
   assert.ok(!JSON.stringify(final).includes(privateText))
   assert.ok(!('refusalRationale' in final.decision))
-  const writes=calls.filter(c=>c.startsWith('POST'))
+  const writes=calls.filter(c=>c.startsWith('POST')&&c!=='POST /api/ask')
   assert.equal(writes.length,6)
-  for(const [i,c] of calls.entries())if(c.startsWith('POST')){
+  for(const [i,c] of calls.entries())if(writes.includes(c)){
     assert.deepEqual(calls.slice(i+1,i+3).sort(),['GET /api/application','GET /api/case'])
   }
   assert.deepEqual(errors,[])
-  console.log('PASS live lender review, grant, refusal, conditional decision, privacy and paired refreshes')
+  console.log('PASS multilingual Ask, grant and revocation, live lender review, grant, refusal, conditional decision, privacy and paired refreshes')
 }
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
   await browser?.close()

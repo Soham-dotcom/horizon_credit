@@ -12,7 +12,7 @@ import {
   SUPPORTED_LOCALES,
 } from "@/lib/i18n/config";
 
-function persistLocalePreference(nextLocale: AppLocale): void {
+export function persistLocalePreference(nextLocale: AppLocale): void {
   document.cookie = `${LOCALE_COOKIE_NAME}=${encodeURIComponent(nextLocale)}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE_SECONDS}; samesite=lax`;
   try {
     window.localStorage.setItem(LOCALE_COOKIE_NAME, nextLocale);

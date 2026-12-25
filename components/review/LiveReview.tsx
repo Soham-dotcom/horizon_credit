@@ -4,6 +4,8 @@ import {GetApplicationResponseSchema,GetCaseResponseSchema,
   type CreateInformationRequestBody,type RecordDecisionRequest,type InformationRequest} from '@/lib/contracts'
 import {sendJson} from '@/lib/client/api'
 import Link from 'next/link'
+import {useRouter} from 'next/navigation'
+import {AskHorizon,persistLocalePreference} from '@/components/shared'
 import Review from './Review'
 import {categories,externalQuestions,type Draft,type Locale,type ReviewSession} from './model'
 import {reviewText} from './ui'
@@ -31,6 +33,13 @@ function topicKey(r:InformationRequest){
 
 export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
   const [language,setLanguage]=useState(initialLanguage)
+  const router=useRouter()
+  function changeLanguage(next:Locale){
+    if(next===language)return
+    persistLocalePreference(next)
+    setLanguage(next)
+    router.refresh()
+  }
   const t=reviewText[language]
   const [views,setViews]=useState<Views>()
   const [error,setError]=useState(false)
@@ -101,7 +110,7 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
   }
   const requests=[...a.pendingRequests,...a.resolvedRequests]
   const session:ReviewSession={
-    data,revision,language,onLanguage:setLanguage,status:statusMap[views.a.status],live:true,submit,
+    data,revision,language,onLanguage:changeLanguage,status:statusMap[views.a.status],live:true,submit,
     pending:a.pendingRequests.flatMap(r=>topicKey(r)??[]),
     refused:a.resolvedRequests.filter(r=>r.status==='declined').flatMap(r=>topicKey(r)??[]),
     history:requests.map(r=>{
@@ -116,5 +125,8 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
   return <>
     {error&&<p role="alert">{t.failed}</p>}
     <div inert={saving} aria-busy={saving}><Review session={session}/></div>
+    {/* Discard the conversation immediately when the application or disclosure scope changes. */}
+    <AskHorizon key={a.applicationId+':'+a.scopeRevision} caseId={a.caseId} scopeRevision={a.scopeRevision}
+      onScopeChanged={session.refresh}/>
   </>
 }

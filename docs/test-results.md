@@ -1,6 +1,24 @@
 # Lender verification · 25 December 2026
 
-## Run privately
+## Live lender workflow
+
+Run these checks from the repository root with the original XML in provided/ and Playwright available to Node. Use the isolated Playwright installation described below if needed.
+
+~~~powershell
+npm.cmd ci
+python -B scripts/import_tally.py
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+node tests/finance/live-review.cjs
+~~~
+
+The browser test starts a local production server with a temporary application and separate owner and lender sessions. It disables the Gemini key in that process. Check the Ask Horizon panel at 360 px in English, Hindi and Marathi and verify that the selected language survives reload. Ask for SGP/2512/0001 before sharing, after approval and after withdrawal. The first and last requests must be blocked. A stale request after withdrawal must clear the open answer and refresh the lender view.
+
+The test also checks the final decision after reload and the owner's copy of the decision. For a manual run, use separate browser profiles, submit a draft as owner and open /review as lender. This uses the saved demo, unlike the isolated test.
+
+## Offline fixtures
 
 Use the repository root, Python 3.10+, Node 22 and Chrome. Place the supplied original XML at the path in provided/README.md. The XML, generated previews and screenshots stay outside Git. For a clean machine without project dependencies, use an isolated tools directory in PowerShell.
 
@@ -65,6 +83,6 @@ Run the eight reference cases above in each language, then the challenges below.
 
 For a refusal, distinguish “The owner declined this request” from “Not shared”. Only explicit, authorised request history permits the former. A missing document alone implies neither refusal nor default. Pending requests disable decisions. After a refusal, require a separate explanation of what can still be established and what remains uncertain. Each decision includes an owner action. Never infer or generate the outcome from the evidence.
 
-### Provisional lender fields
+### Live decision fields
 
-The client adapter supplies pending and refused request categories separately, including external questions. For approval, conditional approval and decline, pass nextAction. Conditional approval also requires conditions. An explicitly refused request requires refusalRationale. The adapter must map these provisional names to the shared contract after publication, classify the visibility of each field, and recheck pending state and scope on the server before accepting a decision. Do not send the refusal rationale to the owner unless the agreed policy permits it.
+The lender sends ownerVisibleReason and nextActionForOwner. Conditional approval includes conditions. A declined request requires refusalRationale, which stays private to the lender. The server checks pending requests and both revisions. The client rereads /api/application and /api/case after each save.
