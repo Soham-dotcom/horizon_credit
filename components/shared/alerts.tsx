@@ -29,7 +29,11 @@ function readSeen(key: string): string | null {
 }
 
 /** A bell with what the other side has done. Works on both roles' pages. */
-export function Alerts({ role }: { readonly role: ActorRole }) {
+export function Alerts({ role, application }: {
+  readonly role: ActorRole;
+  /** The review workspace already refreshes the authorised timeline. */
+  readonly application?: Pick<GetApplicationResponse["data"], "applicationId" | "timeline">;
+}) {
   const t = useTranslations("common.alerts");
   const tCategory = useTranslations("owner.categories");
   const locale = resolveLocale(useLocale());
@@ -43,6 +47,7 @@ export function Alerts({ role }: { readonly role: ActorRole }) {
   } | null>(null);
 
   useEffect(() => {
+    if (application) return;
     let active = true;
     async function check() {
       if (document.hidden) {
@@ -75,22 +80,30 @@ export function Alerts({ role }: { readonly role: ActorRole }) {
       clearInterval(timer);
       window.removeEventListener("focus", check);
     };
-  }, [role, router]);
+  }, [role, router, application]);
 
-  const alerts = state?.alerts ?? [];
-  const unread = alerts.length - 1 - alerts.findIndex((a) => a.eventId === state?.seen);
+  const [localSeen, setLocalSeen] = useState(() =>
+    application ? readSeen(seenKey(role, application.applicationId)) : null,
+  );
+  const alerts = application
+    ? application.timeline.filter((event): event is Alert => isAlertFor(role, event))
+    : state?.alerts ?? [];
+  const seen = application ? localSeen : state?.seen;
+  const unread = alerts.length - 1 - alerts.findIndex((a) => a.eventId === seen);
 
   function markSeen() {
     const last = alerts.at(-1)?.eventId;
-    if (!state || !last) {
+    const id = application?.applicationId ?? state?.applicationId;
+    if (!id || !last) {
       return;
     }
     try {
-      localStorage.setItem(seenKey(role, state.applicationId), last);
+      localStorage.setItem(seenKey(role, id), last);
     } catch {
       // Private windows may refuse storage. The count then returns on reload.
     }
-    setState({ ...state, seen: last });
+    if (application) setLocalSeen(last);
+    else if (state) setState({ ...state, seen: last });
   }
 
   return (

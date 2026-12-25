@@ -129,3 +129,13 @@ Fast-forwarded Kartik-dev to origin/soham-dev 9a0182a. Added the shared Ask pane
 Passed typecheck, lint, production build, 125 Vitest checks and 16 Python checks. tests/finance/live-review.cjs passed with an isolated application, two browser sessions and deterministic routing. Checked the 360 px panel and language persistence in en, hi and mr. Verified invoice access before grant, after grant, on a stale question after withdrawal and after refresh. The conditional decision persisted and refusalRationale remained absent from the owner response. See docs/test-results.md for reproduction.
 
 Skipped the optional live provider test to preserve recording quota. No local Gemini credentials configured. Next together: rehearse the recorded flow with the intended model configuration and review the Hindi and Marathi text with fluent speakers. Soham owns the release and architecture documents.
+
+### 2026-12-25 11:54 +0530 — Kartik, Codex Desktop, release checks and lender alerts
+
+Merged origin/soham-dev 383c191 into Kartik-dev without conflicts. Verified the later 67d9227 contains be65265 and differs from our merge only in Soham’s tracking notes. No changes to main or soham-dev.
+
+- Added the lender bell through LiveReview.tsx and Review.tsx. The shared Alerts component uses the existing authorised timeline on /review and retains independent refresh on owner pages. Updated README.md and docs/test-results.md.
+- Fresh Windows worktree with the supplied XML and the lender edits passed npm ci, npm run data, npm run build and npm start on localhost:3000. The regenerated case matched the previous SHA-256. Home, both role entry points and the manifest responded. Typecheck, lint, 134 Vitest and 16 Python tests passed. Optional model test skipped.
+- tests/finance/live-review.cjs passed with isolated sessions and a temporary state directory. At 360 px the submission alert fit in English, Hindi and Marathi and its read state persisted. Verified owner approval, withdrawal and refusal alerts, Ask access, stale answers, paired reads, decision delivery and privacy. No browser push opt-in, phone installation or fluent-speaker sign-off on this laptop.
+- Reviewed THINKING.md against docs/credit-note.md and the engine. No change requested to the conditional recommendation or workings. The 72-second lender video, captions and voice cues are local only. The owner response in the clip uses the real route in a second test session.
+- Soham: integrate this checkpoint into the release, then test the actual repository and prototype links signed out. Anonymous GitHub web and API checks returned 404 and Git required credentials. Do not assume public access. Both speakers still need to record their voices and verify the private submission materials.

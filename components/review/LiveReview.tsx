@@ -5,7 +5,7 @@ import {GetApplicationResponseSchema,GetCaseResponseSchema,
 import {sendJson} from '@/lib/client/api'
 import Link from 'next/link'
 import {useRouter} from 'next/navigation'
-import {AskHorizon,persistLocalePreference} from '@/components/shared'
+import {Alerts,AskHorizon,persistLocalePreference} from '@/components/shared'
 import Review from './Review'
 import {categories,externalQuestions,type Draft,type Locale,type ReviewSession} from './model'
 import {reviewText} from './ui'
@@ -124,7 +124,7 @@ export default function LiveReview({initialLanguage}:{initialLanguage:Locale}){
   }
   return <>
     {error&&<p role="alert">{t.failed}</p>}
-    <div inert={saving} aria-busy={saving}><Review session={session}/></div>
+    <div inert={saving} aria-busy={saving}><Review session={session} alerts={<Alerts key={a.applicationId} role="lender" application={a}/>}/></div>
     {/* Discard the conversation immediately when the application or disclosure scope changes. */}
     <AskHorizon key={a.applicationId+':'+a.scopeRevision} caseId={a.caseId} scopeRevision={a.scopeRevision}
       onScopeChanged={session.refresh}/>
