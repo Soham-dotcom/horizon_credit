@@ -121,3 +121,11 @@ The dashboard uses only projected fields. Unavailable ledger and daily count det
 Passed strict typecheck, lint, normal production build, 86 Vitest and 16 Python tests, the three offline language journeys and 108 responsive cases. After building, run node tests/finance/live-review.cjs with Playwright on NODE_PATH. The temporary application test exercised language switching, submission, start, invoice grant with customer dependency, external refusal, resume, conditional decision, reload, private rationale exclusion and paired reads after all six lender writes. The saved demo was not used.
 
 Use different browser profiles for owner and lender. Submit as owner first. Remaining work includes Ask Horizon with Soham and fluent translation review. Live sessions are demo roles. No real underwriting or fund transfer.
+
+### 2026-12-25 11:41 +0530 — Kartik, Codex Desktop, Ask Horizon on /review
+
+Fast-forwarded Kartik-dev to origin/soham-dev 9a0182a. Added the shared Ask panel to LiveReview.tsx, saved lender language changes through the shared switcher and reset the conversation on application or scope changes. A stale Ask response immediately clears old answers and triggers a fresh application and case read.
+
+Passed typecheck, lint, production build, 125 Vitest checks and 16 Python checks. tests/finance/live-review.cjs passed with an isolated application, two browser sessions and deterministic routing. Checked the 360 px panel and language persistence in en, hi and mr. Verified invoice access before grant, after grant, on a stale question after withdrawal and after refresh. The conditional decision persisted and refusalRationale remained absent from the owner response. See docs/test-results.md for reproduction.
+
+Skipped the optional live provider test to preserve recording quota. No local Gemini credentials configured. Next together: rehearse the recorded flow with the intended model configuration and review the Hindi and Marathi text with fluent speakers. Soham owns the release and architecture documents.
