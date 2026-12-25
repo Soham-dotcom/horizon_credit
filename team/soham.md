@@ -234,3 +234,9 @@ Public HTTPS returned 200. Chrome verified the 360 px owner view, replay, two se
 ### 2026-12-25 16:33 +0530 · Soham · Codex Desktop · GitHub release documentation
 
 On soham-dev, verified origin/main and origin/soham-dev at 926c216 including origin/Kartik-dev 6274c79. GitHub Actions passed on both release branches. The public repository and Render homepage were accessible signed out. Updated README.md, team/soham-tracker.md, team/kartik-status.md and team/soham.md for the hosted demo and its limits. No application code changed. Next, review the documentation pull request together before merging into main.
+
+### 2026-12-25 17:37 +0530 · Soham · Codex Desktop · Lender preview
+
+On soham-dev at 5e63a41, checked origin/Kartik-dev 6274c79. Soham approved merging PR #1 and redeploying after checks. Working in app/review, components/review, messages, tests/finance/live-review.cjs, README.md and Soham's notes. Keep the public sample independent of the application and preserve the consent checks.
+
+2026-12-25 17:41 +0530. Implemented a public read-only dashboard using the supplied Tally figures and example terms. The four-summary preset applies only to a fresh demo. Saved drafts hide the summaries, submitted previews respect grants, and identities and invoices remain excluded. Also changed lib/access/projection.ts to reuse the existing category filters. The isolated production build, lint, 135 tests and Chrome guest, owner and lender checks passed. One optional model test skipped. Next, check PR #1 on GitHub and verify /review on Render.

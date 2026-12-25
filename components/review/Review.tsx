@@ -1,5 +1,6 @@
 'use client'
 import React,{useState} from 'react'
+import Link from 'next/link'
 import {categories,requestOptions} from './model'
 import type {Draft,Locale,ReviewSession} from './model'
 import {Brand,Gate,Icon,Language,LocaleContext,Pairs,useText} from './ui'
@@ -91,7 +92,7 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
   const missing=categories.filter(k=>data[k].state!=='shared')
   return <main className="wrap" data-printable={!!session.localPrint&&!session.submit&&tab==='overview'&&!drawer&&!form}>
     <div className="context"><span className="eyebrow">{t.lender}</span>
-      {!session.submit&&<span className="demo">{t.demo}</span>}
+      {!session.submit&&session.status!=='preview'&&<span className="demo">{t.demo}</span>}
       <button className="shareLink" onClick={()=>go('evidence')}>{t.disclosure} · {shared}/{categories.length}</button>
       {session.localPrint&&!session.submit&&tab==='overview'&&<button className="shareLink printAction" onClick={()=>window.print()}>{t.printReview}</button>}
       <span className="period">{date(data.period.start)} – {date(data.period.end)}</span></div>
@@ -114,6 +115,12 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
       <div className="railFoot"><Icon name="shield"/><span>{t.consent}</span></div>
     </nav>
     {Boolean(session.pending?.length)&&<p role="status">{t.requested} · {session.pending?.map(k=>t[k]).join(', ')} — {t.waitRequests}</p>}
+    {session.status==='preview'&&<section className="panel" role="status">
+      <p>{t.previewNote}</p>
+      <div className="row"><Link href="/">{t.chooseRole}</Link>
+        {session.refresh&&<button onClick={session.refresh}>{t.refreshView}</button>}
+      </div>
+    </section>}
     {session.live&&<section className="panel">
       <div className="row"><strong>{t.workspace}</strong>
         <button onClick={session.refresh}>{t.refreshView}</button>
@@ -168,7 +175,7 @@ function Case({session,change,collapse,collapsed}:{session:ReviewSession;change:
         {canAct&&<div className="actions"><button className="primary" disabled={blocked} onClick={()=>open('decision')}>{t.decision}<Icon name="arrow"/></button>
           <button onClick={()=>open('request')} disabled={draftsOf('request').length>=availableRequests}>{t.request}</button></div>}
         {notice&&<p role="status">{session.submit?t.sent:t.saved}</p>}
-        {!session.submit&&<small>{t.demoNote}</small>}
+        {!session.submit&&session.status!=='preview'&&<small>{t.demoNote}</small>}
         {drafts.length>0&&<><h3>{t.drafts}</h3>{drafts.map(d=><button className="draft" key={d.kind+d.choice}
           onClick={()=>open(d.kind,d.choice)}>{t[d.choice as keyof typeof t]} <Icon name="arrow"/></button>)}</>}
       </section>

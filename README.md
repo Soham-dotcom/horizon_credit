@@ -10,7 +10,9 @@ Horizon connects a factory owner who needs a loan with the credit officer who de
 
 ## Public demo
 
-Open the demo in two separate browser sessions, one normal and one private. Choose the owner first. The lender can start reviewing once the owner submits the application. The hosted app already has the fictional case loaded.
+[Preview the lender dashboard](https://horizon-credit-spit.onrender.com/review) without signing in. A fresh demo illustrates four summaries using the supplied fictional Tally case and example terms. Saved drafts hide the summaries until submission. After submission the preview shows only permitted summaries. It never shows customer names or invoices and cannot send requests or record decisions.
+
+For the Shree Ganesh Polymers challenge, open the demo in two separate browser sessions, one normal and one private. Choose the owner in one and the lender in the other. The lender's preview switches to the permitted application after the owner submits. Use Refresh to check immediately.
 
 - **Shared demo.** Everyone uses one application. Use fictional information only. Resetting clears progress for both roles and anyone else using the demo.
 - **Ask Horizon.** The public demo uses labelled keyword matching to select a calculation. The same financial engine supplies the figures with or without Gemini. [Enable Gemini locally](#turn-on-the-live-ai-optional) to try model-based question routing.

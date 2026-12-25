@@ -1049,6 +1049,25 @@ function projectCaseByCategories(
   };
 }
 
+/** Read-only example for the supplied fictional case. Never expose application
+ * fields, buyer identities, invoices or a user-selected loan in the example. */
+export function projectDemoSummaries(snapshot: CaseSnapshot, app: LoanApplication) {
+  const summaries: DisclosureCategory[] = [
+    "monthly_sales", "buyer_concentration", "unpaid_bills", "debt_and_cash",
+  ];
+  const pristine = app.status === "draft" && app.applicationRevision === 0 && app.scopeRevision === 0;
+  // Only a fresh demo has the example preset. A saved draft stays private.
+  const allowed = pristine ? summaries : app.status === "draft" ? [] :
+    summaries.filter(category => app.grantedCategories.includes(category));
+  const { businessName, reportingPeriod, sections } = projectCaseByCategories(
+    snapshot, app, allowed, {
+      viewerRole: "lender", isOwnerPreview: false, isOwnerFullView: false,
+      requestedCategories: allowed,
+    },
+  );
+  return { businessName, reportingPeriod, sections };
+}
+
 /**
  * Projects a case snapshot for a server-verified viewer (`owner` or `lender`).
  */
